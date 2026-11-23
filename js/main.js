@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    1. Footer year
    2. Navbar: scrolled state, mobile menu, active link, back-to-top
-   1b. Hero pillars: rotating AI chat + ticking dashboard
+   1b. Hero showcase: one window, three tabs (software · AI · products)
    2b. AI section: 'AI agent in action' chat demo
    3b. NidusERP in action: guided demo player (tasks, steps, cursor)
    4. Testimonial slider
@@ -100,64 +100,100 @@
   document.querySelectorAll('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
 
   /* ------------------------------------------------------------------------
-     1b. HERO PILLARS — calm motion
-     • AI card: a new customer question every ~5s → typing dots → answer
-     • Software card: "Orders today" ticks up and today's bar grows a little
-     Pauses off-screen / in background tabs; static for reduced motion.
+     1b. HERO SHOWCASE — one window, three tabs (software · AI · products)
+     • Accessible tabs: click, ← → Home End, roving tabindex, inactive
+       panels are inert.
+     • Auto-advances every 6s while visible; pauses on hover/focus; stops
+       for good once the visitor picks a tab. Off for reduced motion.
+     • Small life inside panels: dashboard bars grow + "Orders today" ticks
+       up; the AI panel's last reply types in each time it opens.
      ------------------------------------------------------------------------ */
-  const heroChat = document.getElementById('heroChat');
+  const showcase = document.getElementById('heroShowcase');
 
-  if (heroChat && !prefersReducedMotion) {
+  if (showcase) {
+    const ROTATE_MS = 6000;
+    const tabs = [...showcase.querySelectorAll('.sc-tab')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+    const urlEl = document.getElementById('scUrl');
+    const URLS = ['dashboard.northwind-retail.com', 'support.northwind-retail.com/inbox', 'niduslab.com/products'];
     const ordersEl = document.getElementById('heroOrders');
-    const todayBar = document.querySelector('#heroChart i:last-child');
-    const PAIRS = [
-      ['Where is my order #4821?', 'Shipped today. It arrives on Thursday ✓'],
-      ['Do you have this jacket in size M?', 'Yes, 12 in stock. Want me to reserve one? ✓'],
-      ['Can I change my delivery address?', 'Done! Your new address is saved ✓'],
-      ['What are your opening hours?', "We're open 9am–9pm, every day ✓"],
-    ];
-    let pair = 0;
+    const todayBar = showcase.querySelector('.scd-chart i:last-child');
+    const lastReply = document.getElementById('scLastReply');
+    const replyText = lastReply ? lastReply.textContent : '';
+    let current = 0;
     let orders = 1284;
-    let barH = 70;
-    let timers = [];
-    let loop = 0;
+    let barH = 84;
+    let userChose = false;
+    let held = false;
     let inView = false;
+    let timer = 0;
+    let typingTimer = 0;
 
-    const bubble = (cls, text) => {
-      const el = document.createElement('p');
-      el.className = `hc-msg ${cls} hc-in`;
-      el.textContent = text;
-      return el;
-    };
+    showcase.style.setProperty('--sc-ms', `${ROTATE_MS}ms`);
 
-    function nextPair() {
-      pair = (pair + 1) % PAIRS.length;
-      const [q, a] = PAIRS[pair];
-      heroChat.replaceChildren(bubble('hc-msg--user', q));
-      timers.push(setTimeout(() => {
-        const typing = bubble('hc-msg--ai', '');
-        typing.innerHTML = '<span class="ai-typing"><i></i><i></i><i></i></span>';
-        heroChat.appendChild(typing);
-        timers.push(setTimeout(() => { typing.textContent = a; }, 1000));
-      }, 700));
+    function select(i, { focus = false } = {}) {
+      current = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => {
+        const on = k === current;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        // restart the progress bar
+        const bar = t.querySelector('.sc-tab-bar');
+        bar.style.animation = 'none';
+        void bar.offsetWidth;
+        bar.style.animation = '';
+      });
+      panels.forEach((p, k) => {
+        p.classList.toggle('is-active', k === current);
+        p.inert = k !== current;
+      });
+      if (urlEl) urlEl.textContent = URLS[current];
+      if (focus) tabs[current].focus();
 
-      orders += 1 + Math.floor(Math.random() * 4);
-      ordersEl.textContent = orders.toLocaleString('en-US');
-      barH = Math.min(96, barH + 3);
-      todayBar.style.setProperty('--h', `${barH}%`);
+      if (current === 0 && ordersEl) {
+        orders += 1 + Math.floor(Math.random() * 4);
+        ordersEl.textContent = orders.toLocaleString('en-US');
+        barH = Math.min(96, barH + 2);
+        todayBar.style.setProperty('--h', `${barH}%`);
+      }
+      if (current === 1 && lastReply && !prefersReducedMotion) {
+        clearTimeout(typingTimer);
+        lastReply.innerHTML = '<span class="ai-typing"><i></i><i></i><i></i></span>';
+        typingTimer = setTimeout(() => { lastReply.textContent = replyText; }, 1100);
+      }
     }
 
-    const run = () => {
-      clearInterval(loop);
-      timers.forEach(clearTimeout);
-      timers = [];
-      if (inView && !document.hidden) loop = setInterval(nextPair, 5200);
-    };
+    const auto = () => !userChose && inView && !held && !document.hidden && !prefersReducedMotion;
+    function schedule() {
+      clearTimeout(timer);
+      showcase.classList.toggle('is-auto', !userChose && !prefersReducedMotion);
+      showcase.classList.toggle('is-held', held || !inView);
+      if (auto()) timer = setTimeout(() => { select(current + 1); schedule(); }, ROTATE_MS);
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => { userChose = true; select(i); schedule(); });
+      tab.addEventListener('keydown', (e) => {
+        const to = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        userChose = true;
+        select(to, { focus: true });
+        schedule();
+      });
+    });
+
+    showcase.addEventListener('mouseenter', () => { held = true; schedule(); });
+    showcase.addEventListener('mouseleave', () => { held = false; schedule(); });
+    showcase.addEventListener('focusin', () => { held = true; schedule(); });
+    showcase.addEventListener('focusout', () => { held = false; schedule(); });
+    document.addEventListener('visibilitychange', schedule);
 
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => { inView = e.isIntersecting; run(); }, { threshold: 0.2 }).observe(heroChat);
-      document.addEventListener('visibilitychange', run);
+      new IntersectionObserver(([e]) => { inView = e.isIntersecting; schedule(); }, { threshold: 0.25 }).observe(showcase);
     }
+    select(0);
   }
 
   /* ------------------------------------------------------------------------

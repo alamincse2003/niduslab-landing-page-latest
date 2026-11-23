@@ -80,78 +80,129 @@
   <main id="main">
 
     <!-- =========================================================
-         1. HERO — one clear message + real product screens
+         1. HERO — centered message + one tabbed showcase window
          ========================================================= -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <div class="row align-items-center g-4 g-lg-5">
-          <div class="col-lg-6">
-            <p class="eyebrow" data-reveal><span class="eyebrow-dot" aria-hidden="true"></span>AI &amp; Automation Studio</p>
-            <h1 class="hero-title" id="hero-title" data-reveal>
-              We Engineer <span class="text-gradient">Intelligent Systems</span> That Drive Real Business Growth.
-            </h1>
-            <p class="hero-sub" data-reveal>
-              Custom software, AI agents and our own product family, NidusERP, NidusJob and more, built by senior teams in Dhaka and the USA.
-            </p>
-            <div class="hero-actions" data-reveal>
-              <a class="btn-brand btn-brand--primary btn-brand--lg" href="#demo">
-                <span>Request a demo</span>
-                <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
-              </a>
-              <a class="btn-brand btn-brand--outline btn-brand--lg" href="#services">
-                <span>Our services</span>
-                <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
-              </a>
-            </div>
-            <a class="hero-watch" href="#tour" data-reveal>
-              <span class="hero-watch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5l11 7-11 7z" /></svg></span>
-              Watch a quick product demo
+        <div class="hero-center">
+          <p class="eyebrow" data-reveal><span class="eyebrow-dot" aria-hidden="true"></span>AI &amp; Automation Studio</p>
+          <h1 class="hero-title" id="hero-title" data-reveal>
+            We Engineer <span class="text-gradient">Intelligent Systems</span> That Drive Real Business Growth.
+          </h1>
+          <p class="hero-sub" data-reveal>
+            Custom software, AI agents and our own product family, NidusERP, NidusJob and more, built by senior teams in Dhaka and the USA.
+          </p>
+          <div class="hero-actions" data-reveal>
+            <a class="btn-brand btn-brand--primary btn-brand--lg" href="#demo">
+              <span>Request a demo</span>
+              <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
             </a>
-            <ul class="hero-trust" data-reveal aria-label="Highlights">
-              <li><strong>120+</strong> teams served</li>
-              <li><strong>4.9/5</strong> client rating</li>
-              <li><strong>Dhaka</strong> &amp; <strong>USA</strong></li>
-            </ul>
+            <a class="btn-brand btn-brand--outline btn-brand--lg" href="#services">
+              <span>Our services</span>
+              <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+            </a>
+          </div>
+          <a class="hero-watch" href="#tour" data-reveal>
+            <span class="hero-watch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5l11 7-11 7z" /></svg></span>
+            Watch a quick product demo
+          </a>
+          <ul class="hero-trust" data-reveal aria-label="Highlights">
+            <li><strong>120+</strong> teams served</li>
+            <li><strong>4.9/5</strong> client rating</li>
+            <li><strong>Dhaka</strong> &amp; <strong>USA</strong></li>
+          </ul>
+        </div>
+
+        <!-- One showcase window: the three things NidusLab does, one tab at a time (js/main.js §1b) -->
+        <div class="showcase" id="heroShowcase">
+          <div class="sc-tabs" role="tablist" aria-label="What we do">
+            <button class="sc-tab is-active" type="button" role="tab" id="scTab0" aria-selected="true" aria-controls="scPanel0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" /></svg><span>Custom software</span><i class="sc-tab-bar" aria-hidden="true"></i></button>
+            <button class="sc-tab" type="button" role="tab" id="scTab1" aria-selected="false" aria-controls="scPanel1" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.2 6.3L20.5 12l-6.3 2.2L12 20.5l-2.2-6.3L3.5 12l6.3-2.7z" /></svg><span>AI agents</span><i class="sc-tab-bar" aria-hidden="true"></i></button>
+            <button class="sc-tab" type="button" role="tab" id="scTab2" aria-selected="false" aria-controls="scPanel2" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></svg><span>Our products</span><i class="sc-tab-bar" aria-hidden="true"></i></button>
           </div>
 
-          <div class="col-lg-6">
-            <!-- Hero visual: the three things NidusLab does (software · AI · products) -->
-            <div class="hero-pillars" data-reveal>
-              <article class="pillar pillar-software" aria-hidden="true">
-                <p class="pillar-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6" /></svg>Custom software</p>
-                <p class="pillar-title">Sales dashboard</p>
-                <p class="pillar-sub">Built for a retail client</p>
-                <div class="dash-kpis">
-                  <span><small>Orders today</small><b id="heroOrders">1,284</b><em>▲ 12%</em></span>
-                  <span><small>Revenue</small><b>$48.9K</b><em>▲ 8%</em></span>
-                </div>
-                <div class="dash-chart" id="heroChart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                <div class="dash-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Today</span></div>
-              </article>
+          <div class="sc-window">
+            <div class="sc-bar" aria-hidden="true">
+              <span class="mock-dots"><i></i><i></i><i></i></span>
+              <span class="sc-url" id="scUrl">dashboard.northwind-retail.com</span>
+            </div>
 
-              <article class="pillar pillar-ai" aria-hidden="true">
-                <p class="pillar-label"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.2 6.3L20.5 12l-6.3 2.2L12 20.5l-2.2-6.3L3.5 12l6.3-2.7z" /></svg>AI agents</p>
-                <p class="pillar-head"><i></i>Support agent · online</p>
-                <div class="hero-chat" id="heroChat">
-                  <p class="hc-msg hc-msg--user">Where is my order #4821?</p>
-                  <p class="hc-msg hc-msg--ai">Shipped today. It arrives on Thursday ✓</p>
+            <div class="sc-stage">
+              <!-- Panel 1: custom software -->
+              <div class="sc-panel is-active" id="scPanel0" role="tabpanel" aria-labelledby="scTab0">
+                <p class="visually-hidden">Example: a sales dashboard we built for a retail client, showing orders, revenue and new customers.</p>
+                <div class="scd" aria-hidden="true">
+                  <div class="scd-side">
+                    <p class="scd-title">Sales dashboard</p>
+                    <p class="scd-sub">Built for a retail client</p>
+                    <div class="scd-kpi"><small>Orders today</small><b id="heroOrders">1,284</b><em>▲ 12%</em></div>
+                    <div class="scd-kpi"><small>Revenue</small><b>$48.9K</b><em>▲ 8%</em></div>
+                    <div class="scd-kpi"><small>New customers</small><b>86</b><em>▲ 5%</em></div>
+                  </div>
+                  <div class="scd-main">
+                    <p class="scd-chart-head"><b>Orders this week</b><span>Mon – Today</span></p>
+                    <div class="scd-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <div class="scd-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Today</span></div>
+                    <ul class="scd-orders">
+                      <li><span>#4821 · Aurora Tee</span><em class="is-paid">Paid</em><b>$42</b></li>
+                      <li><span>#4820 · Sun Cap</span><em class="is-ship">Shipped</em><b>$28</b></li>
+                      <li><span>#4819 · Rose Bag</span><em class="is-paid">Paid</em><b>$64</b></li>
+                    </ul>
+                  </div>
                 </div>
-                <p class="pillar-foot">Replies in 2 seconds · 24/7</p>
-              </article>
+              </div>
 
-              <article class="pillar pillar-products" aria-labelledby="heroProductsLabel">
-                <div class="pillar-products-head">
-                  <p class="pillar-label" id="heroProductsLabel"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></svg>Our products</p>
-                  <span class="live-badge">4 live</span>
+              <!-- Panel 2: AI agents -->
+              <div class="sc-panel" id="scPanel1" role="tabpanel" aria-labelledby="scTab1" inert>
+                <p class="visually-hidden">Example: an AI support agent answering customer questions from website chat, WhatsApp and email in seconds.</p>
+                <div class="sca" aria-hidden="true">
+                  <ul class="sca-inbox">
+                    <li class="is-active"><span class="sca-ch">W</span><span><b>Website chat</b><small>Where is my order?</small></span></li>
+                    <li><span class="sca-ch">WA</span><span><b>WhatsApp</b><small>Is size M in stock?</small></span><em>2</em></li>
+                    <li><span class="sca-ch">@</span><span><b>Email</b><small>Invoice copy, please</small></span><em>1</em></li>
+                  </ul>
+                  <div class="sca-chat">
+                    <p class="sca-head"><i></i><b>Support agent</b><small>online</small></p>
+                    <div class="sca-thread">
+                      <p class="hc-msg hc-msg--user">Hi! Where is my order #4821?</p>
+                      <p class="hc-msg hc-msg--ai">It shipped today and arrives on Thursday ✓</p>
+                      <p class="hc-msg hc-msg--user">Great! Can I change the delivery address?</p>
+                      <p class="hc-msg hc-msg--ai" id="scLastReply">Done! Your new address is saved ✓</p>
+                    </div>
+                    <p class="sca-stats"><span><b>92%</b> answered automatically</span><span><b>2s</b> average reply</span></p>
+                  </div>
                 </div>
-                <ul class="pillar-chips">
-                  <li><a class="pillar-chip" data-product="erp" href="https://www.niduserp.com/" target="_blank" rel="noopener" aria-label="NidusERP, Accounting &amp; ERP (opens in a new tab)"><span class="product-logo product-logo--sm"><img src="assets/images/brand/mark-niduserp.svg" alt="" width="44" height="44" loading="lazy"></span><span class="pillar-chip-text"><strong>NidusERP</strong><small>Accounting</small></span></a></li>
-                  <li><a class="pillar-chip" data-product="job" href="https://nidusjob.com/" target="_blank" rel="noopener" aria-label="NidusJob, Hiring (opens in a new tab)"><span class="product-logo product-logo--sm"><img src="assets/images/brand/product-nidusjob.webp" alt="" width="175" height="160" loading="lazy"></span><span class="pillar-chip-text"><strong>NidusJob</strong><small>Hiring</small></span></a></li>
-                  <li><a class="pillar-chip" data-product="time" href="https://nidustime.com/" target="_blank" rel="noopener" aria-label="NidusTime, HR &amp; teams (opens in a new tab)"><span class="product-logo product-logo--sm"><img src="assets/images/brand/product-nidustime.webp" alt="" width="150" height="160" loading="lazy"></span><span class="pillar-chip-text"><strong>NidusTime</strong><small>HR &amp; teams</small></span></a></li>
-                  <li><a class="pillar-chip" data-product="career" href="https://niduscareer.com/" target="_blank" rel="noopener" aria-label="NidusCareer, Education (opens in a new tab)"><span class="product-logo product-logo--sm"><img src="assets/images/brand/product-niduscareer.webp" alt="" width="168" height="160" loading="lazy"></span><span class="pillar-chip-text"><strong>NidusCareer</strong><small>Education</small></span></a></li>
-                </ul>
-              </article>
+              </div>
+
+              <!-- Panel 3: our products -->
+              <div class="sc-panel" id="scPanel2" role="tabpanel" aria-labelledby="scTab2" inert>
+                <div class="scp">
+                  <ul class="scp-grid">
+                      <li><a class="scp-card" data-product="erp" href="https://www.niduserp.com/" target="_blank" rel="noopener" aria-label="NidusERP: Accounting &amp; ERP (opens in a new tab)">
+                        <span class="product-logo"><img src="assets/images/brand/mark-niduserp.svg" alt="" width="44" height="44" loading="lazy"></span>
+                        <strong>NidusERP</strong><small>Accounting &amp; ERP</small>
+                        <span class="scp-domain">niduserp.com <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9" /></svg></span>
+                      </a></li>
+                      <li><a class="scp-card" data-product="job" href="https://nidusjob.com/" target="_blank" rel="noopener" aria-label="NidusJob: AI job marketplace (opens in a new tab)">
+                        <span class="product-logo"><img src="assets/images/brand/product-nidusjob.webp" alt="" width="175" height="160" loading="lazy"></span>
+                        <strong>NidusJob</strong><small>AI job marketplace</small>
+                        <span class="scp-domain">nidusjob.com <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9" /></svg></span>
+                      </a></li>
+                      <li><a class="scp-card" data-product="time" href="https://nidustime.com/" target="_blank" rel="noopener" aria-label="NidusTime: HR &amp; workforce (opens in a new tab)">
+                        <span class="product-logo"><img src="assets/images/brand/product-nidustime.webp" alt="" width="150" height="160" loading="lazy"></span>
+                        <strong>NidusTime</strong><small>HR &amp; workforce</small>
+                        <span class="scp-domain">nidustime.com <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9" /></svg></span>
+                      </a></li>
+                      <li><a class="scp-card" data-product="career" href="https://niduscareer.com/" target="_blank" rel="noopener" aria-label="NidusCareer: Careers &amp; admissions (opens in a new tab)">
+                        <span class="product-logo"><img src="assets/images/brand/product-niduscareer.webp" alt="" width="168" height="160" loading="lazy"></span>
+                        <strong>NidusCareer</strong><small>Careers &amp; admissions</small>
+                        <span class="scp-domain">niduscareer.com <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17L17 7M8 7h9v9" /></svg></span>
+                      </a></li>
+                  </ul>
+                  <a class="text-link scp-more" href="#products">See the whole Nidus family →</a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -651,16 +702,18 @@
             <p class="erp-apps-title"><strong>NidusOne</strong> · 8 apps, one login</p>
             <p class="erp-apps-sub">2 live today, 6 coming soon. All share the same data, so you never type anything twice.</p>
           </div>
-          <ul class="erp-apps-list" aria-label="NidusOne apps">
-            <li class="erp-app is-live"><span class="erp-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z" /></svg></span>NidusBooks<em>Live</em></li>
-            <li class="erp-app is-live"><span class="erp-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8" /></svg></span>NidusInventory<em>Live</em></li>
-            <li class="erp-app"><span class="erp-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="2" y="5" width="20" height="14" rx="2.5" /><path d="M2 10h20M6 15h4" /></svg></span>NidusPOS<em>Coming soon</em></li>
-            <li class="erp-app"><span class="erp-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg></span>NidusCRM<em>Coming soon</em></li>
-            <li class="erp-app"><span class="erp-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M3 11l15-6v14L3 13zM7 12.5V18a2 2 0 0 0 4 0v-4" /></svg></span>NidusMarketing<em>Coming soon</em></li>
-            <li class="erp-app"><span class="erp-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.5" /><circle cx="9" cy="11" r="2.5" /><path d="M5.5 17a3.5 3.5 0 0 1 7 0M15 10h3M15 14h3" /></svg></span>NidusHR<em>Coming soon</em></li>
-            <li class="erp-app"><span class="erp-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2 9l10-5 10 5-10 5zM6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6" /></svg></span>NidusCampus<em>Coming soon</em></li>
-            <li class="erp-app"><span class="erp-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="4" width="18" height="17" rx="2.5" /><path d="M3 9h18M8 2v4M16 2v4M8 13h2M14 13h2M8 17h2" /></svg></span>NidusCalendar<em>Coming soon</em></li>
-          </ul>
+          <!-- Plain text, not buttons: only "Explore NidusERP" is clickable -->
+          <dl class="erp-apps-list">
+            <div class="erp-row">
+              <dt class="erp-row-label erp-row-label--live">Live now</dt>
+              <dd class="erp-live"><span class="erp-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z" /></svg></span>NidusBooks</dd>
+              <dd class="erp-live"><span class="erp-app-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8" /></svg></span>NidusInventory</dd>
+            </div>
+            <div class="erp-row">
+              <dt class="erp-row-label">Coming soon</dt>
+              <dd class="erp-soon">NidusPOS · NidusCRM · NidusMarketing · NidusHR · NidusCampus · NidusCalendar</dd>
+            </div>
+          </dl>
           <a class="btn-brand btn-brand--outline erp-apps-cta" href="https://www.niduserp.com/" target="_blank" rel="noopener">
             <span>Explore NidusERP</span>
             <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M8 7h9v9" /></svg></span>
