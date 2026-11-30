@@ -177,7 +177,7 @@
   }
 
   // Highlight the nav link for the section in view (cleared on other sections)
-  // Only links to sections on this page take part (menu toggles are buttons; Tech Summit is a placeholder).
+  // Only links to sections on this page take part (menu toggles are buttons).
   const navLinks = [...document.querySelectorAll('.site-nav .nav-link')].filter((a) => /^#./.test(a.getAttribute('href') || ''));
   const linkFor = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
   const sections = [...document.querySelectorAll('main section[id]')]; // NidusLab-website sections sit inside .nl wrappers
