@@ -1,0 +1,554 @@
+/* assets/css/map.css
+ *
+ * ROLE: styles for the family map (assets/js/ecosystem.js), the site's one signature element, plus two
+ * small shared helpers it relies on (stretched card links, the cursor spotlight). Grown from the NidusERP
+ * modules orbit: a dashed ring turning every 60s, spokes to the core, the active line drawing in with a
+ * comet, a one-shot heartbeat on the hub. Loops run only when motion is allowed and pause offscreen.
+ */
+
+/* Stretched card link: the title link covers the whole card; other links sit above it. */
+.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+}
+.card-link:focus-visible {
+  outline: none;
+}
+.card-link:focus-visible::after {
+  outline: 2px solid hsl(var(--color-ring));
+  outline-offset: 2px;
+}
+.product-card__foot a {
+  position: relative;
+  z-index: 1;
+}
+.product-card__status {
+  position: relative;
+  margin-top: 0.85rem;
+}
+
+/* Cursor spotlight on cards inside [data-spotlight-grid] (fine pointers; off under reduced motion). */
+[data-spotlight-grid] .card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), hsl(var(--color-primary) / 0.07), transparent 70%);
+  transition: opacity var(--dur-hover);
+  pointer-events: none;
+}
+[data-spotlight-grid] .card:hover::after {
+  opacity: 1;
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  [data-spotlight-grid] .card::after {
+    display: none;
+  }
+}
+
+/* ── The map ── */
+.map {
+  position: relative;
+}
+.map__wrap {
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+  margin-inline: auto;
+}
+.map--full .map__wrap {
+  max-width: 40rem;
+}
+.map__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.map__deco,
+.map__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.map__ring,
+.map__particle {
+  transform-origin: 50px 50px;
+  transform-box: view-box;
+}
+.map__ring-line {
+  fill: none;
+  stroke: hsl(var(--color-border));
+  stroke-width: 0.25;
+  stroke-dasharray: 0.8 2.2;
+}
+.map__particle-dot {
+  fill: hsl(var(--color-primary));
+}
+.map__spoke {
+  stroke: hsl(var(--color-border));
+  stroke-width: 0.3;
+  stroke-dasharray: 1.2 1.4;
+  transition: stroke var(--dur-base), stroke-width var(--dur-base);
+}
+.map__spoke.is-on {
+  stroke: hsl(var(--color-product-eco) / 0.45);
+  stroke-width: 0.35;
+}
+.map__edge {
+  fill: none;
+  stroke: hsl(var(--color-border));
+  stroke-width: 0.45;
+  transition: opacity var(--dur-base);
+}
+.map__edge--planned {
+  stroke-dasharray: 1.2 1.2;
+}
+.map__edge.is-dim {
+  opacity: 0.45;
+}
+.map__edge-active {
+  fill: none;
+  stroke: hsl(var(--color-primary) / 0.55);
+  stroke-width: 0.8;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset 500ms var(--ease-out), opacity 200ms;
+}
+.map__edge-active.is-on {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+.map__edge-active[data-hue='job'] { stroke: hsl(var(--color-product-job) / 0.65); }
+.map__edge-active[data-hue='time'] { stroke: hsl(var(--color-product-time) / 0.55); }
+.map__edge-active[data-hue='erp'] { stroke: hsl(var(--color-product-erp) / 0.6); }
+.map__edge-active[data-hue='edu'] { stroke: hsl(var(--color-product-edu) / 0.65); }
+.map__edge-active[data-hue='campus'] { stroke: hsl(var(--color-product-campus) / 0.6); }
+.map__edge-active[data-hue='agent'] { stroke: hsl(var(--color-product-agent) / 0.55); }
+.map__edge-active[data-hue='custom'] { stroke: hsl(var(--color-node-custom) / 0.75); }
+.map__edge-active[data-hue='cart'],
+.map__edge-active[data-hue='soon'] {
+  stroke: hsl(var(--color-muted-foreground) / 0.7);
+  stroke-dasharray: 1.2 1.2; /* planned lines stay dashed and still, even when highlighted */
+  stroke-dashoffset: 0;
+}
+.map__comet {
+  fill: none;
+  stroke: hsl(var(--color-foreground) / 0.7);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 0.9;
+  opacity: 0;
+}
+.map__comet.is-on {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .map__comet.is-on {
+    animation: dash-travel 2.4s linear infinite;
+  }
+}
+.map.is-static .map__comet,
+.map.is-static .map__particle {
+  display: none;
+}
+.map.is-static .map__ring {
+  animation: none;
+}
+
+/* Moving labels — what flows along a working line (HTML chips placed by JS). */
+.map__packets {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.map__packet {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 0.1rem 0.5rem;
+  border: 1px solid hsl(var(--pa) / 0.45);
+  border-radius: 999px;
+  background: hsl(var(--color-card));
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  color: hsl(var(--pa-ink));
+  white-space: nowrap;
+}
+
+/* Hub — the Nidus ecosystem: its logo over a stacked name, in the logo's own colours in both themes. */
+.map__hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 27%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  container-type: inline-size; /* the lockup inside is sized from the circle (cqi), not from the window */
+  border: 1px solid hsl(var(--color-product-eco) / 0.35);
+  border-radius: 50%;
+  background: hsl(var(--color-card));
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  transition: border-color var(--dur-base), box-shadow var(--dur-base);
+}
+.map__hub.is-active {
+  border-color: hsl(var(--color-product-eco) / 0.7);
+  box-shadow: var(--shadow-lg), 0 0 0 6px hsl(var(--color-product-eco) / 0.1);
+}
+.map__hub:focus-visible {
+  outline: 2px solid hsl(var(--color-ring));
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+.map__hub-logo {
+  width: 38%;
+  height: auto;
+  margin-bottom: 5cqi;
+  filter: drop-shadow(0 6px 10px hsl(var(--color-eco-navy) / 0.16));
+}
+/* The name, stacked so it never wraps: a small letter-spaced "NIDUS" over "Ecosystem" in the display face. */
+.map__hub-name {
+  display: grid;
+  justify-items: center;
+  gap: 2.5cqi;
+  line-height: 1;
+}
+.map__hub-kicker {
+  padding-left: 0.28em; /* balances the letter-spacing after the last letter, so the word sits centred */
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: hsl(211 30% 36%); /* the logo's navy, softened (6.4:1 on white) */
+}
+/* "Ecosystem" in the logo's colours, the same in both themes: teal arc → meeting band → navy arc. Every stop is
+   dark enough for text (≥ 4.5:1 on white). */
+.map__hub-word {
+  font-family: var(--font-display);
+  /* 11cqi = 11% of the circle's width, so the word always spans about 55% of it and clears the ring (the circle
+     narrows below its middle); never below 12px. */
+  font-size: max(0.75rem, 11cqi);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: hsl(var(--color-eco-band));
+  background: linear-gradient(100deg, hsl(var(--color-product-eco-ink)) 0%, hsl(var(--color-eco-band)) 55%, hsl(var(--color-eco-navy)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (forced-colors: active) {
+  .map__hub-word {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+.map__hub-ping {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: hsl(var(--color-product-eco) / 0.18);
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .map__hub-ping.is-beat {
+    animation: ping-soft 1.2s cubic-bezier(0, 0, 0.2, 1) both;
+  }
+}
+
+/* Nodes — flat buttons above the lines (never inside a tilting element: click reliability). */
+.map__nodes {
+  position: absolute;
+  inset: 0;
+}
+.map__node {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  /* As wide as the tile or the name, whichever is wider, never a fixed 108px: the fixed boxes overlapped their
+     neighbours' empty corners, so at 1024px a tap on "Health" could open NidusCart (mobile audit, 2026-11-19). */
+  width: max-content;
+  min-width: 48px;
+  transform: translate(-50%, -24px);
+  pointer-events: none; /* only the tile and the name take taps (below), not the box's empty corners */
+  text-align: center;
+  transition: opacity var(--dur-base);
+}
+.map__node > * {
+  pointer-events: auto;
+}
+.map__node .logo-tile {
+  position: relative;
+  overflow: visible;
+  width: 48px;
+  height: 48px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-hover) var(--ease-out), border-color var(--dur-hover), box-shadow var(--dur-hover);
+}
+.map__node .logo-tile img {
+  border-radius: calc(var(--radius-xl) - 6px);
+}
+.map__node:hover .logo-tile,
+.map__node.is-active .logo-tile {
+  border-color: hsl(var(--pa));
+  box-shadow: 0 10px 24px -10px hsl(var(--pa) / 0.7), 0 0 0 3px hsl(var(--pa) / 0.18);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .map__node.is-active .logo-tile {
+    transform: scale(1.1);
+  }
+}
+.map__node.is-soon .logo-tile {
+  border-style: dashed;
+}
+/* Unrelated nodes recede by their tile only; the NAME keeps readable contrast (readability floor). */
+.map__node.is-faded .logo-tile {
+  opacity: 0.45;
+}
+.map__node.is-faded .map__name {
+  color: hsl(var(--color-muted-foreground));
+}
+.map__node.is-faded .map__name .name-accent {
+  color: inherit;
+}
+/* In story mode the steps beside the map carry the words, so the label panel is not repeated. */
+[data-map='story'] .map__panel {
+  display: none;
+}
+.map__node:focus-visible {
+  outline: none;
+}
+.map__node:focus-visible .logo-tile {
+  outline: 2px solid hsl(var(--color-ring));
+  outline-offset: 3px;
+}
+.map__dot {
+  position: absolute;
+  right: -4px;
+  top: -4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px hsl(var(--color-background));
+}
+.map__dot--live {
+  background: hsl(var(--color-success));
+}
+.map__dot--soon {
+  background: hsl(var(--color-background));
+  box-shadow: 0 0 0 2px hsl(var(--color-background)), inset 0 0 0 2px hsl(var(--color-muted-foreground));
+}
+.map__dot--custom {
+  background: hsl(var(--color-node-custom));
+}
+.map__name {
+  padding: 0.05rem 0.35rem;
+  border-radius: var(--radius-sm);
+  background: hsl(var(--color-background) / 0.85);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+@media (max-width: 639px) {
+  .map__node {
+    width: 2.75rem;
+    transform: translate(-50%, -50%);
+  }
+  .map__node .logo-tile {
+    width: 40px;
+    height: 40px;
+  }
+  .map__name {
+    display: none; /* on phones names move to the label panel; every node keeps its accessible name */
+  }
+  .map__hub {
+    width: 34%; /* a little larger on phones, so the 12px minimum word has room inside the ring */
+  }
+  .map__hub-logo {
+    width: 32%;
+  }
+}
+
+/* Label panel — a minimum height that fits the products with few connections; a product with more
+   connections makes it taller, so layouts beside it must not centre against it (home.css .hero .split). */
+.map__panel {
+  position: relative;
+  max-width: 34rem;
+  min-height: 15rem;
+  margin: 1.5rem auto 0;
+  padding: 1.25rem 1.25rem 1.1rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-xl);
+  background: hsl(var(--color-card));
+  box-shadow: var(--shadow-sm);
+  container-type: inline-size; /* its link rows change layout by the panel's own width (below); the panel is a block
+                                  with max-width, so its width never depends on its content */
+}
+.map__panel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.map__panel-head > div {
+  flex: 1;
+  min-width: 0;
+}
+.map__panel-name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: 1.2;
+}
+.map__panel-cat {
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+}
+.map__panel-text {
+  margin-top: 0.75rem;
+}
+/* Phones during the tour: a brief caption with a hint that the globe answers taps (ecosystem.js isBrief). */
+.map__panel.is-brief {
+  min-height: 0; /* the script holds it at the tallest caption instead of the full panel's 15rem */
+}
+.map__panel-hint {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed hsl(var(--color-border));
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+}
+/* The links read as one small table: arrow | product name | description over status. Every row uses the LIST's columns
+   (subgrid), so the names share one column and each description and "Works today" starts at the same place; with
+   a column per row, they started wherever that row's name ended (owner, 2026-11-20: "the alignment of Works today is
+   not correct"). Browsers without subgrid fall back to the per-row columns. */
+.map__panel-list {
+  display: grid;
+  grid-template-columns: auto max-content minmax(0, 1fr);
+  gap: 0.5rem 0;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed hsl(var(--color-border));
+}
+.map__panel-item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: auto max-content minmax(0, 1fr);
+  grid-template-columns: subgrid;
+  font-size: var(--text-sm);
+}
+.map__flow-dir,
+.map__flow {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: hsl(var(--color-primary)); /* a label, not a product mark: theme colour */
+}
+.map__flow-dir {
+  grid-column: 1;
+  padding-right: 0.45rem;
+}
+.map__flow {
+  grid-column: 2;
+  padding-right: 0.75rem;
+}
+.map__flow-text {
+  grid-column: 3;
+}
+/* A narrow panel (phones): the name keeps its line and the description and status sit under it, lined up with the
+   name, instead of squeezing beside the widest name. */
+@container (max-width: 379px) {
+  .map__panel-item .map__flow,
+  .map__panel-item .map__flow-text,
+  .map__panel-item .map__flow-status {
+    grid-column: 2 / -1; /* two classes: wins over the single-class column rules, wherever they sit */
+  }
+  .map__panel-item .map__flow {
+    padding-right: 0;
+  }
+}
+.map__flow-status {
+  grid-column: 3;
+  font-family: var(--font-mono);
+  color: hsl(var(--color-success));
+}
+.map__panel-item.is-planned .map__flow-status {
+  color: hsl(var(--color-muted-foreground));
+}
+.map__panel-link {
+  margin-top: 0.9rem;
+}
+.map__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1rem;
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+}
+.map__key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.map__key::before {
+  content: '';
+  width: 22px;
+  border-top: 2px solid hsl(var(--color-foreground) / 0.6);
+}
+.map__key--planned::before {
+  border-top-style: dashed;
+  border-top-color: hsl(var(--color-muted-foreground));
+}
+.map__table {
+  width: 100%;
+  margin-top: 2rem;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.map__table caption {
+  margin-bottom: 0.75rem;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+.map__table th,
+.map__table td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid hsl(var(--color-border));
+  text-align: left;
+  vertical-align: top;
+}
+.map__table th {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: hsl(var(--color-muted-foreground));
+}
+
+/* Full-mode connections table scrolls inside its own box on narrow screens. */
+.table-scroll {
+  overflow-x: auto;
+}

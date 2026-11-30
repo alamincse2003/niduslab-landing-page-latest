@@ -1,0 +1,2553 @@
+/* assets/css/components.css
+ *
+ * ROLE: every reusable component, as BEM classes. Each block is a vanilla transcription of a NidusERP
+ * landing component (docs/01 §5); the comment above each block names its source. Sizes follow the
+ * readability floor (docs/01 §11): no text below 14px.
+ */
+
+/* ════════════════════════════════════════════════════════════════════════════
+   NAV — landing-nav.tsx: sticky 64px frosted bar, full-bleed, three columns,
+   centred links, marigold active underline, teal→marigold progress bar.
+   Desktop links show from 1180px (six items + theme toggle need more room than
+   NidusERP's five; below that the drawer carries everything).
+   ════════════════════════════════════════════════════════════════════════════ */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--nav-h);
+  border-bottom: 1px solid hsl(var(--color-border) / 0.8);
+  background: hsl(var(--color-background) / 0.82);
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  backdrop-filter: blur(12px) saturate(1.5);
+  transition: background-color var(--dur-hover) var(--ease-std), border-color var(--dur-hover) var(--ease-std),
+    box-shadow var(--dur-hover) var(--ease-std);
+}
+.site-nav.is-scrolled {
+  border-bottom-color: hsl(var(--color-border));
+  background: hsl(var(--color-background) / 0.94);
+  box-shadow: var(--shadow-sm);
+}
+.site-nav__bar {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  height: 100%;
+  padding-inline: var(--gutter);
+}
+.site-nav__start,
+.site-nav__end {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  /* No min-width: 0 here — each flank keeps its content width, so the right-hand group can never
+     slide over the centred links (NidusERP's rule: flex items cannot overlap). */
+}
+.site-nav__end {
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+/* Below 1180px there are no centred links, so the logo keeps its full width instead of an equal half of the bar.
+   At 320px that half was 130px for a 168px logo, and the colour toggle sat over the "b" (mobile audit, 2026-11-19). */
+@media (max-width: 1179px) {
+  .site-nav__start {
+    flex: 0 0 auto;
+  }
+}
+/* The smallest phones (320 – 359px): a slightly smaller word, tighter gaps and a compact toggle, so the logo,
+   toggle and menu button fit side by side with room between them. From 360px the lockup is NidusERP's size. */
+@media (max-width: 359px) {
+  .site-nav__bar {
+    gap: 0.75rem;
+  }
+  .site-nav .brand__word {
+    font-size: 1.5rem;
+  }
+}
+.site-nav__links {
+  display: none;
+  align-items: center;
+  gap: 1.5rem;
+}
+.site-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding-block: 0.4rem;
+  color: hsl(var(--color-muted-foreground));
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-std);
+}
+.site-nav__link:hover,
+.site-nav__link[aria-expanded='true'] {
+  color: hsl(var(--color-foreground));
+}
+.site-nav__link[aria-current='page'],
+.site-nav__link[data-current='true'] {
+  color: hsl(var(--color-foreground));
+}
+.site-nav__link[aria-current='page']::after,
+.site-nav__link[data-current='true']::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 999px;
+  background: hsl(var(--color-accent-warm));
+}
+.site-nav__link svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.site-nav__link[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+/* Scoped under .site-nav so it outranks component display rules such as .btn { display: inline-flex }. */
+.site-nav .site-nav__desktop-only {
+  display: none;
+}
+.site-nav__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(to right, hsl(var(--color-primary)), hsl(var(--color-accent-warm)));
+  pointer-events: none;
+}
+.site-nav__burger {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  color: hsl(var(--color-foreground) / 0.85);
+  transition: background-color var(--dur-fast) var(--ease-std);
+}
+.site-nav__burger:hover {
+  background: hsl(var(--color-accent));
+}
+.site-nav__burger svg {
+  width: 22px;
+  height: 22px;
+}
+.site-nav__burger .icon-close,
+.site-nav__burger[aria-expanded='true'] .icon-menu {
+  display: none;
+}
+.site-nav__burger[aria-expanded='true'] .icon-close {
+  display: block;
+}
+@media (min-width: 1180px) {
+  .site-nav__links,
+  .site-nav .site-nav__desktop-only {
+    display: flex;
+  }
+  .site-nav__burger,
+  .drawer {
+    display: none !important; /* links, burger and drawer switch together (NidusERP rule) */
+  }
+}
+
+/* Logo lockup: the official NidusLab emblem (unaltered raster) + the two-tone wordmark. */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+/* Theme-bound images: both versions are in the markup and only the current theme's shows (the NidusLab
+   logo is teal under the NidusERP theme, violet under the NidusLab theme). ERP is the default, so it also
+   shows when no theme is set (no JavaScript). */
+:root:not([data-brand='lab']) .only-lab,
+[data-brand='lab'] .only-erp {
+  display: none;
+}
+.brand__mark {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: hsl(var(--color-logo-tile));
+  object-fit: contain;
+}
+.brand__word {
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: hsl(var(--color-foreground));
+}
+.brand__word span {
+  font-weight: 500;
+  color: hsl(var(--color-primary));
+}
+/* Navbar lockup = NidusERP's top-bar lockup (nidus-logo.tsx, size "lg"; owner, 2026-11-19): a 40px mark beside a
+   30px word, "Nidus" semibold and the suffix medium, tracking-tight, no gap.
+   Matched OPTICALLY, as NidusERP tunes its own lockup: its hexagon's ink fills ~77% of the 40px box (~31px), while
+   the NidusLab artwork fills only ~62% of its image (transparent margins of ~18%). So the image is drawn at 50px
+   (artwork ≈ 31px) with -5px margins, which keeps its layout box at 40px (the 64px bar is untouched) and leaves
+   ~4.5px between the artwork and the word, as NidusERP's built-in gutter does. */
+.site-nav .brand {
+  gap: 0;
+}
+.site-nav .brand__mark {
+  width: 50px;
+  height: 50px;
+  margin: -5px;
+  background: transparent;
+}
+.site-nav .brand__word {
+  font-size: 1.875rem;
+  letter-spacing: -0.025em;
+}
+
+/* Mega menu (Products) — a disclosure panel under the bar. */
+.mega {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  padding: 0.75rem var(--gutter) 1.25rem;
+}
+.mega__panel {
+  max-width: 64rem;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-xl);
+  background: hsl(var(--color-popover));
+  box-shadow: var(--shadow-lg);
+  animation: rise-in 0.35s var(--ease-out) both;
+}
+.mega__label {
+  margin-bottom: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: hsl(var(--color-muted-foreground));
+}
+.mega__list {
+  display: grid;
+  gap: 0.25rem;
+}
+.mega__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.6rem;
+  border-radius: var(--radius-lg);
+  transition: background-color var(--dur-fast) var(--ease-std);
+}
+.mega__item:hover,
+.mega__item:focus-visible {
+  background: hsl(var(--color-accent));
+}
+.mega__name {
+  display: block;
+  font-weight: 600;
+  font-size: var(--text-sm);
+  line-height: 1.3;
+}
+.mega__desc {
+  display: block;
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+  line-height: 1.4;
+}
+.mega__foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px dashed hsl(var(--color-border));
+}
+
+/* Sign-in menu (small dropdown). */
+.menu {
+  position: relative;
+}
+.menu__panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  min-width: 15rem;
+  padding: 0.5rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-xl);
+  background: hsl(var(--color-popover));
+  box-shadow: var(--shadow-lg);
+  animation: rise-in 0.3s var(--ease-out) both;
+}
+.menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.menu__item:hover,
+.menu__item:focus-visible {
+  background: hsl(var(--color-accent));
+}
+.menu__item svg {
+  width: 16px;
+  height: 16px;
+  color: hsl(var(--color-muted-foreground));
+}
+
+/* Drawer (< 1180px). Height animates 0fr → 1fr (no JS measuring). */
+.drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  /* dvh = the screen height a phone shows right now. With plain vh (the height with the browser's address bar
+     hidden), the drawer's last links sat under the address bar. vh stays as the fallback for older browsers. */
+  max-height: calc(100vh - var(--nav-h));
+  max-height: calc(100dvh - var(--nav-h));
+  border-top: 1px solid transparent;
+  background: hsl(var(--color-background));
+  transition: grid-template-rows var(--dur-base) var(--ease-out), border-color var(--dur-base);
+}
+.drawer.is-open {
+  grid-template-rows: 1fr;
+  border-top-color: hsl(var(--color-border));
+  box-shadow: var(--shadow-lg);
+}
+/* The 1fr row is capped by the drawer's max-height, so the INNER box is the one that must scroll. It used to hide
+   its overflow, which cut off every link below the screen (the sign-in links and the button on phones and tablets;
+   mobile audit, 2026-11-19). It hides overflow only while closed or animating shut. overscroll-behavior keeps a
+   swipe at the drawer's end from scrolling the page behind it. */
+.drawer__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+.drawer.is-open .drawer__inner {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.drawer__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem var(--gutter) 1.25rem;
+}
+.drawer__label {
+  padding: 0.75rem 0.5rem 0.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: hsl(var(--color-muted-foreground));
+}
+.drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  font-weight: 500;
+}
+.drawer__link:hover {
+  background: hsl(var(--color-accent));
+}
+.drawer__link[aria-current='page'] {
+  color: hsl(var(--color-primary));
+}
+.drawer .btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   COLOUR THEME TOGGLE — one button, two themes (owner request, docs/01 §10).
+   A pill with both brand dots; the knob sits behind the active theme.
+   ════════════════════════════════════════════════════════════════════════════ */
+.theme-toggle {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  height: 44px;
+  padding: 3px;
+  border: 1px solid hsl(var(--color-input) / 0.6);
+  border-radius: 999px;
+  background: hsl(var(--color-muted));
+  font-size: var(--text-xs);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.theme-toggle__knob {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: hsl(var(--color-card));
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+[data-brand='lab'] .theme-toggle__knob {
+  transform: translateX(100%);
+}
+.theme-toggle__opt {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding-inline: 0.6rem;
+  color: hsl(var(--color-muted-foreground));
+  transition: color var(--dur-fast) var(--ease-std);
+}
+.theme-toggle__opt::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.theme-toggle__opt--erp::before {
+  background: hsl(176 68% 27%); /* fixed swatches: they name the themes, so they never change */
+}
+.theme-toggle__opt--lab::before {
+  background: hsl(256 73% 53%);
+}
+/* On small phones the toggle shows only its two colour dots (its accessible name still says everything),
+   so logo + toggle + menu button fit in 360px. */
+@media (max-width: 479px) {
+  .theme-toggle__txt {
+    display: none;
+  }
+  .theme-toggle__opt {
+    min-width: 30px;
+    padding-inline: 0.5rem;
+  }
+}
+@media (max-width: 359px) {
+  .theme-toggle__opt {
+    min-width: 26px;
+    padding-inline: 0.4rem;
+  }
+}
+[data-brand='erp'] .theme-toggle__opt--erp,
+:root:not([data-brand='lab']) .theme-toggle__opt--erp,
+[data-brand='lab'] .theme-toggle__opt--lab {
+  color: hsl(var(--color-foreground));
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   BUTTONS — ui/button.tsx (radius 8px, 500 weight; lg = 44px tall).
+   ════════════════════════════════════════════════════════════════════════════ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-std), color var(--dur-fast) var(--ease-std),
+    border-color var(--dur-fast) var(--ease-std), box-shadow var(--dur-fast) var(--ease-std);
+}
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.btn--lg {
+  min-height: 48px;
+  padding-inline: 1.75rem;
+  font-size: var(--text-sm);
+}
+.btn--sm {
+  min-height: 44px;
+  padding-inline: 0.85rem;
+}
+.btn--primary {
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-primary-foreground));
+}
+.btn--primary:hover {
+  background: hsl(var(--color-primary) / 0.9);
+}
+.btn--outline {
+  border-color: hsl(var(--color-input));
+  background: hsl(var(--color-background));
+  color: hsl(var(--color-foreground));
+}
+.btn--outline:hover {
+  background: hsl(var(--color-accent));
+  color: hsl(var(--color-accent-foreground));
+}
+.btn--ghost {
+  color: hsl(var(--color-foreground));
+}
+.btn--ghost:hover {
+  background: hsl(var(--color-accent));
+}
+/* Inverted pair for the teal/violet CTA band. */
+.btn--inverse {
+  background: hsl(var(--color-primary-foreground));
+  color: hsl(var(--color-primary));
+}
+.btn--inverse:hover {
+  background: hsl(var(--color-primary-foreground) / 0.9);
+}
+.btn--inverse-outline {
+  border-color: hsl(var(--color-primary-foreground) / 0.45);
+  color: hsl(var(--color-primary-foreground));
+}
+.btn--inverse-outline:hover {
+  background: hsl(var(--color-primary-foreground) / 0.12);
+}
+.btn-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Text link with a trailing arrow (card footers, "See all …"). */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: hsl(var(--color-primary));
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+/* Touch screens: an invisible 44px-tall tap area around "Learn more →" links (they are 23px tall). A pseudo-element,
+   so nothing in the layout moves (mobile audit, 2026-11-19). */
+@media (pointer: coarse) {
+  .arrow-link {
+    position: relative;
+  }
+  .arrow-link::before {
+    content: '';
+    position: absolute;
+    inset: -0.65rem -0.35rem;
+  }
+}
+.arrow-link svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.arrow-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   HEADING PRIMITIVES — section-heading.tsx: Eyebrow (ledger account-code label),
+   DoubleRule (debit/credit hairlines), SectionHeading.
+   ════════════════════════════════════════════════════════════════════════════ */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: hsl(var(--color-primary));
+}
+.eyebrow::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  background: hsl(var(--color-primary));
+  box-shadow: 0 0 0 3px hsl(var(--color-primary) / 0.16);
+}
+.double-rule {
+  display: block;
+  width: 48px;
+  height: 4px;
+  border-top: 1px solid hsl(var(--color-primary));
+  border-bottom: 1px solid hsl(var(--color-primary) / 0.5);
+}
+.section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 42rem; /* NidusERP section heading: max-w-2xl */
+  margin-inline: auto;
+  text-align: center;
+}
+.section-head--left {
+  align-items: flex-start;
+  margin-inline: 0;
+  text-align: left;
+}
+.section-head__title {
+  margin-top: 1.25rem;
+  font-size: var(--text-h2);
+  line-height: 1.1;
+}
+.section-head .double-rule {
+  margin-top: 1.25rem;
+}
+.section-head__lede {
+  margin-top: 1.25rem;
+  font-size: var(--text-lede);
+  line-height: var(--leading-body);
+  color: hsl(var(--color-muted-foreground));
+}
+.lede {
+  font-size: var(--text-lede);
+  line-height: var(--leading-body);
+  color: hsl(var(--color-muted-foreground));
+}
+.muted {
+  color: hsl(var(--color-muted-foreground));
+}
+.accent {
+  color: hsl(var(--color-primary));
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   CARD — landing-ui.ts cardClass/iconTileClass/cardHeadingClass: lift −6px,
+   teal border, shadow-lg; icon tile fills; title turns primary.
+   Every card hovers, as on the NidusERP landing (owner, 2026-11-19: "Apply hover effects here just like the
+   cards of niduserp landing page, and everywhere else where applicable"). .card--static opts out: cards that
+   hold a form or a panel the visitor works inside, where movement would get in the way.
+   ════════════════════════════════════════════════════════════════════════════ */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-xl);
+  background: hsl(var(--color-card));
+  color: hsl(var(--color-card-foreground));
+  transition: transform var(--dur-hover) var(--ease-std), border-color var(--dur-hover) var(--ease-std),
+    box-shadow var(--dur-hover) var(--ease-std);
+}
+.card:not(.card--static):hover,
+.card:not(.card--static):focus-within {
+  border-color: hsl(var(--color-primary) / 0.4);
+  box-shadow: var(--shadow-lg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card:not(.card--static):hover {
+    transform: translateY(-6px);
+  }
+}
+.card__title {
+  margin-top: 1rem;
+  font-size: var(--text-h3);
+  transition: color var(--dur-hover) var(--ease-std);
+}
+.card:not(.card--static):hover .card__title {
+  color: hsl(var(--color-primary));
+}
+.card__text {
+  margin-top: 0.5rem;
+  color: hsl(var(--color-muted-foreground));
+}
+.card__foot {
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+.card--featured {
+  border-color: hsl(var(--color-primary) / 0.4);
+  box-shadow: var(--shadow-md);
+}
+.card--featured::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to bottom right, hsl(var(--color-primary) / 0.06), transparent 60%);
+  pointer-events: none;
+}
+.icon-tile {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-lg);
+  background: hsl(var(--color-accent));
+  color: hsl(var(--color-primary));
+  transition: background-color var(--dur-hover) var(--ease-std), color var(--dur-hover) var(--ease-std);
+}
+.icon-tile svg {
+  width: 22px;
+  height: 22px;
+}
+.card:not(.card--static):hover .icon-tile {
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-primary-foreground));
+}
+.card__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: hsl(var(--color-primary));
+}
+.ticks {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+.ticks li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+.ticks svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+  color: hsl(var(--color-primary));
+}
+
+/* Checklist with a CSS-drawn tick (keeps long lists free of repeated inline SVG). */
+.checklist {
+  display: grid;
+  gap: 0.6rem;
+}
+.checklist li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+.checklist li::before {
+  content: '';
+  position: absolute;
+  left: 0.3rem;
+  top: 0.32em;
+  width: 0.4rem;
+  height: 0.75rem;
+  border: solid hsl(var(--color-primary));
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+.checklist--2 {
+  column-gap: 2rem;
+}
+@media (min-width: 640px) {
+  .checklist--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Editorial claim card ("ahead"): mono label + short double rule that extends on hover + watermark. */
+.claim {
+  overflow: hidden;
+}
+.claim .double-rule {
+  width: 28px;
+  margin-top: 0.5rem;
+  transform-origin: left;
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+.claim:hover .double-rule {
+  transform: scaleX(1.5);
+}
+.claim__mark {
+  position: absolute;
+  right: 0.75rem;
+  bottom: -0.75rem;
+  font-family: var(--font-mono);
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: hsl(var(--color-primary) / 0.06);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Ruled card (compliance column): a primary rule on the left that draws down on reveal. */
+.ruled {
+  overflow: hidden;
+}
+.ruled::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 3px;
+  background: hsl(var(--color-primary));
+  transform-origin: top;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   STATUS — MODULE_STATUS_META: Live (success) · In progress (warning) · Coming soon.
+   Always a dot AND a word (colour is never the only signal).
+   ════════════════════════════════════════════════════════════════════════════ */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: hsl(var(--color-muted-foreground));
+  white-space: nowrap;
+}
+.status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: hsl(var(--color-muted-foreground) / 0.55);
+}
+.status--live {
+  color: hsl(var(--color-success));
+}
+.status--live::before {
+  background: hsl(var(--color-success));
+}
+.status--progress::before {
+  background: hsl(var(--color-warning));
+}
+.status--soon::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px hsl(var(--color-muted-foreground) / 0.7);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   PRODUCT CARD — products-section.tsx: per-product hue as --pa, hue border,
+   hue-tinted hover shadow + wash, white logo tile, two-tone name, Visit pill.
+   ════════════════════════════════════════════════════════════════════════════ */
+.product-card {
+  --pa: var(--color-primary);
+  --pa-ink: var(--color-primary);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  border: 1px solid hsl(var(--pa) / 0.4);
+  border-radius: var(--radius-xl);
+  background: hsl(var(--color-card));
+  transition: transform var(--dur-hover) var(--ease-std), box-shadow var(--dur-hover) var(--ease-std),
+    border-color var(--dur-hover) var(--ease-std);
+}
+.product-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(135% 90% at 50% -10%, hsl(var(--pa) / 0.12), transparent 68%);
+  opacity: 0;
+  transition: opacity var(--dur-hover) var(--ease-std);
+  pointer-events: none;
+}
+.product-card:hover,
+.product-card:focus-within {
+  border-color: hsl(var(--pa) / 0.7);
+  box-shadow: 0 20px 48px -18px hsl(var(--pa) / 0.55);
+}
+.product-card:hover::before,
+.product-card:focus-within::before {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .product-card:hover {
+    transform: translateY(-6px);
+  }
+  .product-card--soon:hover {
+    transform: none; /* roadmap cards keep their colour but stay still: "alive, not clickable yet" */
+  }
+}
+.product-card--soon {
+  border-style: dashed;
+}
+/* Wide cards (NidusERP, NidusAgent) span two columns on large screens so a 7-card grid fills evenly. */
+@media (min-width: 1024px) {
+  .product-card--wide {
+    grid-column: span 2;
+  }
+}
+.product-card__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.product-card__name {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-display);
+  font-size: var(--text-name);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.product-card__name svg {
+  width: 16px;
+  height: 16px;
+  color: hsl(var(--color-muted-foreground));
+}
+.name-accent {
+  color: hsl(var(--pa-ink));
+}
+/* NidusERP's own lockup writes "ERP" in muted grey at medium weight, not in a hue (nidus-logo.tsx: suffix
+   'font-medium text-muted-foreground'; owner, 2026-11-19: "The "ERP" is gray, not green"). Only NidusERP:
+   every other product keeps its coloured accent. */
+.hue-erp .name-accent {
+  color: hsl(var(--color-muted-foreground));
+  font-weight: 500;
+}
+.product-card__cat {
+  margin-top: 0.15rem;
+  font-size: var(--text-cat);
+  color: hsl(var(--color-muted-foreground));
+}
+.product-card__text {
+  position: relative;
+  margin-top: 0.9rem;
+  color: hsl(var(--color-muted-foreground));
+}
+.dots {
+  position: relative;
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+}
+.dots li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: var(--text-sm);
+}
+.dots li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: hsl(var(--pa));
+  transform: translateY(-2px);
+}
+.product-card__foot {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: hsl(var(--color-primary)); /* a button is page UI: theme colour, never a product hue */
+  color: hsl(var(--color-primary-foreground));
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: filter var(--dur-fast) var(--ease-std);
+}
+.pill:hover {
+  filter: brightness(1.08);
+}
+.pill svg {
+  width: 15px;
+  height: 15px;
+}
+.pill--ghost {
+  background: hsl(var(--color-primary) / 0.1);
+  color: hsl(var(--color-accent-foreground));
+}
+
+/* Logo tile: official raster artwork on a constant white tile; lettered tile when no logo exists. */
+.logo-tile {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 5px;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-xl);
+  background: hsl(var(--color-logo-tile));
+  transition: transform var(--dur-hover) var(--ease-std);
+}
+.logo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.logo-tile--sm {
+  width: 36px;
+  height: 36px;
+  padding: 4px;
+  border-radius: var(--radius-lg);
+}
+.logo-tile--lg {
+  width: 64px;
+  height: 64px;
+  padding: 7px;
+}
+.logo-tile--letter {
+  padding: 0;
+  border-color: hsl(var(--pa) / 0.35);
+  background: hsl(var(--pa) / 0.12);
+  color: hsl(var(--pa-ink));
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.product-card:hover .logo-tile,
+.card:not(.card--static):hover .logo-tile {
+  transform: rotate(-3deg) scale(1.05);
+}
+
+/* Per-product hue hooks (set --pa / --pa-ink on any element). */
+.hue-erp { --pa: var(--color-product-erp); --pa-ink: var(--color-product-erp-ink); }
+.hue-lab { --pa: var(--color-product-lab); --pa-ink: var(--color-product-lab-ink); }
+.hue-eco { --pa: var(--color-product-eco); --pa-ink: var(--color-product-eco-ink); } /* the Nidus ecosystem: static */
+.hue-job { --pa: var(--color-product-job); --pa-ink: var(--color-product-job-ink); }
+.hue-time { --pa: var(--color-product-time); --pa-ink: var(--color-product-time-ink); }
+.hue-azk { --pa: var(--color-product-azk); --pa-ink: var(--color-product-azk-ink); }
+.hue-edu { --pa: var(--color-product-edu); --pa-ink: var(--color-product-edu-ink); }
+.hue-campus { --pa: var(--color-product-campus); --pa-ink: var(--color-product-campus-ink); }
+.hue-agent { --pa: var(--color-product-agent); --pa-ink: var(--color-product-agent-ink); }
+.hue-cart { --pa: var(--color-product-cart); --pa-ink: var(--color-product-cart-ink); }
+.hue-soon { --pa: var(--color-product-soon); --pa-ink: var(--color-product-soon-ink); }
+.hue-custom { --pa: var(--color-node-custom); --pa-ink: var(--color-accent-warm-ink); }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   TABS — reports-explorer.tsx: ARIA tablist with a sliding active pill.
+   Vertical from 768px; a horizontal scroll strip below.
+   ════════════════════════════════════════════════════════════════════════════ */
+.tabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-xl);
+  background: hsl(var(--color-card));
+  box-shadow: var(--shadow-sm);
+}
+.tabs__list {
+  position: relative;
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding: 0.75rem;
+  border-bottom: 1px solid hsl(var(--color-border));
+  background: hsl(var(--color-muted) / 0.5);
+  scrollbar-width: none;
+}
+.tabs__list::-webkit-scrollbar {
+  display: none;
+}
+.tabs__tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 48px;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-lg);
+  text-align: left;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-std);
+}
+.tabs__tab:hover {
+  background: hsl(var(--color-muted));
+}
+.tabs__tab[aria-selected='true'] {
+  color: hsl(var(--color-accent-foreground));
+  background: transparent;
+}
+.tabs__tab .icon-tile {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-md);
+  background: hsl(var(--color-card));
+  color: hsl(var(--color-primary));
+}
+.tabs__tab .icon-tile svg {
+  width: 16px;
+  height: 16px;
+}
+.tabs__label {
+  flex: 1;
+}
+/* How many items the tab holds (NidusERP: font-mono text-xs, shown from md). */
+.tabs__count {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+}
+@media (min-width: 768px) {
+  .tabs__count {
+    display: inline;
+  }
+}
+.tabs__tab[aria-selected='true'] .icon-tile {
+  border-color: transparent;
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-primary-foreground));
+}
+/* Hover (owner, 2026-11-19: "It doesn't have the hover effects"): the panel answers like every card — teal border,
+   deeper shadow (NidusERP's explorer: transition-shadow 500ms, hover:shadow-md, inside a tilt card); a tab's
+   icon tile picks up a teal edge. */
+.tabs {
+  transition: border-color var(--dur-hover) var(--ease-std), box-shadow 500ms var(--ease-std);
+}
+.tabs:hover {
+  border-color: hsl(var(--color-primary) / 0.4);
+  box-shadow: var(--shadow-lg);
+}
+.tabs__tab .icon-tile {
+  transition: border-color var(--dur-fast) var(--ease-std), background-color var(--dur-fast) var(--ease-std),
+    color var(--dur-fast) var(--ease-std);
+}
+.tabs__tab:hover .icon-tile {
+  border-color: hsl(var(--color-primary) / 0.5);
+}
+.tabs__pill {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  top: 0;
+  border-radius: var(--radius-lg);
+  background: hsl(var(--color-accent));
+  transition: transform 400ms var(--ease-out), width 400ms var(--ease-out), height 400ms var(--ease-out);
+  pointer-events: none;
+}
+.tabs__panel {
+  padding: 1.5rem;
+}
+.tabs__panel[hidden] {
+  display: none;
+}
+/* Phones (mobile audit, 2026-11-19). A short horizontal tab row (the home page's three steps) stacks when it does
+   not fit, so no tab hides off-screen; it fits in one row from about 540px. */
+@media (max-width: 559px) {
+  .tabs:not(.tabs--vertical) .tabs__list {
+    flex-direction: column;
+    overflow: visible;
+  }
+  .tabs:not(.tabs--vertical) .tabs__tab {
+    width: 100%;
+  }
+}
+/* A long tab row that scrolls sideways (the product explorers on phones) fades at the edge where more tabs wait,
+   so it reads as "swipe for more"; widgets.js sets the two classes from the scroll position. */
+.tabs__list.has-more-end {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+}
+.tabs__list.has-more-start {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 3rem), transparent);
+}
+.tabs__list.has-more-start.has-more-end {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+}
+.tabs__panel.is-entering {
+  animation: rise-in 0.35s var(--ease-out) both;
+}
+@media (min-width: 768px) {
+  .tabs--vertical {
+    grid-template-columns: 17rem minmax(0, 1fr);
+  }
+  .tabs--vertical .tabs__list {
+    flex-direction: column;
+    overflow: visible;
+    border-bottom: 0;
+    border-right: 1px solid hsl(var(--color-border));
+  }
+  .tabs--vertical .tabs__tab {
+    width: 100%;
+    white-space: normal;
+  }
+  .tabs__panel {
+    padding: 1.75rem 2rem;
+  }
+}
+/* ── Explorer panel (reports-explorer.tsx): a headline figure beside example bars, then rows with badges.
+   The bars grow when the section first appears and again each time a tab shows its panel (a panel
+   leaving display:none restarts its animations), and never under reduced motion. ── */
+.explorer__head {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px dashed hsl(var(--color-border));
+}
+@media (min-width: 640px) {
+  .explorer__head {
+    flex-direction: row;
+    align-items: center;
+    gap: 1.75rem;
+  }
+}
+.explorer__metric {
+  display: flex;
+  flex-direction: column;
+  min-width: 8.25rem;
+}
+.explorer__big {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.2;
+  color: hsl(var(--color-primary));
+}
+.explorer__cap {
+  margin-top: 0.125rem;
+  font-size: var(--text-sm);
+  color: hsl(var(--color-muted-foreground));
+}
+.explorer__bars {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+.bar {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) 2.5rem;
+  align-items: center;
+  gap: 0.75rem;
+}
+.bar__label {
+  font-size: var(--text-sm);
+  color: hsl(var(--color-muted-foreground));
+}
+.bar__track {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: hsl(var(--color-muted));
+}
+.bar__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--v);
+  border-radius: inherit;
+  background: hsl(var(--color-primary));
+  transform-origin: left;
+}
+/* The bright tip dot at the end of each bar. */
+.bar__fill::after {
+  content: '';
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: hsl(var(--color-primary-foreground) / 0.9);
+  transform: translateY(-50%);
+}
+/* A 0% bar (e.g. an auditor's write access) shows an empty track, without the tip dot. */
+.bar--zero .bar__fill::after {
+  display: none;
+}
+.bar__pct {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .explorer.is-in .bar__fill {
+    animation: bar-grow 0.9s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 60ms + 80ms);
+  }
+}
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+.explorer__rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 1.75rem;
+}
+@media (min-width: 640px) {
+  .explorer__rows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.explorer__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 0.625rem;
+  border-bottom: 1px solid hsl(var(--color-border) / 0.7);
+  font-size: var(--text-sm);
+  transition: color var(--dur-fast) var(--ease-std);
+}
+.explorer__row:hover {
+  color: hsl(var(--color-primary));
+}
+/* the row's badge fills solid as the row is hovered */
+.explorer__row .badge {
+  transition: background-color var(--dur-fast) var(--ease-std), color var(--dur-fast) var(--ease-std);
+}
+.explorer__row:hover .badge {
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-primary-foreground));
+}
+/* Small mono tag (NidusERP: rounded-full bg-accent px-2 py-0.5 font-mono text-[0.7rem]). */
+.badge {
+  flex-shrink: 0;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: hsl(var(--color-accent));
+  color: hsl(var(--color-accent-foreground));
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  white-space: nowrap;
+}
+.explorer__note {
+  margin-top: 1.5rem;
+  font-size: var(--text-sm);
+  color: hsl(var(--color-muted-foreground));
+}
+.tabs.explorer .tabs__panel {
+  padding: 1.5rem;
+}
+@media (min-width: 768px) {
+  .tabs.explorer .tabs__panel {
+    padding: 1.75rem;
+  }
+}
+
+.feature-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 1.75rem;
+}
+@media (min-width: 640px) {
+  .feature-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.feature-list li {
+  display: flex;
+  gap: 0.6rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid hsl(var(--color-border) / 0.7);
+}
+.feature-list svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+  color: hsl(var(--color-primary));
+}
+
+/* Segmented switch (e.g. job seekers / employers). */
+.segmented {
+  display: inline-flex;
+  padding: 4px;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: 999px;
+  background: hsl(var(--color-muted));
+}
+.segmented__opt {
+  min-height: 44px;
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: hsl(var(--color-muted-foreground));
+}
+.segmented__opt[aria-pressed='true'] {
+  background: hsl(var(--color-card));
+  color: hsl(var(--color-foreground));
+  box-shadow: var(--shadow-sm);
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   FAQ — faq-section.tsx: single-open accordion, + rolls to ×, height 0 → auto.
+   ════════════════════════════════════════════════════════════════════════════ */
+.faq {
+  border-block: 1px solid hsl(var(--color-border));
+}
+.faq__item + .faq__item {
+  border-top: 1px solid hsl(var(--color-border));
+}
+.faq__btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: var(--text-lede);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.faq__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: hsl(var(--color-primary));
+  transition: transform var(--dur-hover) var(--ease-out);
+}
+.faq__icon svg {
+  width: 22px;
+  height: 22px;
+}
+.faq__btn[aria-expanded='true'] .faq__icon {
+  transform: rotate(45deg);
+}
+.faq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms var(--ease-out), opacity 280ms var(--ease-out);
+  opacity: 0;
+}
+.faq__panel.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.faq__panel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.faq__panel p {
+  padding: 0 2.5rem 1.25rem 0;
+  font-size: var(--text-read); /* NidusERP FAQ answer: text-sm → sm:text-base */
+  color: hsl(var(--color-muted-foreground));
+  max-width: var(--measure);
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   STEPS — getstarted-section.tsx: a REAL sequence, so numbered; a thread draws
+   through the row on large screens.
+   ════════════════════════════════════════════════════════════════════════════ */
+.steps {
+  position: relative;
+  counter-reset: step;
+}
+.steps__thread {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .steps__thread {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 46px;
+    height: 2px;
+    background: hsl(var(--color-primary) / 0.35);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.1s var(--ease-out) 0.2s;
+  }
+  .steps.is-in .steps__thread,
+  .no-motion .steps__thread {
+    transform: scaleX(1);
+  }
+}
+.step__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.step__num {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: hsl(var(--color-primary));
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   CONSOLE — engine-section.tsx terminal (used inside the always-dark band).
+   ════════════════════════════════════════════════════════════════════════════ */
+.console {
+  overflow: hidden;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-xl);
+  background: hsl(var(--color-card));
+  box-shadow: var(--shadow-lg);
+}
+.console__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid hsl(var(--color-border));
+}
+.console__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: hsl(var(--color-border));
+}
+.console__dot:first-child {
+  background: hsl(var(--color-accent-warm));
+}
+.console__title {
+  margin-left: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: hsl(var(--color-foreground) / 0.65);
+}
+.console__pace {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: hsl(var(--color-primary) / 0.5);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.console__body {
+  position: relative;
+  min-height: 19rem;
+  overflow: hidden;
+  padding: 1.1rem 1.1rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem; /* NidusERP engine terminal: text-[0.72rem] → sm:text-[0.82rem] */
+  line-height: 1.75;
+}
+@media (min-width: 640px) {
+  .console__body {
+    font-size: 0.82rem;
+  }
+}
+.console__line {
+  display: flex;
+  gap: 0.6rem;
+  color: hsl(var(--color-foreground) / 0.85);
+}
+.console__line .ok {
+  color: hsl(var(--color-success));
+  flex-shrink: 0;
+}
+/* Which product a check belongs to — a fixed column, like a package name in a CLI run. */
+.console__tag {
+  flex: 0 0 auto;
+  min-width: 11ch;
+  color: hsl(var(--color-muted-foreground));
+}
+.console__text {
+  min-width: 0;
+}
+.console__cmd {
+  color: hsl(var(--color-primary));
+}
+.console__caret {
+  display: inline-block;
+  margin-left: 2px;
+  color: hsl(var(--color-primary));
+}
+.console__scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 6rem;
+  transform: translateY(-100%);
+  background: linear-gradient(to bottom, transparent, hsl(var(--color-primary) / 0.05), transparent);
+  pointer-events: none;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   MARQUEE — marquee-band.tsx (w-0 min-w-full is load-bearing: no page overflow).
+   ════════════════════════════════════════════════════════════════════════════ */
+.marquee {
+  width: 0;
+  min-width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+}
+.marquee__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+}
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   BORDER BEAM — fx/border-beam.tsx: a conic beam circling a 1.5px masked ring.
+   Budget: at most three per page.
+   ════════════════════════════════════════════════════════════════════════════ */
+.beam {
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  overflow: hidden;
+}
+.beam::before {
+  content: '';
+  position: absolute;
+  inset: -75%;
+  aspect-ratio: 1;
+  margin: auto;
+  background: conic-gradient(from 0deg, transparent 0deg, transparent 150deg, hsl(var(--color-accent-warm) / 0.7) 175deg,
+      transparent 200deg, transparent 330deg, hsl(var(--color-primary) / 0.9) 355deg, transparent 360deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .beam {
+    -webkit-mask: none;
+    mask: none;
+    padding: 0;
+    border: 1px solid hsl(var(--color-primary) / 0.3);
+  }
+  .beam::before {
+    display: none;
+  }
+}
+
+/* Floating mono chips (fx/floating-glyphs.tsx) — decorative, aria-hidden, desktop only. */
+.glyph {
+  position: absolute;
+  display: none;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-md);
+  background: hsl(var(--color-card) / 0.7);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+  white-space: nowrap;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .glyph {
+    display: block;
+  }
+}
+
+/* Tilt stage (fx/tilt-card.tsx) — JS writes --rx/--ry on fine pointers only. */
+.tilt {
+  perspective: 1000px;
+}
+.tilt__inner {
+  position: relative;
+  height: 100%;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.tilt__glare {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-xl);
+  opacity: 0;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), hsl(var(--color-primary) / 0.08), transparent 70%);
+  transition: opacity var(--dur-hover);
+  pointer-events: none;
+}
+.tilt.is-active .tilt__glare {
+  opacity: 1;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   CTA BAND — landing-cta.tsx: radius 24px, solid primary, drifting circles,
+   grid echo, the double-rule mark, inverted buttons, the ONE looping ping.
+   ════════════════════════════════════════════════════════════════════════════ */
+.cta-band {
+  position: relative;
+  max-width: 64rem;
+  margin-inline: auto;
+  overflow: hidden;
+  padding: 3.5rem 1.5rem;
+  border-radius: var(--radius-3xl);
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-primary-foreground));
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+@media (min-width: 640px) {
+  .cta-band {
+    padding-block: 5rem;
+  }
+}
+.cta-band__title {
+  position: relative;
+  font-size: var(--text-h2);
+}
+.cta-band__text {
+  position: relative;
+  max-width: 36rem;
+  margin: 1rem auto 0;
+  font-size: var(--text-lede);
+  color: hsl(var(--color-primary-foreground) / 0.9);
+}
+.cta-band .actions {
+  position: relative;
+  justify-content: center;
+  margin-top: 2rem;
+}
+.cta-band__fine {
+  position: relative;
+  margin-top: 1.5rem;
+  font-size: var(--text-sm);
+  color: hsl(var(--color-primary-foreground) / 0.85);
+}
+.cta-band__orb {
+  position: absolute;
+  border-radius: 50%;
+  background: hsl(var(--color-primary-foreground) / 0.1);
+  filter: blur(48px);
+  pointer-events: none;
+}
+.cta-band__ring {
+  position: absolute;
+  border: 1px solid hsl(var(--color-primary-foreground) / 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.cta-band__glyph {
+  position: absolute;
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 5.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: hsl(var(--color-primary-foreground) / 0.1);
+  pointer-events: none;
+  user-select: none;
+}
+.cta-band__rule {
+  position: absolute;
+  display: none;
+  width: 80px;
+  height: 5px;
+  border-top: 1px solid hsl(var(--color-primary-foreground) / 0.14);
+  border-bottom: 1px solid hsl(var(--color-primary-foreground) / 0.14);
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .cta-band__glyph,
+  .cta-band__rule {
+    display: block;
+  }
+}
+.ping {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  background: hsl(var(--color-primary-foreground) / 0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* A decorative full-bleed layer behind a section's content (glows, orbs). */
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Ledger-paper grid (fx/ledger-grid-bg.tsx) as a pure-CSS layer. */
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.grid-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, hsl(var(--grid-line, var(--color-border)) / 0.6) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--grid-line, var(--color-border)) / 0.6) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 25%, transparent 95%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 25%, transparent 95%);
+}
+.grid-bg--inverse {
+  --grid-line: var(--color-primary-foreground);
+}
+.grid-bg--inverse::before {
+  opacity: 0.1;
+}
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(64px);
+  pointer-events: none;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   PAGE HERO (inner pages) + breadcrumb.
+   ════════════════════════════════════════════════════════════════════════════ */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 3.5rem 3.5rem;
+}
+@media (min-width: 640px) {
+  .page-hero {
+    padding-block: 5rem 4.5rem;
+  }
+}
+.page-hero__inner {
+  position: relative;
+}
+.page-hero__title {
+  margin-top: 1.25rem;
+  font-size: var(--text-h1);
+  font-weight: 700;
+  line-height: 1.08;
+}
+.page-hero__lede {
+  margin-top: 1.25rem;
+  max-width: 36rem; /* NidusERP hero intro: max-w-xl, as on the home hero */
+}
+.page-hero .actions {
+  margin-top: 2rem;
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  font-size: var(--text-sm);
+  color: hsl(var(--color-muted-foreground));
+}
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.crumbs a:hover {
+  color: hsl(var(--color-primary));
+}
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.crumbs li + li::before {
+  content: '/';
+  margin-right: 0.4rem;
+  color: hsl(var(--color-border));
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   PLACEHOLDER — brief §5: dashed outline + "Needs real content" + data-todo.
+   ════════════════════════════════════════════════════════════════════════════ */
+.todo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border: 2px dashed hsl(var(--color-accent-warm) / 0.6);
+  border-radius: var(--radius-xl);
+  background: hsl(var(--color-accent-warm) / 0.06);
+}
+.todo__tag {
+  align-self: flex-start;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: hsl(var(--color-accent-warm));
+  color: hsl(var(--color-accent-warm-foreground));
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   FORMS — inputs follow the NidusERP Input classes (input-border 3:1, 16px text).
+   ════════════════════════════════════════════════════════════════════════════ */
+.form {
+  display: grid;
+  gap: 1.25rem;
+}
+.form__row {
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 640px) {
+  .form__row--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+.field__label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.field__label .opt {
+  font-weight: 400;
+  color: hsl(var(--color-muted-foreground));
+}
+.field__hint {
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+}
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid hsl(var(--color-input));
+  border-radius: var(--radius-md);
+  background: hsl(var(--color-background));
+  color: hsl(var(--color-foreground));
+  font-size: var(--text-input); /* 16px: readable, and stops iOS zooming on focus */
+  transition: border-color var(--dur-fast) var(--ease-std), box-shadow var(--dur-fast) var(--ease-std);
+}
+.textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+.input::placeholder,
+.textarea::placeholder {
+  color: hsl(var(--color-muted-foreground));
+}
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible {
+  outline: none;
+  border-color: hsl(var(--color-ring));
+  box-shadow: 0 0 0 3px hsl(var(--color-ring) / 0.2);
+}
+.field.has-error .input,
+.field.has-error .select,
+.field.has-error .textarea {
+  border-color: hsl(var(--color-destructive));
+}
+.field__error {
+  display: none;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: hsl(var(--color-destructive));
+}
+.field.has-error .field__error {
+  display: block;
+}
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid hsl(var(--color-input) / 0.7);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: hsl(var(--color-primary));
+}
+.check:has(input:checked) {
+  border-color: hsl(var(--color-primary));
+  background: hsl(var(--color-accent));
+}
+.consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: var(--text-sm);
+}
+/* The sentence sits in ONE span beside the box. Bare text plus a link inside a flex label became three separate
+   flex items: three narrow columns at 320px, and a stray gap before the comma at every width (mobile audit,
+   2026-11-19). */
+.consent input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 0.15rem;
+  accent-color: hsl(var(--color-primary));
+}
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.form-status {
+  font-size: var(--text-sm);
+}
+.form-success {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  padding: 2rem;
+  border: 1px solid hsl(var(--color-success) / 0.4);
+  border-radius: var(--radius-xl);
+  background: hsl(var(--color-success) / 0.07);
+}
+.form-success__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: hsl(var(--color-success) / 0.15);
+  color: hsl(var(--color-success));
+}
+
+/* Intent chooser on the contact form (a radio group styled as tabs). */
+.intents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.intent {
+  position: relative;
+}
+.intent input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+}
+.intent span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid hsl(var(--color-input) / 0.7);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast), border-color var(--dur-fast), color var(--dur-fast);
+}
+.intent input:checked + span {
+  border-color: hsl(var(--color-primary));
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-primary-foreground));
+}
+.intent input:focus-visible + span {
+  outline: 2px solid hsl(var(--color-ring));
+  outline-offset: 2px;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   PEOPLE — a monogram avatar (NidusERP's contact monogram language; no photos yet).
+   ════════════════════════════════════════════════════════════════════════════ */
+.person {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.person__avatar {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: hsl(var(--color-accent));
+  color: hsl(var(--color-accent-foreground));
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+.person__name {
+  font-weight: 600;
+  line-height: 1.3;
+}
+.person__role {
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+  line-height: 1.4;
+}
+
+/* Quote card for testimonials. */
+.quote {
+  font-size: var(--text-lede);
+  line-height: 1.6;
+}
+.quote::before {
+  content: '\201C';
+  display: block;
+  height: 2rem;
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  line-height: 1;
+  color: hsl(var(--color-primary) / 0.35);
+}
+
+/* Big figure (metrics) — mono, tabular. */
+.metric__value {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: hsl(var(--color-foreground));
+}
+.metric__label {
+  margin-top: 0.35rem;
+  color: hsl(var(--color-muted-foreground));
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   FOOTER — landing-footer.tsx: brand block + link columns + base line with the
+   mono easter-egg slot (here: the live time in both offices).
+   ════════════════════════════════════════════════════════════════════════════ */
+.site-footer {
+  padding-block: 3.5rem 2rem;
+  border-top: 1px solid hsl(var(--color-border));
+}
+/* Two link columns from the smallest phone up, under the full-width brand block: one column made the phone footer
+   about 1,800px of scrolling (mobile audit, 2026-11-19). The long links wrap inside their 44px rows at 320px. */
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 1.5rem;
+}
+.site-footer__brand {
+  grid-column: 1 / -1;
+}
+@media (min-width: 640px) {
+  .site-footer__grid {
+    gap: 2.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .site-footer__grid {
+    grid-template-columns: 1.6fr repeat(4, minmax(0, 1fr));
+  }
+  .site-footer__brand {
+    grid-column: auto;
+  }
+}
+.site-footer__about {
+  margin-top: 1rem;
+  max-width: 26ch; /* NidusERP footer: max-w-[26ch] */
+  color: hsl(var(--color-muted-foreground));
+}
+.site-footer__offices {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  font-size: var(--text-sm);
+  color: hsl(var(--color-muted-foreground));
+}
+.site-footer__offices strong {
+  display: block;
+  color: hsl(var(--color-foreground));
+  font-size: var(--text-sm);
+}
+.site-footer__heading {
+  margin-bottom: 0.85rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: hsl(var(--color-muted-foreground));
+}
+.site-footer__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere; /* an e-mail address in a half-width phone column breaks instead of sticking out */
+  transition: color var(--dur-fast) var(--ease-std);
+}
+.site-footer__link:hover {
+  color: hsl(var(--color-primary));
+}
+.site-footer__base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid hsl(var(--color-border));
+  font-size: var(--text-sm);
+  color: hsl(var(--color-muted-foreground));
+}
+.site-footer__clock {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.socials {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-lg);
+  color: hsl(var(--color-muted-foreground));
+  transition: color var(--dur-fast), border-color var(--dur-fast);
+}
+.socials a:hover {
+  color: hsl(var(--color-primary));
+  border-color: hsl(var(--color-primary) / 0.5);
+}
+.socials svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
+   SECTION RAIL — fx/section-rail.tsx (≥ 1440px, home only).
+   ════════════════════════════════════════════════════════════════════════════ */
+.rail {
+  position: fixed;
+  right: 1.25rem;
+  top: 50%;
+  z-index: 40;
+  display: none;
+  flex-direction: column;
+  gap: 0.6rem;
+  transform: translateY(-50%);
+}
+@media (min-width: 1440px) {
+  .rail {
+    display: flex;
+  }
+}
+.rail__link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--color-muted-foreground) / 0.75);
+}
+.rail__label {
+  font-size: var(--text-2xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--dur-fast);
+}
+.rail__link:hover .rail__label,
+.rail__link[aria-current='true'] .rail__label {
+  opacity: 1;
+}
+.rail__link[aria-current='true'] {
+  color: hsl(var(--color-primary));
+}
+.rail__tick {
+  position: relative;
+  width: 16px;
+  height: 1px;
+  background: hsl(var(--color-border));
+}
+.rail__link[aria-current='true'] .rail__tick {
+  height: 3px;
+  background: hsl(var(--color-primary));
+}
+
+/* Trust strip: a row of short checked facts (NidusERP hero trust strip); used on several pages. */
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid hsl(var(--color-border));
+}
+.trust li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: hsl(var(--color-muted-foreground));
+}
+.trust svg {
+  width: 18px;
+  height: 18px;
+  color: hsl(var(--color-primary));
+}
+
+/* Support channels row (named channels with icons); used on home and support pages. */
+.channels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+@media (min-width: 640px) {
+  .channels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .channels {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.channel {
+  display: flex;
+  gap: 0.85rem;
+  align-items: flex-start;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-xl);
+  background: hsl(var(--color-card));
+  transition: transform var(--dur-hover) var(--ease-std), border-color var(--dur-hover) var(--ease-std),
+    box-shadow var(--dur-hover) var(--ease-std);
+}
+/* The same hover as every card (NidusERP cardClass). */
+.channel:hover,
+.channel:focus-within {
+  border-color: hsl(var(--color-primary) / 0.4);
+  box-shadow: var(--shadow-lg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .channel:hover {
+    transform: translateY(-6px);
+  }
+}
+.channel:hover .icon-tile {
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-primary-foreground));
+}
+.channel__label {
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+}
+.channel__value {
+  font-weight: 600;
+  word-break: break-word;
+}
+.channel__value a:hover {
+  color: hsl(var(--color-primary));
+}
+
+/* ── The Nidus ecosystem logo around the site (owner's boss, 2026-11-19) ── */
+/* Products page hero: the emblem inside two orbit rings; the outer, dashed ring turns slowly. */
+.eco-hero {
+  gap: 2.5rem 4rem;
+}
+.eco-emblem {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(62%, 15rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+@media (min-width: 1024px) {
+  .eco-emblem {
+    width: min(100%, 22rem);
+  }
+}
+.eco-emblem img {
+  position: relative;
+  width: 58%;
+  height: auto;
+  filter: drop-shadow(0 18px 28px hsl(var(--color-primary) / 0.22));
+}
+.eco-emblem__ring {
+  position: absolute;
+  border-radius: 50%;
+}
+.eco-emblem__ring--outer {
+  inset: 0;
+  border: 1.5px dashed hsl(var(--color-primary) / 0.35);
+}
+.eco-emblem__ring--inner {
+  inset: 12%;
+  border: 1px solid hsl(var(--color-border));
+  background: radial-gradient(circle at 50% 40%, hsl(var(--color-card)) 58%, hsl(var(--color-primary) / 0.07));
+  box-shadow: var(--shadow-lg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .eco-emblem__ring--outer {
+    animation: orbit-spin 80s linear infinite;
+  }
+}
+/* "Part of the Nidus ecosystem": the logo takes the place of the label's square dot */
+.eyebrow--eco::before {
+  display: none;
+}
+.eyebrow--eco img {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+/* Products menu: the logo before "Explore the Nidus ecosystem" */
+/* Products menu footer: two equal tiles (owner, 2026-11-19: the ecosystem link alone as a tile left "Build it custom"
+   ignored). Same size, outline and type; each has its own badge — the ecosystem logo on white with a teal ring, and the
+   warm "{ }" the family map uses for custom software. */
+.mega__foot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.mega__tile {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 0.9rem 0.6rem 0.6rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-lg);
+  background: hsl(var(--color-card));
+  transition: border-color var(--dur-fast) var(--ease-std), box-shadow var(--dur-hover) var(--ease-std),
+    background-color var(--dur-fast) var(--ease-std);
+}
+.mega__tile:hover,
+.mega__tile:focus-visible {
+  border-color: hsl(var(--tile-tone) / 0.5);
+  background: hsl(var(--tile-tone) / 0.05);
+  box-shadow: 0 10px 24px -14px hsl(var(--tile-tone) / 0.6);
+}
+.mega__tile--eco {
+  --tile-tone: var(--color-product-eco);
+}
+.mega__tile--custom {
+  --tile-tone: var(--color-node-custom);
+}
+.mega__tile-badge {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+.mega__tile--eco .mega__tile-badge {
+  border: 1px solid hsl(var(--color-product-eco) / 0.35);
+  background: hsl(var(--color-card));
+  box-shadow: var(--shadow-sm);
+}
+.mega__tile--eco .mega__tile-badge img {
+  width: 30px;
+  height: 30px;
+}
+.mega__tile--custom .mega__tile-badge {
+  border: 1px solid hsl(var(--color-node-custom) / 0.4);
+  background: hsl(var(--color-node-custom) / 0.12);
+  color: hsl(var(--color-accent-warm-ink));
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.mega__tile-text {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.mega__tile-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: hsl(var(--color-foreground));
+}
+.mega__tile-title svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: hsl(var(--color-primary));
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.mega__tile:hover .mega__tile-title svg {
+  transform: translateX(3px);
+}
+.mega__tile-sub {
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+}

@@ -1,0 +1,150 @@
+/* assets/css/layout.css
+ *
+ * ROLE: page skeleton — container, section rhythm, the band alternation (plain / muted / always-dark)
+ * and the grids every page reuses. Values are NidusERP's: max-w-6xl container, px-5 → sm:px-8 gutters,
+ * py-16 → sm:py-24 section padding, 48px heading-to-content gap.
+ *
+ * Container width (owner, 2026-11-19: "I want it same as NidusERP landing page"): NidusERP's `max-w-6xl px-8` is
+ * border-box, so the gutters sit INSIDE the 72rem and the content is 1152 − 64 = 1088px wide. The max-widths below
+ * therefore include the gutters; adding them on top made this site 64px wider than NidusERP.
+ *
+ * Specificity note: sections set ONLY padding-block; components never set outer margins on a section,
+ * so section and component rules cannot cancel each other out.
+ */
+
+.container {
+  width: 100%;
+  max-width: var(--container); /* 72rem including gutters = NidusERP max-w-6xl px-5 sm:px-8 */
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container--narrow {
+  max-width: 48rem; /* = NidusERP's FAQ: max-w-3xl px-5 sm:px-8 */
+}
+.container--mid {
+  max-width: 64rem;
+}
+
+/* One vertical rhythm for every section. */
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+.section--tight {
+  padding-block: calc(var(--section-y) * 0.6);
+}
+.section--clip {
+  overflow: hidden; /* sections holding spinning or drifting decoration (NidusERP: required, not cosmetic) */
+}
+
+/* Band rhythm: plain → muted → plain … (NidusERP bg-muted/30 and /40). */
+.band--muted {
+  background: hsl(var(--color-muted) / 0.55);
+}
+
+/* The always-dark band: re-scopes the semantic tokens to dark values in BOTH colour themes, so every
+   component inside it adapts without extra classes (NidusERP scopes `.dark` onto its engine section). */
+.band--dark {
+  --color-background: var(--band-dark-bg);
+  --color-foreground: var(--band-dark-fg);
+  --color-card: var(--band-dark-card);
+  --color-card-foreground: var(--band-dark-fg);
+  --color-muted: var(--band-dark-card);
+  --color-muted-foreground: var(--band-dark-muted);
+  --color-border: var(--band-dark-border);
+  --color-primary: var(--band-dark-primary);
+  --color-primary-foreground: var(--band-dark-bg);
+  --color-accent: var(--band-dark-card);
+  --color-accent-foreground: var(--band-dark-primary);
+  --color-accent-warm: var(--band-dark-warm);
+  --color-accent-warm-ink: var(--band-dark-warm);
+  --color-success: var(--band-dark-success);
+  --shadow-ink: 0 0% 0%;
+  background: hsl(var(--color-background));
+  color: hsl(var(--color-foreground));
+}
+
+/* Heading → content gap (NidusERP mt-12 / sm:mt-16 on dense grids). */
+.section__body {
+  margin-top: 3rem;
+}
+@media (min-width: 640px) {
+  .section__body--loose {
+    margin-top: 4rem;
+  }
+}
+
+/* ── Grids (explicit 1-column base: an implicit auto track can grow with wide children) ── */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+.grid--gap-lg {
+  gap: 1.25rem;
+}
+@media (min-width: 640px) {
+  .grid--2,
+  .grid--3,
+  .grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .grid--6 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .span-2 {
+    grid-column: span 2;
+  }
+  .span-3 {
+    grid-column: span 3;
+  }
+}
+
+/* Two-column split used by heroes and left-aligned headings beside content. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (min-width: 1024px) {
+  .split {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 4rem;
+  }
+  .split--even {
+    grid-template-columns: 1fr 1fr;
+  }
+  .split--aside {
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: start;
+  }
+}
+
+/* Small stack helpers for vertical rhythm inside cards and columns. */
+.stack > * + * {
+  margin-top: 1rem;
+}
+.stack-sm > * + * {
+  margin-top: 0.5rem;
+}
+.center {
+  text-align: center;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.actions--center {
+  justify-content: center;
+}

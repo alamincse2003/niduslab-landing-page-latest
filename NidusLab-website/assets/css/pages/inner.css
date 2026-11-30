@@ -1,0 +1,1804 @@
+/* assets/css/pages/inner.css
+ *
+ * ROLE: layout pieces shared by the inner pages — product page heroes and their illustrative mockups,
+ * the about timeline, offices, the team grid, chips, the contact layout, legal reading layout and 404.
+ * Built only from the NidusERP vocabulary (cards, mono labels, dashed ledger rules, one teal accent).
+ */
+
+/* ── Product hero: copy beside an illustrative mockup (real features only; logged in CONTENT-TODO) ── */
+.product-hero__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+.product-hero__name {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+.product-hero .page-hero__title {
+  margin-top: 1rem;
+}
+.product-hero .status {
+  margin-top: 1rem;
+}
+/* The copy is anchored to the TOP of the row, right under the breadcrumb (owner, 2026-11-19: a gap opened between
+   the breadcrumb and the product name when the NidusTime mock grew). Centred against a tall mock, the copy would
+   slide down by half the difference; the same fix as the home hero (home.css .hero .split). */
+.product-hero .split {
+  align-items: start;
+}
+/* The mock screens on product pages are page UI: they follow the colour theme, not the product's hue. */
+.mock {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-xl);
+  background: hsl(var(--color-card));
+  box-shadow: var(--shadow-lg);
+  container-type: inline-size; /* the @container rules below adapt the window to its own width; it always sits in
+                                  a grid column, so its width never depends on its content */
+}
+.mock__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px dashed hsl(var(--color-border));
+}
+.mock__title {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: hsl(var(--color-primary));
+}
+.mock__sub {
+  flex: 1;
+  font-size: var(--text-sm);
+  color: hsl(var(--color-muted-foreground));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* A narrow demo window (phones, and the two-column hero at 1024 – 1279px): the subtitle moves to its own line under
+   the title instead of being cut to "Today · 16 e…"; the badge stays on the first line, at the right. A container
+   query, because the window's own width decides this, not the screen's (mobile audit, 2026-11-19). */
+@container (max-width: 479px) {
+  .mock__bar {
+    flex-wrap: wrap;
+    row-gap: 0.2rem;
+  }
+  .mock__sub {
+    order: 3;
+    flex-basis: 100%;
+    padding-left: calc(28px + 0.6rem); /* lines up with the title: icon width + the bar's gap */
+    white-space: normal;
+  }
+  .mock__badge {
+    margin-left: auto;
+  }
+}
+/* The NidusAgent window names three connected products ("Connected: NidusJob · NidusTime · NidusERP"), so its subtitle
+   takes its own line below 560px — at desktop size too, where it was cut to "…" (owner, 2026-11-20). */
+@container (max-width: 559px) {
+  .mock--agent .mock__bar {
+    flex-wrap: wrap;
+    row-gap: 0.2rem;
+  }
+  .mock--agent .mock__sub {
+    order: 3;
+    flex-basis: 100%;
+    padding-left: calc(28px + 0.6rem);
+    white-space: normal;
+  }
+  .mock--agent .mock__badge {
+    margin-left: auto;
+  }
+}
+.mock__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: hsl(var(--color-success) / 0.14);
+  color: hsl(var(--color-success));
+  font-size: var(--text-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mock__body {
+  padding: 1.1rem;
+}
+.mock__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.mock__stat {
+  padding: 0.85rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-lg);
+}
+.mock__stat strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.mock__stat span {
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+}
+.mock__rows {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+.mock__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: var(--text-sm);
+}
+.mock__row b {
+  flex-shrink: 0; /* an amount never wraps or squeezes; the label beside it wraps instead */
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* NidusCampus in a narrow window: the module count drops under the course name. Inline, "10 of 12" (wider than
+   "9 of 12") wrapped the row onto a second line and the demo grew mid-animation (mobile audit, 2026-11-19). */
+@container (max-width: 359px) {
+  .cmp-sep {
+    display: none;
+  }
+  .cmp-count {
+    display: block;
+    color: hsl(var(--color-muted-foreground));
+  }
+}
+/* NidusERP's journal in a narrow window: Debit above Credit, each line full width. Side by side at 320 – 360px,
+   "৳115,000" ran over "Sales Revenue" and past the window's edge (mobile audit, 2026-11-19). */
+@container (max-width: 419px) {
+  .erp-cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+}
+.mock__meter {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: hsl(var(--color-muted));
+}
+.mock__meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: hsl(var(--color-primary));
+}
+.mock__foot {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed hsl(var(--color-border));
+}
+.mock__eq {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: hsl(var(--color-success) / 0.15);
+  color: hsl(var(--color-success));
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+.mock__chat {
+  display: grid;
+  gap: 0.6rem;
+}
+.bubble {
+  max-width: 85%;
+  padding: 0.6rem 0.85rem;
+  border-radius: var(--radius-lg);
+  background: hsl(var(--color-muted));
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+.bubble--me {
+  justify-self: end;
+  background: hsl(var(--color-primary) / 0.12);
+}
+
+/* ── Rich mock (owner, 2026-11-19: "This also looks poor. Make it look rich"): a live product screen in the
+   NidusERP ledger-card manner — icon stat tiles with a change chip, a stacked "day at a glance" bar, a live
+   feed, a progress stepper and status chips. Status colours are semantic (success / destructive / warm /
+   primary), so they read the same in both themes. ── */
+.mock--rich .mock__body {
+  display: grid;
+  gap: 1rem;
+}
+.mock__icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-primary-foreground));
+}
+.mock__icon svg {
+  width: 16px;
+  height: 16px;
+}
+.mock__badge--live .live-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mock__badge--live .live-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: currentColor;
+    animation: live-ping 1.8s var(--ease-out) infinite;
+  }
+}
+@keyframes live-ping {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+/* Tones */
+.mtile--ok, .mseg--ok, .mdot--ok { --tone: var(--color-success); }
+.mtile--bad, .mseg--bad, .mdot--bad { --tone: var(--color-destructive); }
+.mtile--warn, .mseg--warn, .mdot--warn { --tone: var(--color-accent-warm); }
+.mtile--info, .mseg--info, .mdot--info { --tone: var(--color-muted-foreground); } /* planned time off: neutral, unlike present (green) */
+/* Stat tiles */
+.mtiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+@media (min-width: 480px) {
+  .mtiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.mtile {
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-lg);
+  background: linear-gradient(to bottom, hsl(var(--tone) / 0.06), transparent 70%), hsl(var(--color-card));
+}
+.mtile__icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 0.3rem;
+  border-radius: 50%;
+  background: hsl(var(--tone) / 0.14);
+  color: hsl(var(--tone));
+}
+.mtile__icon svg {
+  width: 14px;
+  height: 14px;
+}
+.mtile__num {
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.mtile__label {
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+}
+.mtile__delta {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  background: hsl(var(--color-muted));
+  color: hsl(var(--color-muted-foreground));
+}
+.mtile__delta--up {
+  background: hsl(var(--color-success) / 0.14);
+  color: hsl(var(--color-success));
+}
+/* Day at a glance: one stacked bar of the whole workforce */
+.mday__head,
+.msteps__title {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: var(--text-sm);
+}
+.mday__head b,
+.msteps__title b {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.mday__bar {
+  display: flex;
+  gap: 3px;
+  height: 10px;
+  margin-top: 0.5rem;
+}
+.mseg {
+  width: var(--w);
+  border-radius: 999px;
+  background: hsl(var(--tone));
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mock--rich .mseg {
+    animation: bar-grow 0.9s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 300ms);
+  }
+}
+.mday__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+  margin-top: 0.5rem;
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+}
+.mday__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.mday__legend b {
+  color: hsl(var(--color-foreground));
+  font-family: var(--font-mono);
+}
+.mdot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: hsl(var(--tone));
+}
+/* Live feed */
+.mfeed {
+  padding-top: 0.85rem;
+  border-top: 1px dashed hsl(var(--color-border));
+}
+.mfeed__title,
+.msteps__title span {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: hsl(var(--color-muted-foreground));
+}
+.mfeed ul {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+.mfeed__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'avatar name time' 'avatar via time';
+  align-items: center;
+  column-gap: 0.65rem;
+}
+@media (min-width: 480px) {
+  .mfeed__row {
+    grid-template-columns: auto 6.5rem minmax(0, 1fr) auto;
+    grid-template-areas: 'avatar name via time';
+  }
+}
+.mfeed__avatar {
+  grid-area: avatar;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: hsl(var(--color-accent));
+  color: hsl(var(--color-accent-foreground));
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+.mfeed__name {
+  grid-area: name;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.mfeed__via {
+  grid-area: via;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mfeed__via svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: hsl(var(--color-primary));
+}
+.mfeed__time {
+  grid-area: time;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--color-foreground));
+}
+/* Progress stepper */
+.msteps {
+  padding-top: 0.85rem;
+  border-top: 1px dashed hsl(var(--color-border));
+}
+.msteps__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 0.65rem;
+  counter-reset: none;
+}
+/* the track behind the dots, filled up to the current step */
+.msteps__list::before,
+.msteps__list::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 16.66%;
+  right: 16.66%;
+  height: 2px;
+  border-radius: 2px;
+  background: hsl(var(--color-border));
+}
+.msteps__list::after {
+  right: var(--rest, 50%); /* filled up to the current step; live-mocks.js moves it */
+  background: hsl(var(--color-primary));
+}
+.mstep {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+  text-align: center;
+}
+.mstep__dot {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid hsl(var(--color-border));
+  border-radius: 50%;
+  background: hsl(var(--color-card));
+}
+.mstep--done .mstep__dot {
+  border-color: hsl(var(--color-primary));
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-primary-foreground));
+}
+.mstep--done .mstep__dot svg {
+  width: 12px;
+  height: 12px;
+}
+.mstep--now {
+  color: hsl(var(--color-foreground));
+  font-weight: 600;
+}
+.mstep--now .mstep__dot {
+  border-color: hsl(var(--color-primary));
+  box-shadow: 0 0 0 4px hsl(var(--color-primary) / 0.15);
+}
+.mstep--now .mstep__dot::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: hsl(var(--color-primary));
+}
+/* Status chips */
+.mchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+/* Phones: one chip per line. In a wrapping row, a button whose label changes length ("Approving…") could move to
+   the line above or below and change the demo's height mid-animation (mobile audit, 2026-11-19). */
+@media (max-width: 479px) {
+  .mchips {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .mchips .mchip--btn {
+    min-height: 36px; /* easier to tap on a phone (two classes: beats the base rule further down) */
+  }
+}
+.mchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  color: hsl(var(--color-foreground));
+}
+.mchip svg {
+  width: 13px;
+  height: 13px;
+  color: hsl(var(--color-primary));
+}
+.mchip--ok {
+  border-color: hsl(var(--color-success) / 0.35);
+  background: hsl(var(--color-success) / 0.08);
+}
+.mchip--ok svg {
+  color: hsl(var(--color-success));
+}
+
+/* ── Chips (tech stack, tags) ── */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.chips li {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: 999px;
+  background: hsl(var(--color-card));
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+/* Chip links (jump lists): each chip is a 44px touch target. */
+.chips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: -0.3rem -0.75rem;
+  padding: 0 0.75rem;
+}
+.chips a:hover {
+  color: hsl(var(--color-primary));
+}
+
+/* ── About: dated timeline (a real sequence of years) ── */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.55rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: hsl(var(--color-border));
+}
+.timeline__item {
+  position: relative;
+  padding-left: 2.5rem;
+}
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 3px solid hsl(var(--color-background));
+  border-radius: 50%;
+  background: hsl(var(--color-primary));
+  box-shadow: 0 0 0 1px hsl(var(--color-primary) / 0.4);
+}
+.timeline__year {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: hsl(var(--color-primary));
+}
+.timeline__item h3 {
+  margin-top: 0.25rem;
+  font-size: var(--text-lg);
+}
+.timeline__item .checklist {
+  margin-top: 0.75rem;
+}
+
+/* ── Offices ── */
+.office__city {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+.office__addr {
+  margin-top: 0.5rem;
+  color: hsl(var(--color-muted-foreground));
+}
+.office__time {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+/* ── Team grid ── */
+.team-group + .team-group {
+  margin-top: 2.5rem;
+}
+.team-group__title {
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: hsl(var(--color-muted-foreground));
+}
+/* Portrait cards (owner, 2026-11-19): a square photo on top, name and role below. From 1024px each card keeps
+   the width it had at five to a row (13.6rem ≈ 218px) and FOUR share the full row width, the extra room going
+   into wider gaps (justify-content: space-between). 2 across on phones, 3 from 560px, 4 fluid from 768px. */
+.team {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (min-width: 560px) {
+  .team {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 768px) {
+  .team {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+@media (min-width: 1024px) {
+  .team {
+    grid-template-columns: repeat(4, 13.6rem);
+    justify-content: space-between;
+    row-gap: 1.25rem;
+  }
+}
+/* NidusERP's card hover: lift, brand border, deeper shadow; the photo eases in a little. */
+.member {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-xl);
+  background: hsl(var(--color-card));
+  transition: transform var(--dur-hover) var(--ease-std), border-color var(--dur-hover) var(--ease-std),
+    box-shadow var(--dur-hover) var(--ease-std);
+}
+.member:hover {
+  border-color: hsl(var(--color-primary) / 0.4);
+  box-shadow: var(--shadow-lg);
+}
+.member__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: hsl(var(--color-muted));
+  transition: transform 600ms var(--ease-out);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .member:hover {
+    transform: translateY(-6px);
+  }
+  .member:hover .member__photo {
+    transform: scale(1.04);
+  }
+}
+/* No photo yet: the initials fill the same square, so every card lines up. */
+.member__photo--initials {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(90% 70% at 30% 20%, hsl(var(--color-primary) / 0.14), transparent 70%),
+    hsl(var(--color-accent));
+  color: hsl(var(--color-accent-foreground));
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+}
+.member__body {
+  position: relative;
+  padding: 0.75rem 0.9rem 0.85rem;
+  border-top: 1px solid hsl(var(--color-border));
+  background: hsl(var(--color-card));
+}
+.member__name {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.3;
+  transition: color var(--dur-hover) var(--ease-std);
+}
+.member:hover .member__name {
+  color: hsl(var(--color-primary));
+}
+.member__role {
+  margin-top: 0.2rem;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: hsl(var(--color-muted-foreground));
+}
+
+/* ── The CEO feature card: a large portrait beside his name, role, a line from his message and the pledge. ── */
+.ceo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  margin-bottom: 3rem;
+  padding: 1.25rem;
+  border: 1px solid hsl(var(--color-primary) / 0.3);
+  border-radius: var(--radius-3xl);
+  background:
+    radial-gradient(120% 80% at 0% 0%, hsl(var(--color-primary) / 0.08), transparent 60%),
+    hsl(var(--color-card));
+  box-shadow: var(--shadow-lg);
+}
+@media (min-width: 768px) {
+  .ceo {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    align-items: center;
+    gap: 2.5rem;
+    padding: 1.75rem;
+  }
+}
+.ceo__photo {
+  position: relative;
+  max-width: 17rem;
+}
+.ceo__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-2xl);
+}
+/* An offset frame in the warm accent behind the portrait. */
+.ceo__photo::before {
+  content: '';
+  position: absolute;
+  inset: 0.6rem -0.6rem -0.6rem 0.6rem;
+  z-index: -1;
+  border: 2px solid hsl(var(--color-accent-warm));
+  border-radius: var(--radius-2xl);
+}
+.ceo__photo {
+  isolation: isolate;
+}
+.ceo__name {
+  margin-top: 0.6rem;
+  font-size: var(--text-h2);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.ceo__role {
+  margin-top: 0.35rem;
+  font-size: var(--text-sm);
+  color: hsl(var(--color-muted-foreground));
+}
+.ceo .double-rule {
+  margin-top: 1.1rem;
+}
+.ceo__quote {
+  margin-top: 1.1rem;
+  max-width: 40rem;
+  font-size: var(--text-lede);
+  line-height: var(--leading-body);
+}
+.ceo__quote p::before {
+  content: '\201C';
+  margin-right: 0.1em;
+  color: hsl(var(--color-primary));
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.ceo__quote p::after {
+  content: '\201D';
+  margin-left: 0.05em;
+  color: hsl(var(--color-primary));
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.ceo__pledge-title {
+  margin-top: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: hsl(var(--color-muted-foreground));
+}
+.ceo__pledge {
+  margin-top: 0.6rem;
+  font-size: var(--text-sm);
+}
+
+/* ── Contact layout ── */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .contact {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: 3rem;
+    align-items: start;
+  }
+}
+.contact__aside {
+  display: grid;
+  gap: 1rem;
+}
+.contact__aside .card {
+  padding: 1.25rem;
+}
+.contact__aside h2 {
+  font-size: var(--text-lg);
+}
+
+/* ── Legal reading layout (text carried over verbatim) ── */
+.legal {
+  max-width: 46rem;
+}
+.legal h2 {
+  margin-top: 2.25rem;
+  font-size: var(--text-xl);
+}
+.legal p,
+.legal li {
+  font-size: var(--text-read);
+  line-height: 1.7;
+}
+.legal p {
+  margin-top: 0.85rem;
+}
+.legal ul {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.legal-note {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid hsl(var(--color-accent-warm));
+  background: hsl(var(--color-accent-warm) / 0.08);
+  font-size: var(--text-sm);
+}
+
+/* ── Chooser (ecosystem: where to start) ── */
+.chooser {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+@media (min-width: 640px) {
+  .chooser {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .chooser {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.chooser a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+  padding: 1rem 1.25rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-xl);
+  background: hsl(var(--color-card));
+  font-weight: 600;
+  transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.chooser a:hover {
+  border-color: hsl(var(--color-primary) / 0.5);
+  box-shadow: var(--shadow-md);
+}
+.chooser small {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: hsl(var(--color-muted-foreground));
+}
+.chooser svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: hsl(var(--color-primary));
+}
+
+/* ── Industry blocks ── */
+.industry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding-block: 2.5rem;
+  border-top: 1px solid hsl(var(--color-border));
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+@media (min-width: 1024px) {
+  .industry {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 3rem;
+  }
+}
+.industry h2 {
+  font-size: var(--text-2xl);
+}
+.industry__products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid hsl(var(--pa, var(--color-primary)) / 0.45);
+  border-radius: 999px;
+  background: hsl(var(--pa, var(--color-primary)) / 0.08);
+  color: hsl(var(--pa-ink, var(--color-primary)));
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+a.tag:hover {
+  background: hsl(var(--pa, var(--color-primary)) / 0.16);
+}
+
+/* ── 404 ── */
+.nf {
+  padding-block: 5rem;
+  text-align: center;
+}
+.nf__code {
+  font-family: var(--font-mono);
+  font-size: clamp(4rem, 3rem + 5vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  color: hsl(var(--color-primary) / 0.18);
+}
+
+/* ── Live NidusAgent demo (assets/js/agent-demo.js; owner, 2026-11-19: "This should be live"): a fixed-height
+   conversation (so the hero never jumps), a message box the requests are typed into, "Try it" buttons, and the
+   agent's working shown as steps that tick off. ── */
+.agent {
+  display: grid;
+  /* An explicit 0-minimum column: with the implicit auto column, the one-line request being typed into the composer
+     (white-space: nowrap) widened the column past the window, so the "Try it" chips re-wrapped, the demo jumped
+     ~40px and the chips ran past the edge at 320px (mobile audit, 2026-11-20). Now the request ends in "…". */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem 1.1rem;
+}
+.agent__log {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  height: 20rem;
+  overflow-y: auto;
+  padding: 0.75rem 0.25rem 0.25rem 0;
+  scrollbar-width: thin;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 1.75rem);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 1.75rem);
+}
+/* messages sit at the bottom, like a chat, while the log can still scroll up */
+.agent__log > :first-child {
+  margin-top: auto;
+}
+html:not(.js) .agent__log {
+  height: auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html:not(.js) .agent__composer,
+html:not(.js) .agent__prompts {
+  display: none;
+}
+.agent__msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  max-width: 92%;
+}
+.agent__col {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.agent__col .bubble {
+  max-width: none;
+}
+.agent__avatar {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  border-radius: 50%;
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-primary-foreground));
+}
+.agent__avatar svg {
+  width: 15px;
+  height: 15px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .agent__in {
+    animation: rise-in 0.3s var(--ease-out) both;
+  }
+}
+/* Thinking: a header with bouncing dots, then the steps the agent takes */
+.agent__think {
+  padding: 0.55rem 0.75rem;
+  border: 1px dashed hsl(var(--color-border));
+  border-radius: var(--radius-lg);
+  background: hsl(var(--color-muted) / 0.45);
+}
+.agent__think-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: hsl(var(--color-primary));
+}
+.agent__think.is-done .agent__think-head {
+  color: hsl(var(--color-muted-foreground));
+}
+.agent__dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.agent__dots span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .agent__dots span {
+    animation: agent-dot 1s var(--ease-std) infinite;
+  }
+  .agent__dots span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .agent__dots span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+@keyframes agent-dot {
+  0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+.agent__steps {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+}
+.agent__steps:empty {
+  display: none;
+}
+.agent__step {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--text-xs);
+  color: hsl(var(--color-foreground) / 0.85);
+}
+.agent__spin {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border: 2px solid hsl(var(--color-primary) / 0.25);
+  border-top-color: hsl(var(--color-primary));
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .agent__spin {
+    animation: agent-spin 0.7s linear infinite;
+  }
+}
+@keyframes agent-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.agent__tick {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  color: hsl(var(--color-success));
+  stroke-width: 3;
+}
+/* What the agent hands back: a source, a file, a decision or a short list */
+.agent__card {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: var(--radius-lg);
+  background: hsl(var(--color-card));
+  box-shadow: var(--shadow-xs);
+}
+.agent__card--source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  justify-self: start;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: hsl(var(--color-muted-foreground));
+}
+.agent__card--source svg {
+  width: 12px;
+  height: 12px;
+  color: hsl(var(--color-primary));
+}
+.agent__file {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.agent__file-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: hsl(var(--color-destructive) / 0.1);
+  color: hsl(var(--color-destructive));
+}
+.agent__file-icon svg {
+  width: 17px;
+  height: 17px;
+}
+.agent__file-name {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.agent__file-meta {
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+}
+.agent__bars {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+}
+.agent__bar {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) 2.25rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+}
+.agent__bar b {
+  text-align: right;
+  font-family: var(--font-mono);
+  color: hsl(var(--color-foreground));
+}
+.agent__bar-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: hsl(var(--color-muted));
+}
+.agent__bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: hsl(var(--color-primary));
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .agent__bar-fill {
+    animation: bar-grow 0.8s var(--ease-out) both;
+  }
+}
+.agent__rows {
+  display: grid;
+  gap: 0.3rem;
+}
+.agent__rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: var(--text-sm);
+}
+.agent__rows b {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: hsl(var(--color-muted-foreground));
+}
+.agent__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+.agent__act {
+  min-height: 32px;
+  padding: 0 0.8rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  transition: background-color var(--dur-fast) var(--ease-std), border-color var(--dur-fast) var(--ease-std);
+}
+.agent__act:hover:not(:disabled) {
+  border-color: hsl(var(--color-primary) / 0.5);
+  background: hsl(var(--color-accent));
+}
+.agent__act--primary {
+  border-color: hsl(var(--color-primary));
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-primary-foreground));
+}
+.agent__act--primary:hover:not(:disabled) {
+  background: hsl(var(--color-primary));
+  filter: brightness(1.08);
+}
+.agent__act:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.agent__act.is-chosen {
+  opacity: 1;
+}
+/* The message box the requests are typed into */
+.agent__composer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.3rem 0.3rem 0.9rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: 999px;
+  background: hsl(var(--color-background));
+}
+.agent__input {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.agent__input:empty::before {
+  content: attr(data-placeholder);
+  color: hsl(var(--color-muted-foreground));
+}
+.agent__input.is-typing::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: hsl(var(--color-primary));
+}
+.agent__send {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-primary-foreground));
+  transition: transform var(--dur-fast) var(--ease-std);
+}
+.agent__send svg {
+  width: 16px;
+  height: 16px;
+}
+.agent__send.is-sending {
+  transform: scale(0.88);
+}
+/* "Try it": the visitor's own requests */
+.agent__prompts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.agent__try {
+  margin-right: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: hsl(var(--color-muted-foreground));
+}
+.agent__chip {
+  min-height: 34px;
+  padding: 0 0.8rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: 999px;
+  background: hsl(var(--color-card));
+  font-size: var(--text-xs);
+  font-weight: 500;
+  transition: border-color var(--dur-fast) var(--ease-std), background-color var(--dur-fast) var(--ease-std),
+    color var(--dur-fast) var(--ease-std);
+}
+.agent__chip:hover {
+  border-color: hsl(var(--color-primary) / 0.5);
+  background: hsl(var(--color-accent));
+  color: hsl(var(--color-accent-foreground));
+}
+.agent__chip.is-current {
+  border-color: hsl(var(--color-primary));
+  color: hsl(var(--color-accent-foreground));
+}
+.agent__chip[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+/* ── iALab, highlighted on the NidusAgent page (owner, 2026-11-19: "highlight the work iAlab in this page"):
+   the name in bold with a warm highlighter stroke, and a "Built by iALab" badge beside the product name. ── */
+.ialab {
+  padding: 0 0.12em;
+  border-radius: 3px;
+  font-weight: 700;
+  color: hsl(var(--color-foreground));
+  background: linear-gradient(to top, hsl(var(--color-accent-warm) / 0.35) 0 42%, transparent 42%);
+}
+.eyebrow .ialab {
+  color: inherit;
+  text-transform: none; /* keep the brand's own spelling inside an all-caps label */
+  letter-spacing: 0.04em;
+}
+.cta-band .ialab {
+  color: inherit;
+  background: linear-gradient(to top, hsl(var(--color-accent-warm) / 0.55) 0 42%, transparent 42%);
+}
+.ialab-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  margin-left: 0.4rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid hsl(var(--color-accent-warm) / 0.55);
+  border-radius: 999px;
+  background: hsl(var(--color-accent-warm) / 0.12);
+  color: hsl(var(--color-accent-warm-ink));
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  vertical-align: middle; /* not uppercase: the badge keeps the spelling "iALab" */
+}
+.ialab-badge svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ── Live product mocks (assets/js/live-mocks.js; owner, 2026-11-19): shared pieces first, then each product. ── */
+html:not(.js) [data-live-only],
+html.js [data-static-only] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lm-new {
+    animation: rise-in 0.35s var(--ease-out) both;
+  }
+}
+/* Something that appears during the play keeps its space from the start, so the card never changes height. */
+.is-pending {
+  visibility: hidden;
+  opacity: 0;
+}
+.mock--live .mock__meter > span {
+  transition: width 0.9s var(--ease-out);
+}
+.mock--live .mseg {
+  transition: width 0.6s var(--ease-out);
+}
+.msteps__list::after {
+  transition: right 0.6s var(--ease-out);
+}
+.mock__badge--muted {
+  background: hsl(var(--color-muted));
+  color: hsl(var(--color-muted-foreground));
+}
+.mock__foot-label {
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+}
+.mock__eq {
+  transition: background-color var(--dur-base) var(--ease-std), color var(--dur-base) var(--ease-std);
+}
+.mock__eq.is-off {
+  background: hsl(var(--color-accent-warm) / 0.16);
+  color: hsl(var(--color-accent-warm-ink));
+}
+/* Actions and the line that says what just happened */
+.lm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed hsl(var(--color-border));
+}
+/* Phones: the buttons and the note stack, one per line, with full-width buttons. Side by side, a label that
+   changes length ("Saving…", "Grading…") re-wrapped the row and changed the demo's height (mobile audit, 2026-11-19). */
+@media (max-width: 479px) {
+  .lm-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .lm-actions .lm-btn {
+    justify-content: center;
+    min-height: 40px;
+  }
+  .lm-actions .lm-note {
+    flex: none; /* its row flex-basis would otherwise become a height in the column */
+  }
+}
+.lm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0 0.95rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: 999px;
+  background: hsl(var(--color-card));
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: background-color var(--dur-fast) var(--ease-std), border-color var(--dur-fast) var(--ease-std),
+    color var(--dur-fast) var(--ease-std), filter var(--dur-fast) var(--ease-std);
+}
+.lm-btn:hover:not(:disabled) {
+  border-color: hsl(var(--color-primary) / 0.5);
+  background: hsl(var(--color-accent));
+  color: hsl(var(--color-accent-foreground));
+}
+.lm-btn--primary {
+  border-color: hsl(var(--color-primary));
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-primary-foreground));
+}
+.lm-btn--primary:hover:not(:disabled) {
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-primary-foreground));
+  filter: brightness(1.08);
+}
+.lm-btn--sm {
+  min-height: 30px;
+  padding: 0 0.7rem;
+  font-size: var(--text-xs);
+}
+.lm-btn:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.lm-btn.is-done {
+  opacity: 1;
+  border-color: hsl(var(--color-success) / 0.4);
+  background: hsl(var(--color-success) / 0.1);
+  color: hsl(var(--color-success));
+}
+/* a small spinner on a button that is working */
+.lm-btn.is-loading::before,
+.mchip.is-loading::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lm-btn.is-loading::before,
+  .mchip.is-loading::before {
+    animation: agent-spin 0.7s linear infinite;
+  }
+}
+.lm-note {
+  flex: 1 1 14rem;
+  min-height: 2.9em; /* room for two lines, so a longer message never changes the card's height */
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: hsl(var(--color-muted-foreground));
+}
+.mock__body > .lm-note {
+  margin-top: 0.75rem;
+}
+/* Two panes in one place (before / after): the taller sets the height, so nothing moves when they swap. */
+.lm-stack {
+  display: grid;
+  margin-top: 1rem;
+}
+.lm-pane {
+  grid-area: 1 / 1;
+  transition: opacity var(--dur-base) var(--ease-std);
+}
+.lm-pane:not(.is-on) {
+  visibility: hidden;
+  opacity: 0;
+}
+/* NidusTime: chips that are buttons */
+/* Every action chip is as wide as its longest label ("Payslips sent to 16 people", 187px), so a label that changes
+   never moves a chip to another line: the row's line count depends on the window's width alone (mobile audit,
+   2026-11-19: the demo was 40px taller or shorter mid-animation at 600px). */
+.mchip--btn {
+  justify-content: center;
+  min-width: 12rem;
+  cursor: pointer;
+  min-height: 32px;
+  transition: border-color var(--dur-fast) var(--ease-std), background-color var(--dur-fast) var(--ease-std);
+}
+.mchip--btn:hover:not(:disabled) {
+  border-color: hsl(var(--color-primary) / 0.5);
+  background: hsl(var(--color-accent));
+}
+.mchip--primary {
+  border-color: hsl(var(--color-primary));
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-primary-foreground));
+}
+.mchip--primary svg {
+  color: currentColor;
+}
+.mchip--primary:hover:not(:disabled) {
+  background: hsl(var(--color-primary));
+  filter: brightness(1.08);
+}
+.mchip--btn:disabled {
+  cursor: default;
+}
+.mchip.is-done {
+  border-color: hsl(var(--color-success) / 0.4);
+  background: hsl(var(--color-success) / 0.1);
+  color: hsl(var(--color-success));
+}
+.mchip.is-done svg {
+  color: hsl(var(--color-success));
+}
+.mchip.is-loading svg {
+  display: none;
+}
+/* AZKINC: time slots, the confirmation and the coach's message */
+.azk-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.azk-slot {
+  min-height: 38px;
+  padding: 0 0.9rem;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: 999px;
+  background: hsl(var(--color-card));
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  transition: border-color var(--dur-fast) var(--ease-std), background-color var(--dur-fast) var(--ease-std),
+    color var(--dur-fast) var(--ease-std);
+}
+.azk-slot:hover {
+  border-color: hsl(var(--color-primary) / 0.5);
+}
+.azk-slot[aria-pressed='true'] {
+  border-color: hsl(var(--color-primary));
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-primary-foreground));
+}
+.azk-confirm {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid hsl(var(--color-success) / 0.35);
+  border-radius: var(--radius-lg);
+  background: hsl(var(--color-success) / 0.07);
+}
+.azk-confirm__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  background: hsl(var(--color-success) / 0.15);
+  color: hsl(var(--color-success));
+}
+.azk-confirm__icon svg {
+  width: 18px;
+  height: 18px;
+}
+.azk-confirm__title {
+  font-weight: 600;
+}
+.azk-confirm__meta {
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+}
+.azk-msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.azk-msg__avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: hsl(var(--color-accent));
+  color: hsl(var(--color-accent-foreground));
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+.azk-msg .bubble {
+  max-width: none;
+}
+/* NidusJob: what Nijo says, the matches, the application */
+.job-say {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: var(--text-sm);
+}
+/* room for Nijo's longest message (two lines; three on phones), so the card never changes height */
+.job-say__text {
+  display: block;
+  min-height: calc(1.45em * 3);
+  line-height: 1.45;
+}
+@media (min-width: 480px) {
+  .job-say__text {
+    min-height: calc(1.45em * 2);
+  }
+}
+.job-say__avatar {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: hsl(var(--color-primary));
+  color: hsl(var(--color-primary-foreground));
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+.job-say__text.is-thinking::after {
+  content: '…';
+  display: inline-block;
+  margin-left: 0.1em;
+  color: hsl(var(--color-primary));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .job-say__text.is-thinking::after {
+    animation: agent-dot 1s var(--ease-std) infinite;
+  }
+}
+.job-list {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+.job {
+  display: grid;
+  gap: 0.3rem;
+}
+.job__head,
+.job__sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.job__title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.job__pct {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.job__co {
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+}
+.job + .job {
+  padding-top: 0.75rem;
+  border-top: 1px solid hsl(var(--color-border) / 0.7);
+}
+.mock--live[data-live='job'] .msteps {
+  margin-top: 1rem;
+}
+/* one line, always: a long job title shortens with "…" and the time slot shows "—" until there is a time */
+.mock--live .msteps__title {
+  align-items: baseline;
+}
+.mock--live .msteps__title > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* A narrow window drops "Application · ", so the job's name shows whole instead of "APPLICATION · FRON…"
+   (mobile audit, 2026-11-19). */
+@container (max-width: 359px) {
+  .job-prefix {
+    display: none;
+  }
+}
+.mock--live .msteps__title > b {
+  flex-shrink: 0;
+}

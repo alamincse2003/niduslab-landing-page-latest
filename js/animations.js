@@ -14,7 +14,8 @@
   const root = document.documentElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const items = [...document.querySelectorAll('[data-reveal]')];
-  const counters = [...document.querySelectorAll('[data-count]')];
+  // NidusLab-website's reveal.js counts every [data-count] on the page; don't count twice when it is loaded.
+  const counters = window.Nidus ? [] : [...document.querySelectorAll('[data-count]')];
 
   if (reduceMotion || !('IntersectionObserver' in window)) {
     items.forEach((el) => el.classList.add('is-visible'));

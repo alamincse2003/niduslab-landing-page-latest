@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="en" data-brand="erp">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NidusLab — One ecosystem of business software, plus custom builds</title>
+  <meta name="description" content="NidusLab makes connected SaaS products for accounting, HR, hiring and learning, and builds custom software. Offices in Dhaka and New York. BASIS member.">
+  <link rel="canonical" href="https://niduslab.com/">
+  <meta name="theme-color" content="#187771">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NidusLab">
+  <meta property="og:title" content="NidusLab — One ecosystem of business software, plus custom builds">
+  <meta property="og:description" content="Connected products for accounting, HR, hiring and learning, plus custom software built around how you work.">
+  <meta property="og:url" content="https://niduslab.com/">
+  <meta property="og:image" content="https://niduslab.com/assets/img/logos/niduslab.webp">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/webp" href="assets/img/logos/niduslab-teal.webp" data-href-erp="assets/img/logos/niduslab-teal.webp" data-href-lab="assets/img/logos/niduslab.webp">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/map.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
+  <script src="assets/js/theme-init.js"></script>
+  <!-- ANALYTICS: add the analytics snippet here at launch (none in this proposed build). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://niduslab.com/#org",
+        "name": "NidusLab",
+        "url": "https://niduslab.com/",
+        "logo": "https://niduslab.com/assets/img/logos/niduslab.webp",
+        "email": "info@niduslab.com",
+        "sameAs": ["https://www.facebook.com/niduslab/", "https://www.linkedin.com/company/niduslab-usa", "https://x.com/niduslab"],
+        "location": [
+          { "@type": "Place", "name": "NidusLab Dhaka", "address": { "@type": "PostalAddress", "streetAddress": "Ga 27/4, Shahjadpur, 4th Floor (West), Gulshan", "addressLocality": "Dhaka", "postalCode": "1212", "addressCountry": "BD" }, "telephone": "+8801744350322" },
+          { "@type": "Place", "name": "NidusLab New York", "address": { "@type": "PostalAddress", "streetAddress": "42-50 24th St", "addressLocality": "Long Island City", "addressRegion": "NY", "postalCode": "11101", "addressCountry": "US" }, "telephone": "+13474000135" }
+        ]
+      },
+      { "@type": "WebSite", "@id": "https://niduslab.com/#site", "url": "https://niduslab.com/", "name": "NidusLab", "publisher": { "@id": "https://niduslab.com/#org" } },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "How is pricing done?", "acceptedAnswer": { "@type": "Answer", "text": "Products have monthly plans on each product's own site. Custom projects are fixed scope and fixed price: after a discovery call we send a written proposal with deliverables, milestones and one price." } },
+          { "@type": "Question", "name": "How long does a custom project take?", "acceptedAnswer": { "@type": "Answer", "text": "Most first versions launch in 6 to 14 weeks, built in 1 to 2 week sprints with live previews and demos." } },
+          { "@type": "Question", "name": "Will you sign an NDA?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We sign mutual NDAs on request before you share details." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-page="home">
+<!-- SHARED:HEADER START -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="site-nav__bar">
+    <div class="site-nav__start">
+      <a class="brand" href="index.html" aria-label="NidusLab home">
+        <img class="brand__mark only-erp" src="assets/img/logos/niduslab-teal.webp" alt="" width="40" height="40"><img class="brand__mark only-lab" src="assets/img/logos/niduslab.webp" alt="" width="40" height="40">
+        <span class="brand__word">Nidus<span>Lab</span></span>
+      </a>
+    </div>
+    <nav class="site-nav__links" aria-label="Main">
+      <button class="site-nav__link" type="button" data-disclosure data-nav="products" aria-expanded="false" aria-controls="mega-products">Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+      <a class="site-nav__link" href="pages/custom-software.html" data-nav="custom-software">Custom software</a>
+      <a class="site-nav__link" href="pages/industries.html" data-nav="industries">Industries</a>
+      <a class="site-nav__link" href="pages/support.html" data-nav="support">Support</a>
+      <a class="site-nav__link" href="pages/about.html" data-nav="about">About</a>
+      <a class="site-nav__link" href="pages/careers.html" data-nav="careers">Careers</a>
+    </nav>
+    <div class="site-nav__end">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Colours: NidusERP. Switch to NidusLab colours">
+        <span class="theme-toggle__knob" aria-hidden="true"></span>
+        <span class="theme-toggle__opt theme-toggle__opt--erp" aria-hidden="true"><span class="theme-toggle__txt">ERP</span></span>
+        <span class="theme-toggle__opt theme-toggle__opt--lab" aria-hidden="true"><span class="theme-toggle__txt">Lab</span></span>
+      </button>
+      <div class="menu site-nav__desktop-only">
+        <button class="btn btn--ghost btn--sm" type="button" data-disclosure aria-expanded="false" aria-controls="menu-signin">Sign in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="menu__panel" id="menu-signin" hidden>
+          <a class="menu__item" href="https://nidusjob.com/signin" target="_blank" rel="noopener noreferrer">NidusJob <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a class="menu__item" href="https://nidustime.com" target="_blank" rel="noopener noreferrer">NidusTime <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a class="menu__item" href="https://niduserp.com/" target="_blank" rel="noopener noreferrer">NidusERP <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a class="menu__item" href="https://www.azkinc.com" target="_blank" rel="noopener noreferrer">AZKINC <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a class="menu__item" href="https://niduslab.com/login" target="_blank" rel="noopener noreferrer">Client portal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm site-nav__desktop-only" href="pages/contact.html">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <button class="site-nav__burger" type="button" data-disclosure aria-expanded="false" aria-controls="drawer" aria-label="Menu">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mega" id="mega-products" hidden>
+    <div class="mega__panel">
+      <div>
+        <p class="mega__label">Live products</p>
+        <div class="mega__list">
+          <a class="mega__item hue-job" href="pages/nidusjob.html"><span class="mega__name">Nidus<span class="name-accent">Job</span></span><span class="mega__desc">Hiring and job search</span></a>
+          <a class="mega__item hue-time" href="pages/nidustime.html"><span class="mega__name">Nidus<span class="name-accent">Time</span></span><span class="mega__desc">HR, attendance and payroll</span></a>
+          <a class="mega__item hue-erp" href="pages/nidus-erp.html"><span class="mega__name">Nidus<span class="name-accent">ERP</span></span><span class="mega__desc">Accounting, inventory and POS</span></a>
+          <a class="mega__item hue-campus" href="pages/niduscampus.html"><span class="mega__name">Nidus<span class="name-accent">Campus</span></span><span class="mega__desc">Learning for schools, colleges and universities</span></a>
+          <a class="mega__item hue-azk" href="pages/azkinc.html"><span class="mega__name">AZ<span class="name-accent">KINC</span></span><span class="mega__desc">Coaching and consulting marketplace</span></a>
+          <a class="mega__item hue-agent" href="pages/nidusagent.html"><span class="mega__name">Nidus<span class="name-accent">Agent</span></span><span class="mega__desc">Custom AI agents, by iALab</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="mega__label">Also in the family</p>
+        <div class="mega__list">
+          <a class="mega__item hue-edu" href="pages/ecosystem.html#career-college"><span class="mega__name">Career <span class="name-accent">College</span></span><span class="mega__desc">Career-focused learning · Live</span></a>
+          <a class="mega__item hue-cart" href="pages/ecosystem.html#niduscart"><span class="mega__name">Nidus<span class="name-accent">Cart</span></span><span class="mega__desc">E-commerce · Coming soon</span></a>
+          <a class="mega__item hue-soon" href="pages/ecosystem.html#nidushealth"><span class="mega__name">Nidus<span class="name-accent">Health</span></span><span class="mega__desc">Clinics and hospitals · Coming soon</span></a>
+          <a class="mega__item hue-soon" href="pages/ecosystem.html#nidusrealty"><span class="mega__name">Nidus<span class="name-accent">Realty</span></span><span class="mega__desc">Property management · Coming soon</span></a>
+        </div>
+      </div>
+      <!-- Two equal ways on (owner, 2026-11-19): the ecosystem, with its logo, and custom software, with the map's "{ }" mark. -->
+      <div class="mega__foot">
+        <a class="mega__tile mega__tile--eco" href="pages/ecosystem.html"><span class="mega__tile-badge"><img src="assets/img/logos/nidus-ecosystem.webp" alt="" width="30" height="30"></span><span class="mega__tile-text"><span class="mega__tile-title">Explore the Nidus ecosystem <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="mega__tile-sub">Every NidusLab product, one team</span></span></a>
+        <a class="mega__tile mega__tile--custom" href="pages/custom-software.html"><span class="mega__tile-badge" aria-hidden="true">{ }</span><span class="mega__tile-text"><span class="mega__tile-title">Need something else? Build it custom <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="mega__tile-sub">Your own system, joined to the products</span></span></a>
+      </div>
+    </div>
+  </div>
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__inner">
+      <nav class="drawer__body" aria-label="Mobile">
+        <p class="drawer__label">Products</p>
+        <a class="drawer__link" href="pages/ecosystem.html" data-nav="ecosystem">The Nidus ecosystem: all products</a>
+        <a class="drawer__link" href="pages/nidusjob.html" data-nav="nidusjob">NidusJob</a>
+        <a class="drawer__link" href="pages/nidustime.html" data-nav="nidustime">NidusTime</a>
+        <a class="drawer__link" href="pages/nidus-erp.html" data-nav="nidus-erp">NidusERP</a>
+        <a class="drawer__link" href="pages/niduscampus.html" data-nav="niduscampus">NidusCampus</a>
+        <a class="drawer__link" href="pages/azkinc.html" data-nav="azkinc">AZKINC</a>
+        <a class="drawer__link" href="pages/nidusagent.html" data-nav="nidusagent">NidusAgent</a>
+        <p class="drawer__label">Company</p>
+        <a class="drawer__link" href="pages/custom-software.html" data-nav="custom-software">Custom software</a>
+        <a class="drawer__link" href="pages/industries.html" data-nav="industries">Industries</a>
+        <a class="drawer__link" href="pages/support.html" data-nav="support">Support</a>
+        <a class="drawer__link" href="pages/about.html" data-nav="about">About</a>
+        <a class="drawer__link" href="pages/careers.html" data-nav="careers">Careers</a>
+        <p class="drawer__label">Sign in</p>
+        <a class="drawer__link" href="https://nidusjob.com/signin" target="_blank" rel="noopener noreferrer">NidusJob</a>
+        <a class="drawer__link" href="https://nidustime.com" target="_blank" rel="noopener noreferrer">NidusTime</a>
+        <a class="drawer__link" href="https://niduserp.com/" target="_blank" rel="noopener noreferrer">NidusERP</a>
+        <a class="drawer__link" href="https://www.azkinc.com" target="_blank" rel="noopener noreferrer">AZKINC</a>
+        <a class="btn btn--primary btn--lg" href="pages/contact.html">Contact us</a>
+      </nav>
+    </div>
+  </div>
+  <span class="site-nav__progress" aria-hidden="true"></span>
+</header>
+<!-- SHARED:HEADER END -->
+
+<!-- component: SectionRail — numbered home sections, ≥ 1440px (NidusERP fx/section-rail.tsx) -->
+<nav class="rail" aria-label="Page sections">
+  <a class="rail__link" href="#paths"><span class="rail__label">Two paths</span><span>01</span><span class="rail__tick"></span></a>
+  <a class="rail__link" href="#family"><span class="rail__label">The family</span><span>02</span><span class="rail__tick"></span></a>
+  <a class="rail__link" href="#products"><span class="rail__label">Products</span><span>03</span><span class="rail__tick"></span></a>
+  <a class="rail__link" href="#built-for-you"><span class="rail__label">Built for you</span><span>04</span><span class="rail__tick"></span></a>
+  <a class="rail__link" href="#quality"><span class="rail__label">Quality</span><span>05</span><span class="rail__tick"></span></a>
+  <a class="rail__link" href="#support"><span class="rail__label">Support</span><span>06</span><span class="rail__tick"></span></a>
+  <a class="rail__link" href="#industries"><span class="rail__label">Industries</span><span>07</span><span class="rail__tick"></span></a>
+  <a class="rail__link" href="#process"><span class="rail__label">How we work</span><span>08</span><span class="rail__tick"></span></a>
+  <a class="rail__link" href="#proof"><span class="rail__label">Proof</span><span>09</span><span class="rail__tick"></span></a>
+  <a class="rail__link" href="#faq"><span class="rail__label">FAQ</span><span>10</span><span class="rail__tick"></span></a>
+</nav>
+
+<main id="main" tabindex="-1">
+
+  <!-- component: Hero — what NidusLab is in one line, both paths, the family map (overview mode). -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="grid-bg" aria-hidden="true" data-parallax="40"></div>
+    <div class="layer" aria-hidden="true" data-parallax="80" data-ambient>
+      <span class="glow float-a" style="right:-6rem;top:-6rem;width:28rem;height:28rem;background:hsl(var(--color-primary)/.1)"></span>
+      <span class="glow float-b" style="left:-8rem;top:2.5rem;width:22rem;height:22rem;background:hsl(var(--color-accent-warm)/.1)"></span>
+    </div>
+    <div class="container hero__inner">
+      <div class="split">
+        <div>
+          <p class="eyebrow reveal" style="--i:0">SaaS products · Custom software · Dhaka &amp; New York</p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="line-reveal" style="--i:0">Business software that works as one,</span>
+            <span class="line-reveal" style="--i:1"><span class="hero__hl underline-draw">ready-made or made for you.</span></span>
+          </h1>
+          <p class="hero__lede lede reveal" style="--i:3">Use one ecosystem of connected products for accounting, HR, hiring and learning, or let us build software around the way you work. One team designs it, builds it and supports it after launch.</p>
+          <div class="actions reveal" style="--i:4">
+            <a class="btn btn--primary btn--lg" href="#products">Explore products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a class="btn btn--outline btn--lg" href="pages/custom-software.html">Build custom software</a>
+          </div>
+          <ul class="proof reveal" style="--i:5">
+            <li><strong><span data-live-count>7</span></strong>products live today</li>
+            <li><strong><span data-count="200">200</span>+</strong>projects delivered</li>
+            <li><strong><span data-count="4.9">4.9</span>/5</strong>average client rating</li>
+          </ul>
+        </div>
+        <div class="hero__visual enter-up">
+          <div class="map" data-map="overview" aria-label="The Nidus ecosystem map"></div>
+          <noscript><p class="muted center">See every product and how they connect on the <a class="link" href="pages/ecosystem.html">products page</a>.</p></noscript>
+        </div>
+      </div>
+      <ul class="trust" aria-label="Why teams trust NidusLab">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Offices in Dhaka and New York</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>BASIS member</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Reply within 24 hours</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>NDA on request</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Support 24/7</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- component: TwoPaths — SaaS products vs custom software; each visitor self-selects. -->
+  <section class="section band--muted" id="paths" aria-labelledby="paths-title">
+    <div class="container">
+      <div class="section-head" data-stagger="80">
+        <p class="eyebrow reveal">Two ways to work with us</p>
+        <h2 class="section-head__title reveal" id="paths-title">Start with a product, or start from scratch</h2>
+        <span class="double-rule reveal-rule" aria-hidden="true"></span>
+        <p class="section-head__lede reveal">Most clients begin with one of our products. Others need something no product does. Many do both.</p>
+      </div>
+      <div class="section__body grid grid--2 grid--gap-lg" data-sweep="2">
+        <article class="card path-card reveal reveal--blur">
+          <span class="path-card__label"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span class="card__label">Ready-made</span></span>
+          <h3>Use a Nidus product</h3>
+          <p class="muted">For businesses that need accounting, HR and attendance, hiring or learning now.</p>
+          <ul class="ticks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>A working product in days, not months</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Setup, data import and training for your team</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>One ecosystem: products share data, so nothing is typed twice</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn--primary" href="#products">Explore products</a>
+            <a class="btn btn--outline" href="pages/contact.html?intent=demo">Book a demo</a>
+          </div>
+        </article>
+        <article class="card path-card reveal reveal--blur">
+          <span class="path-card__label"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span><span class="card__label">Custom</span></span>
+          <h3>Build software around your work</h3>
+          <p class="muted">For companies whose process no product fits: web and mobile apps, business systems and AI.</p>
+          <ul class="ticks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Discovery, then a fixed-scope, fixed-price proposal</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Built in 1–2-week sprints with live demos</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Source code, documents and support after launch</li>
+          </ul>
+          <div class="actions">
+            <a class="btn btn--primary" href="pages/contact.html?intent=quote">Get a free quote</a>
+            <a class="btn btn--outline" href="pages/custom-software.html">See what we build</a>
+          </div>
+        </article>
+      </div>
+      <p class="path-or reveal"><a class="arrow-link" href="#built-for-you">Or both: start with a product and add custom modules <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+    </div>
+  </section>
+
+  <!-- component: FamilyStory — scroll-driven customer story beside the sticky map (story mode). -->
+  <section class="section" id="family" aria-labelledby="family-title">
+    <div class="container">
+      <div class="section-head" data-stagger="80">
+        <p class="eyebrow reveal">The Nidus ecosystem</p>
+        <h2 class="section-head__title reveal" id="family-title">One ecosystem, every product working together</h2>
+        <span class="double-rule reveal-rule" aria-hidden="true"></span>
+        <p class="section-head__lede reveal">Every Nidus product belongs to one ecosystem, built and supported by NidusLab. The products pass data to each other where it helps, so you can start with one and add the next without starting over.</p>
+      </div>
+      <div class="section__body story">
+        <div class="story__map">
+          <div class="map" data-map="story" aria-label="Family map following the story"></div>
+        </div>
+        <ol class="story__steps">
+          <li class="story__step" data-story-step="nidusjob">
+            <span class="story__num">01</span>
+            <h3>Hire on NidusJob</h3>
+            <p>Post a role. Nijo, the AI assistant, ranks candidates with a match score, and you hire the right person.</p>
+            <p class="flowline"><span class="flowline__chip hue-job">NidusJob</span></p>
+          </li>
+          <li class="story__step" data-story-step="nidustime" data-edges="nidusjob>nidustime">
+            <span class="story__num">02</span>
+            <h3>Your new hire appears in NidusTime</h3>
+            <p>The hired candidate becomes an employee record, with attendance, leave and shifts ready from day one.</p>
+            <p class="flowline"><span class="flowline__chip hue-job">NidusJob</span><span class="flowline__arrow" aria-hidden="true">→</span><span class="sr-only">sends</span><span class="flowline__chip hue-time">NidusTime</span> new hire</p>
+          </li>
+          <li class="story__step" data-story-step="nidus-erp" data-edges="nidustime>nidus-erp">
+            <span class="story__num">03</span>
+            <h3>Payroll lands in NidusERP</h3>
+            <p>Approved payroll and expenses post to the ledger, next to your sales, POS and stock. The books always balance.</p>
+            <p class="flowline"><span class="flowline__chip hue-time">NidusTime</span><span class="flowline__arrow" aria-hidden="true">→</span><span class="sr-only">sends</span><span class="flowline__chip hue-erp">NidusERP</span> payroll</p>
+          </li>
+          <li class="story__step" data-story-step="azkinc" data-edges="nidusjob>azkinc career-college>nidusjob">
+            <span class="story__num">04</span>
+            <h3>Grow your people</h3>
+            <p>New managers book leadership coaching on AZKINC. Career College graduates join NidusJob with verified skills.</p>
+            <p class="flowline"><span class="flowline__chip hue-job">NidusJob</span><span class="flowline__arrow" aria-hidden="true">→</span><span class="sr-only">sends</span><span class="flowline__chip hue-azk">AZKINC</span> coaching</p>
+          </li>
+          <li class="story__step" data-story-step="custom" data-edges="custom>hub nidusagent>nidusjob nidusagent>nidustime nidusagent>nidus-erp">
+            <span class="story__num">05</span>
+            <h3>Add what no product does</h3>
+            <p>We build your custom system on the same sign-in and data, and NidusAgent adds AI agents across everything.</p>
+            <p class="flowline"><span class="flowline__chip hue-custom">Your software</span><span class="flowline__arrow" aria-hidden="true">→</span><span class="sr-only">joins</span><span class="flowline__chip hue-eco">The Nidus ecosystem</span></p>
+          </li>
+        </ol>
+      </div>
+      <div class="actions actions--center reveal">
+        <a class="btn btn--outline btn--lg" href="pages/ecosystem.html">See the whole family <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- component: ProductsSection — live products, then what comes next (rendered from site-data.js). -->
+  <section class="section section--clip band--muted" id="products" aria-labelledby="products-title">
+    <div class="layer" aria-hidden="true" data-ambient>
+      <span class="glow float-a" style="left:-6rem;top:2.5rem;width:18rem;height:18rem;background:hsl(var(--color-primary)/.1)"></span>
+      <span class="glow float-b" style="right:-5rem;top:33%;width:20rem;height:20rem;background:hsl(var(--color-accent-warm)/.1)"></span>
+      <span class="glow float-c" style="left:33%;bottom:0;width:18rem;height:18rem;background:hsl(var(--color-primary)/.1)"></span>
+    </div>
+    <div class="container" style="position:relative">
+      <div class="section-head" data-stagger="80">
+        <p class="eyebrow reveal">Products</p>
+        <h2 class="section-head__title reveal" id="products-title">Live today, with more on the way</h2>
+        <span class="double-rule reveal-rule" aria-hidden="true"></span>
+        <p class="section-head__lede reveal">Each product works on its own and plugs into the same ecosystem. Start with the one you need today.</p>
+      </div>
+      <div class="marquee" data-render="marquee" data-ambient aria-hidden="true" style="margin-top:2.5rem;padding-block:.75rem;border-block:1px solid hsl(var(--color-border)/.6)"></div>
+      <div class="section__body grid grid--3" data-render="products" data-status="live" data-sweep="3"></div>
+      <h3 class="reveal" style="margin-top:3rem;font-size:var(--text-h3)">Coming soon</h3>
+      <div class="grid grid--3" style="margin-top:1rem" data-render="products" data-status="soon" data-sweep="3"></div>
+      <div class="actions actions--center" style="margin-top:2.5rem">
+        <a class="btn btn--primary btn--lg" href="pages/ecosystem.html">Compare all products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- component: BuiltForYou — configure → extend → custom build, and what the client controls. -->
+  <section class="section" id="built-for-you" aria-labelledby="bfy-title">
+    <div class="container">
+      <div class="section-head" data-stagger="80">
+        <p class="eyebrow reveal">Built for you</p>
+        <h2 class="section-head__title reveal" id="bfy-title">Configure it, extend it, or build your own</h2>
+        <span class="double-rule reveal-rule" aria-hidden="true"></span>
+        <p class="section-head__lede reveal">Choose how far to go. Each step keeps your data and your team in the same family.</p>
+      </div>
+      <div class="section__body tabs reveal" data-tabs>
+        <div class="tabs__list" role="tablist" aria-label="How far to customise">
+          <button class="tabs__tab" role="tab" id="bfy-t1" aria-controls="bfy-p1" aria-selected="true" type="button"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></svg></span>1 · Configure</button>
+          <button class="tabs__tab" role="tab" id="bfy-t2" aria-controls="bfy-p2" aria-selected="false" type="button"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>2 · Extend</button>
+          <button class="tabs__tab" role="tab" id="bfy-t3" aria-controls="bfy-p3" aria-selected="false" type="button"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>3 · Custom build</button>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="bfy-p1" aria-labelledby="bfy-t1">
+          <h3 style="font-size:var(--text-h3)">Set up a Nidus product your way, with no code</h3>
+          <p class="muted" style="margin-top:.5rem">You control:</p>
+          <ul class="feature-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Company details, currency and fiscal year</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Roles and permissions for every team member</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Tax rules such as VAT, VDS and WHT</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Shifts, leave types and holidays</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Document numbering and approval steps</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Which products connect, and what they share</li>
+          </ul>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="bfy-p2" aria-labelledby="bfy-t2" hidden>
+          <h3 style="font-size:var(--text-h3)">We add what your business needs on top of a product</h3>
+          <p class="muted" style="margin-top:.5rem">We build, you own the result:</p>
+          <ul class="feature-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Custom reports and dashboards</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>New modules that use the product's data</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Links to your bank, devices or older systems</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>NidusAgent AI agents trained on your data</li>
+          </ul>
+          <p class="muted" style="margin-top:1rem">For example: an overtime report built on NidusTime attendance data, delivered in one sprint.</p>
+        </div>
+        <div class="tabs__panel" role="tabpanel" id="bfy-p3" aria-labelledby="bfy-t3" hidden>
+          <h3 style="font-size:var(--text-h3)">A system designed around your process, from zero</h3>
+          <p class="muted" style="margin-top:.5rem">What you get:</p>
+          <ul class="feature-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Discovery and a fixed-scope, fixed-price proposal</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Design and build in 1–2-week sprints</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Source code, documents and handoff</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Nidus sign-in and links to our products, if you want them</li>
+          </ul>
+          <p style="margin-top:1.25rem"><a class="arrow-link" href="pages/custom-software.html">See what we build <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- component: QualityBand — the always-dark band; engineering practices with a release-checks console. -->
+  <section class="section band--dark" id="quality" aria-labelledby="quality-title">
+    <div class="container">
+      <div class="split">
+        <div class="section-head section-head--left" data-stagger="80">
+          <p class="eyebrow reveal">Quality you can check</p>
+          <h2 class="section-head__title reveal" id="quality-title">Engineering you can check</h2>
+          <span class="double-rule reveal-rule" aria-hidden="true"></span>
+          <p class="section-head__lede reveal">We name our practices instead of using big words. These are the rules every Nidus product and custom build follows.</p>
+          <ul class="quality__list" data-stagger="70">
+            <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Each customer's data kept apart: one company never sees another's</li>
+            <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Roles and permissions checked on the server, not only hidden on screen</li>
+            <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>An audit trail on every change: who changed what, and when</li>
+            <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Automated tests on every release, in every product</li>
+            <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Zero-downtime releases, with backups we prove by restoring them</li>
+            <li class="reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Security practices aligned with OWASP, SOC 2 and ISO 27001</li>
+          </ul>
+          <div class="actions reveal" style="margin-top:2rem">
+            <a class="btn btn--outline" href="pages/custom-software.html#quality">How we build</a>
+          </div>
+        </div>
+        <div class="tilt reveal reveal--blur" data-tilt-x="4" data-tilt-y="6">
+          <div class="tilt__inner">
+            <div class="console" data-ambient>
+              <div class="console__bar">
+                <span class="console__dot" aria-hidden="true"></span><span class="console__dot" aria-hidden="true"></span><span class="console__dot" aria-hidden="true"></span>
+                <span class="console__title">nidus — release checks</span>
+              </div>
+              <div class="console__body" data-stagger="160">
+                <span class="console__scan" aria-hidden="true"></span>
+                <p class="console__line console__cmd reveal">$ nidus verify release all</p>
+                <p class="console__line reveal"><span class="ok" aria-hidden="true">✓</span><span class="console__tag">nidusjob</span><span class="console__text">candidates seen only by their employer</span></p>
+                <p class="console__line reveal"><span class="ok" aria-hidden="true">✓</span><span class="console__tag">nidustime</span><span class="console__text">payroll matches approved attendance</span></p>
+                <p class="console__line reveal"><span class="ok" aria-hidden="true">✓</span><span class="console__tag">niduserp</span><span class="console__text">every journal balances, including tax</span></p>
+                <p class="console__line reveal"><span class="ok" aria-hidden="true">✓</span><span class="console__tag">niduscampus</span><span class="console__text">grade changes keep an audit trail</span></p>
+                <p class="console__line reveal"><span class="ok" aria-hidden="true">✓</span><span class="console__tag">azkinc</span><span class="console__text">one payment per booked session</span></p>
+                <p class="console__line reveal"><span class="ok" aria-hidden="true">✓</span><span class="console__tag">nidusagent</span><span class="console__text">agents act only within granted access</span></p>
+                <p class="console__line reveal"><span class="ok" aria-hidden="true">✓</span><span class="console__tag">all</span><span class="console__text">roles checked on the server</span></p>
+                <p class="console__line reveal"><span class="ok" aria-hidden="true">✓</span><span class="console__tag">all</span><span class="console__text">backups restore in a test run</span></p>
+                <p class="console__line reveal" style="color:hsl(var(--color-success))">release ready: every product<span class="console__caret" aria-hidden="true">▍</span></p>
+              </div>
+            </div>
+            <span class="tilt__glare" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- component: SupportJourney — after-sales as a real sequence, plus named channels. -->
+  <section class="section" id="support" aria-labelledby="support-title">
+    <div class="container">
+      <div class="section-head" data-stagger="80">
+        <p class="eyebrow reveal">After launch</p>
+        <h2 class="section-head__title reveal" id="support-title">Support that doesn't end at launch</h2>
+        <span class="double-rule reveal-rule" aria-hidden="true"></span>
+        <p class="section-head__lede reveal">Quality products backed by strong customer service: this is our mission. Here is what happens after you sign.</p>
+      </div>
+      <div class="section__body steps">
+        <span class="steps__thread" aria-hidden="true"></span>
+        <ol class="grid grid--3" data-stagger="80">
+          <li class="card reveal"><div class="step__top"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg></span><span class="step__num">01</span></div><h3 class="card__title">Onboarding</h3><p class="card__text">A named contact sets up your company, users and settings with you.</p></li>
+          <li class="card reveal"><div class="step__top"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><span class="step__num">02</span></div><h3 class="card__title">Training</h3><p class="card__text">Hands-on sessions for each role, in English or Bangla.</p></li>
+          <li class="card reveal"><div class="step__top"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span><span class="step__num">03</span></div><h3 class="card__title">Data migration</h3><p class="card__text">We move your accounts, staff and records from spreadsheets or old tools.</p></li>
+          <li class="card reveal"><div class="step__top"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></span><span class="step__num">04</span></div><h3 class="card__title">Go-live</h3><p class="card__text">We stay with you through the first week of real work.</p></li>
+          <li class="card reveal"><div class="step__top"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></span><span class="step__num">05</span></div><h3 class="card__title">Maintenance and updates</h3><p class="card__text">Fixes during the warranty period, then a monthly care plan.</p></li>
+          <li class="card reveal"><div class="step__top"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg></span><span class="step__num">06</span></div><h3 class="card__title">Ongoing support</h3><p class="card__text">Help 24/7, with a reply within 24 hours on every channel.</p></li>
+        </ol>
+      </div>
+      <div class="channels">
+        <div class="channel"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><div><p class="channel__label">Email</p><p class="channel__value"><a href="mailto:info@niduslab.com">info@niduslab.com</a></p></div></div>
+        <div class="channel"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><p class="channel__label">Phone, Bangladesh</p><p class="channel__value"><a href="tel:+8801744350322">+880 1744 350322</a></p></div></div>
+        <div class="channel"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><div><p class="channel__label">Phone, USA</p><p class="channel__value"><a href="tel:+13474000135">+1 347 400 0135</a></p></div></div>
+        <div class="channel"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span><div><p class="channel__label">WhatsApp</p><p class="channel__value"><a href="https://wa.me/13474000135" target="_blank" rel="noopener noreferrer">+1 347 400 0135</a></p></div></div>
+      </div>
+      <div class="actions actions--center" style="margin-top:2.5rem">
+        <a class="btn btn--outline btn--lg" href="pages/support.html">See how support works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- component: IndustriesTeaser — entry points into industries.html. -->
+  <section class="section band--muted" id="industries" aria-labelledby="ind-title">
+    <div class="container">
+      <div class="section-head" data-stagger="80">
+        <p class="eyebrow reveal">Industries</p>
+        <h2 class="section-head__title reveal" id="ind-title">Find your starting point</h2>
+        <span class="double-rule reveal-rule" aria-hidden="true"></span>
+        <p class="section-head__lede reveal">The products and custom work that fit your kind of business.</p>
+      </div>
+      <div class="section__body grid grid--3" data-sweep="3" data-spotlight-grid>
+        <a class="card reveal reveal--blur" href="pages/industries.html#manufacturing"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg></span><h3 class="card__title">Manufacturing and garments</h3><p class="card__text">Shift attendance on devices, payroll and stock in one place. NidusTime, NidusERP.</p></a>
+        <a class="card reveal reveal--blur" href="pages/industries.html#retail"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span><h3 class="card__title">Trading, retail and distribution</h3><p class="card__text">Point of sale, warehouses and VAT-ready books. NidusERP.</p></a>
+        <a class="card reveal reveal--blur" href="pages/industries.html#education"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg></span><h3 class="card__title">Schools, colleges and universities</h3><p class="card__text">Courses, grades and fees in one system. NidusCampus, Career College.</p></a>
+        <a class="card reveal reveal--blur" href="pages/industries.html#recruitment"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3 class="card__title">Recruitment and HR services</h3><p class="card__text">From job post to payslip without retyping a name. NidusJob, NidusTime.</p></a>
+        <a class="card reveal reveal--blur" href="pages/industries.html#services"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><h3 class="card__title">Professional services</h3><p class="card__text">Projects, time and coaching for growing teams. NidusTime, AZKINC.</p></a>
+        <a class="card reveal reveal--blur" href="pages/industries.html#healthcare"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg></span><h3 class="card__title">Healthcare and real estate</h3><p class="card__text">Custom systems today; NidusHealth and NidusRealty are on the way.</p></a>
+      </div>
+      <div class="actions actions--center" style="margin-top:2.5rem">
+        <a class="btn btn--outline btn--lg" href="pages/industries.html">See all industries</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- component: ProcessSteps — the five published steps, compact. -->
+  <section class="section" id="process" aria-labelledby="process-title">
+    <div class="container">
+      <div class="section-head" data-stagger="80">
+        <p class="eyebrow reveal">How we work</p>
+        <h2 class="section-head__title reveal" id="process-title">From first call to launch, step by step</h2>
+        <span class="double-rule reveal-rule" aria-hidden="true"></span>
+        <p class="section-head__lede reveal">Every step has a clear result, an owner and a sign-off, so you always know what comes next.</p>
+      </div>
+      <div class="section__body steps">
+        <span class="steps__thread" aria-hidden="true"></span>
+        <ol class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,12.5rem),1fr))" data-stagger="80">
+          <li class="card reveal"><span class="step__num">01</span><h3 class="card__title">Kickoff and discovery</h3><p class="card__text">Goals, users and limits. You get a project brief.</p></li>
+          <li class="card reveal"><span class="step__num">02</span><h3 class="card__title">Strategy and planning</h3><p class="card__text">Roadmap and milestones. You get a fixed-price proposal.</p></li>
+          <li class="card reveal"><span class="step__num">03</span><h3 class="card__title">Design and build</h3><p class="card__text">1–2-week sprints with live previews and demos.</p></li>
+          <li class="card reveal"><span class="step__num">04</span><h3 class="card__title">Delivery and handoff</h3><p class="card__text">Source code, documents and a launch checklist.</p></li>
+          <li class="card reveal"><span class="step__num">05</span><h3 class="card__title">Measure and scale</h3><p class="card__text">We measure results and improve week by week.</p></li>
+        </ol>
+      </div>
+      <ul class="trust" style="margin-top:2.5rem;justify-content:center" aria-label="Project facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>First version in 6–14 weeks</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Fixed scope, fixed price</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>NDA on request</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- component: Proof — client metrics, case studies and customer words. -->
+  <section class="section band--muted" id="proof" aria-labelledby="proof-title">
+    <div class="container">
+      <div class="section-head" data-stagger="80">
+        <p class="eyebrow reveal">Proof</p>
+        <h2 class="section-head__title reveal" id="proof-title">Results our clients can measure</h2>
+        <span class="double-rule reveal-rule" aria-hidden="true"></span>
+      </div>
+      <div class="section__body metrics reveal">
+        <div><p class="metric__value"><span data-count="120">120</span>+</p><p class="metric__label">teams ship with NidusLab</p></div>
+        <div><p class="metric__value"><span data-count="150">150</span>+</p><p class="metric__label">happy clients worldwide</p></div>
+        <div><p class="metric__value"><span data-count="200">200</span>+</p><p class="metric__label">projects delivered</p></div>
+        <div><p class="metric__value"><span data-count="4.9">4.9</span>/5</p><p class="metric__label">average client rating</p></div>
+      </div>
+      <div class="grid grid--3" style="margin-top:2rem" data-sweep="3">
+        <article class="card claim reveal reveal--blur"><span class="card__label">Navigate · Transform</span><span class="double-rule" aria-hidden="true"></span><h3 class="card__title">Guiding leadership through change</h3><p class="card__text">We supported a large enterprise through a transformation across four product lines.</p><div class="case__figures"><p class="case__fig"><strong>45%</strong><span>faster executive decisions</span></p><p class="case__fig"><strong>25%</strong><span>better delivery efficiency</span></p></div><span class="claim__mark" aria-hidden="true">↗</span></article>
+        <article class="card claim reveal reveal--blur"><span class="card__label">Automate · Save</span><span class="double-rule" aria-hidden="true"></span><h3 class="card__title">Cutting operations cost in half with AI agents</h3><p class="card__text">We replaced six manual back-office workflows with custom AI agents for a growing SaaS company.</p><div class="case__figures"><p class="case__fig"><strong>52%</strong><span>lower monthly operations cost</span></p><p class="case__fig"><strong>4</strong><span>people moved to higher-value work</span></p></div><span class="claim__mark" aria-hidden="true">AI</span></article>
+        <article class="card claim reveal reveal--blur"><span class="card__label">Launch · Retain</span><span class="double-rule" aria-hidden="true"></span><h3 class="card__title">From zero to 50K users in a quarter</h3><p class="card__text">We designed, built and launched a consumer finance app, from brand to app store.</p><div class="case__figures"><p class="case__fig"><strong>50K</strong><span>users in 90 days</span></p><p class="case__fig"><strong>38%</strong><span>still active after 30 days</span></p></div><span class="claim__mark" aria-hidden="true">✓</span></article>
+      </div>
+      <div class="grid grid--2" style="margin-top:1rem" data-sweep="2">
+        <figure class="card reveal reveal--blur"><blockquote class="quote">Attendance closes itself now. The month-end reconciliation that used to take two full days is a review, not a rebuild.</blockquote><figcaption class="person" style="margin-top:1.25rem"><span class="person__avatar" aria-hidden="true">NJ</span><span><span class="person__name" style="display:block">Nusrat Jahan</span><span class="person__role">HR Director, Meridian Textiles Ltd. · NidusTime customer</span></span></figcaption></figure>
+        <figure class="card reveal reveal--blur"><blockquote class="quote">Punches, approvals and the payroll run all read from the same place, so supervisors and accounts stopped arriving at different numbers.</blockquote><figcaption class="person" style="margin-top:1.25rem"><span class="person__avatar" aria-hidden="true">TA</span><span><span class="person__name" style="display:block">Tanvir Ahmed</span><span class="person__role">Head of Operations, Northfield Apparels · NidusTime customer</span></span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- component: FaqSection — the objections, answered (NidusERP faq-section.tsx accordion). -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container container--narrow">
+      <div class="section-head" data-stagger="80">
+        <p class="eyebrow reveal">Questions, answered</p>
+        <h2 class="section-head__title reveal" id="faq-title">What buyers ask us first</h2>
+        <span class="double-rule reveal-rule" aria-hidden="true"></span>
+      </div>
+      <div class="section__body faq reveal" data-accordion>
+        <div class="faq__item"><h3><button class="faq__btn" type="button" aria-expanded="true" aria-controls="faq-1" id="faq-b1">How is pricing done?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3><div class="faq__panel is-open" id="faq-1" role="region" aria-labelledby="faq-b1"><div><p>Products have monthly plans on each product's own site; NidusTime even has a free plan for up to 10 employees. Custom projects are fixed scope and fixed price: after a discovery call we send a written proposal with deliverables, milestones and one price.</p></div></div></div>
+        <div class="faq__item"><h3><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-b2">How long does a custom project take?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3><div class="faq__panel" id="faq-2" role="region" aria-labelledby="faq-b2"><div><p>Most first versions launch in 6 to 14 weeks. We build in 1 to 2-week sprints with live previews, so you see progress all the way.</p></div></div></div>
+        <div class="faq__item"><h3><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-b3">Who owns the code and the data?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3><div class="faq__panel" id="faq-3" role="region" aria-labelledby="faq-b3"><div><p>Your data is always yours, and every product lets you export it. For custom work, the source code and rights pass to you on full payment.</p></div></div></div>
+        <div class="faq__item"><h3><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-b4">Where is it hosted?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3><div class="faq__panel" id="faq-4" role="region" aria-labelledby="faq-b4"><div><p>Our products run in the cloud. A custom system can run in our cloud or on your own servers; you choose before we start.</p></div></div></div>
+        <div class="faq__item"><h3><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-b5">How far can a product be customised?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3><div class="faq__panel" id="faq-5" role="region" aria-labelledby="faq-b5"><div><p>Settings cover most needs. When they don't, we add reports, modules and integrations on top of the product, or build a custom system that still joins the Nidus ecosystem.</p></div></div></div>
+        <div class="faq__item"><h3><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-b6">Can you move our data from our current tools?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3><div class="faq__panel" id="faq-6" role="region" aria-labelledby="faq-b6"><div><p>Yes. NidusERP imports your chart of accounts and journals from Excel, and NidusTime imports your employees in bulk. For custom systems we plan the move during discovery.</p></div></div></div>
+        <div class="faq__item"><h3><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-7" id="faq-b7">What support do we get after launch?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3><div class="faq__panel" id="faq-7" role="region" aria-labelledby="faq-b7"><div><p>You get the code, documents and runbooks, a warranty period of typically 30 to 90 days, and then a monthly care plan. Support runs 24/7 and we reply within 24 hours.</p></div></div></div>
+        <div class="faq__item"><h3><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-8" id="faq-b8">Will you sign an NDA?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3><div class="faq__panel" id="faq-8" role="region" aria-labelledby="faq-b8"><div><p>Yes. We sign mutual NDAs on request, before you share any details.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- component: CtaBand — both paths, one last time (NidusERP landing-cta.tsx). -->
+  <section class="section" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-band reveal" data-ambient>
+        <div class="grid-bg grid-bg--inverse" aria-hidden="true"></div>
+        <span class="cta-band__orb float-a" aria-hidden="true" style="right:-2.5rem;top:-6rem;width:18rem;height:18rem"></span>
+        <span class="cta-band__orb float-b" aria-hidden="true" style="left:-4rem;bottom:-30%;width:16rem;height:16rem"></span>
+        <span class="cta-band__ring float-c" aria-hidden="true" style="left:16%;top:18%;width:4rem;height:4rem"></span>
+        <span class="cta-band__glyph float-b" aria-hidden="true" style="right:10%;top:30%">{ }</span>
+        <span class="cta-band__rule float-a" aria-hidden="true" style="left:10%;bottom:18%"></span>
+        <h2 class="cta-band__title" id="cta-title">Tell us what you need</h2>
+        <p class="cta-band__text">Book a demo of a product, or get a free quote for custom software. We reply within 24 hours.</p>
+        <div class="actions">
+          <span class="btn-wrap"><span class="ping is-looping" aria-hidden="true"></span><a class="btn btn--inverse btn--lg" href="pages/contact.html?intent=demo">Book a demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
+          <a class="btn btn--inverse-outline btn--lg" href="pages/contact.html?intent=quote">Get a free quote</a>
+        </div>
+        <p class="cta-band__fine">NDA on request · Fixed-scope, fixed-price projects</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- SHARED:FOOTER START -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="brand" href="index.html" aria-label="NidusLab home">
+          <img class="brand__mark only-erp" src="assets/img/logos/niduslab-teal.webp" alt="" width="40" height="40" loading="lazy"><img class="brand__mark only-lab" src="assets/img/logos/niduslab.webp" alt="" width="40" height="40" loading="lazy">
+          <span class="brand__word">Nidus<span>Lab</span></span>
+        </a>
+        <p class="site-footer__about">One ecosystem of connected business software, plus custom builds, supported after launch. A BASIS member company.</p>
+        <div class="site-footer__offices">
+          <p><strong>Dhaka</strong>Ga 27/4, Shahjadpur, 4th Floor (West), Gulshan, Dhaka 1212</p>
+          <p><strong>New York</strong>42-50 24th St, Long Island City, NY 11101</p>
+        </div>
+        <div class="socials">
+          <a href="https://www.facebook.com/niduslab/" target="_blank" rel="noopener noreferrer" aria-label="NidusLab on Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/niduslab-usa" target="_blank" rel="noopener noreferrer" aria-label="NidusLab on LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://x.com/niduslab" target="_blank" rel="noopener noreferrer" aria-label="NidusLab on X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l11.7 16H20L8.3 4z"/><path d="M4 20l6.8-6.8"/><path d="M13.2 10.8 20 4"/></svg></a>
+        </div>
+      </div>
+      <nav aria-label="Products">
+        <h2 class="site-footer__heading">Products</h2>
+        <a class="site-footer__link" href="pages/nidusjob.html">NidusJob</a>
+        <a class="site-footer__link" href="pages/nidustime.html">NidusTime</a>
+        <a class="site-footer__link" href="pages/nidus-erp.html">NidusERP</a>
+        <a class="site-footer__link" href="pages/niduscampus.html">NidusCampus</a>
+        <a class="site-footer__link" href="pages/azkinc.html">AZKINC</a>
+        <a class="site-footer__link" href="pages/nidusagent.html">NidusAgent</a>
+        <a class="site-footer__link" href="pages/ecosystem.html">All products</a>
+      </nav>
+      <nav aria-label="Custom software">
+        <h2 class="site-footer__heading">Custom software</h2>
+        <a class="site-footer__link" href="pages/custom-software.html#web">Web apps and websites</a>
+        <a class="site-footer__link" href="pages/custom-software.html#mobile">Mobile apps</a>
+        <a class="site-footer__link" href="pages/custom-software.html#business-systems">Business systems</a>
+        <a class="site-footer__link" href="pages/custom-software.html#ai">AI and automation</a>
+        <a class="site-footer__link" href="pages/custom-software.html#data">Data and integrations</a>
+        <a class="site-footer__link" href="pages/custom-software.html#design-care">Design, hosting and care</a>
+      </nav>
+      <nav aria-label="Company">
+        <h2 class="site-footer__heading">Company</h2>
+        <a class="site-footer__link" href="pages/about.html">About</a>
+        <a class="site-footer__link" href="pages/careers.html">Careers</a>
+        <a class="site-footer__link" href="pages/industries.html">Industries</a>
+        <a class="site-footer__link" href="pages/support.html">Support</a>
+        <a class="site-footer__link" href="pages/contact.html">Contact</a>
+      </nav>
+      <nav aria-label="Contact and legal">
+        <h2 class="site-footer__heading">Contact</h2>
+        <a class="site-footer__link" href="mailto:info@niduslab.com">info@niduslab.com</a>
+        <a class="site-footer__link" href="tel:+8801744350322">+880 1744 350322</a>
+        <a class="site-footer__link" href="tel:+13474000135">+1 347 400 0135</a>
+        <a class="site-footer__link" href="pages/privacy.html">Privacy policy</a>
+        <a class="site-footer__link" href="pages/terms.html">Terms and conditions</a>
+      </nav>
+    </div>
+    <div class="site-footer__base">
+      <span>© 2026 NidusLab. Dream. Design. Develop.</span>
+      <span class="site-footer__clock" data-clock aria-label="Local time in our offices">Dhaka · New York</span>
+    </div>
+  </div>
+</footer>
+<!-- SHARED:FOOTER END -->
+
+<script src="assets/vendor/lenis/lenis.min.js" defer></script>
+<script src="assets/js/site-data.js" defer></script>
+<script src="assets/js/render.js" defer></script>
+<script src="assets/js/theme.js" defer></script>
+<script src="assets/js/nav.js" defer></script>
+<script src="assets/js/smooth.js" defer></script>
+<script src="assets/js/reveal.js" defer></script>
+<script src="assets/js/ambient.js" defer></script>
+<script src="assets/js/widgets.js" defer></script>
+<script src="assets/js/ecosystem.js" defer></script>
+<script src="assets/js/forms.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

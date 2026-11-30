@@ -1,0 +1,235 @@
+/* assets/css/pages/home.css
+ *
+ * ROLE: layout pieces used only on the home page — the hero (thesis + family map), the two-paths cards,
+ * the scroll-driven family story beside a sticky map, the always-dark quality band and the proof grid.
+ * Everything else comes from components.css.
+ */
+
+/* ── Hero (landing-hero.tsx): grid paper + drifting glows + headline that rules itself in ── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: 3.5rem 3rem;
+}
+@media (min-width: 640px) {
+  .hero {
+    padding-block: 5rem 3rem;
+  }
+}
+.hero__inner {
+  position: relative;
+}
+/* The copy is anchored to the TOP of the row, not centred: the map column's height changes with the
+   product its label panel describes (a product with more connections lists more rows), and a centred
+   column would slide up and down with every change. Top-aligned, the copy starts level with the map. */
+.hero .split {
+  align-items: start;
+}
+.hero__title {
+  margin-top: 1.25rem;
+  font-size: var(--text-h1);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.hero__hl {
+  position: relative;
+  color: hsl(var(--color-primary));
+}
+.hero__hl::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.06em;
+  height: 0.12em;
+  border-radius: 999px;
+  background: hsl(var(--color-accent-warm));
+  transform-origin: left;
+}
+.hero__lede {
+  margin-top: 1.5rem;
+  max-width: 36rem;
+  font-size: var(--text-lg); /* NidusERP hero lede: text-lg at every width */
+}
+.hero .actions {
+  margin-top: 2rem;
+}
+.proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.25rem;
+  margin-top: 2.25rem;
+}
+.proof li {
+  color: hsl(var(--color-muted-foreground));
+  line-height: 1.4;
+}
+.proof strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  color: hsl(var(--color-foreground));
+}
+.hero__visual {
+  position: relative;
+}
+
+/* ── Two paths ── */
+.path-card {
+  padding: 2rem;
+}
+.path-card__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.path-card h3 {
+  margin-top: 1rem;
+  font-size: var(--text-xl);
+}
+.path-card .muted {
+  margin-top: 0.5rem;
+}
+.path-card .ticks {
+  margin-top: 1.25rem;
+}
+.path-card .actions {
+  margin-top: auto;
+  padding-top: 1.75rem;
+}
+.path-or {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+/* ── Family story: a sticky map beside steps that light it up as they pass the centre ── */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .story {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 4rem;
+    align-items: start;
+  }
+  .story__map {
+    position: sticky;
+    top: calc(var(--nav-h) + 1.5rem);
+  }
+}
+.story__steps {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 1024px) {
+  .story__steps {
+    gap: 0;
+    padding-block: 4rem 12vh;
+  }
+  .story__step {
+    min-height: 40vh;
+  }
+}
+.story__step {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.5rem 1.75rem;
+  border-left: 2px solid hsl(var(--color-border));
+  transition: border-color var(--dur-base), opacity var(--dur-base);
+}
+/* The active step is marked by the teal rule and a card surface — never by fading the others
+   (faded text would break the readability floor). */
+.story__step.is-active {
+  border-left-color: hsl(var(--color-primary));
+  border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+  background: hsl(var(--color-card));
+  box-shadow: var(--shadow-sm);
+}
+.story__num {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: hsl(var(--color-primary));
+}
+.story__step h3 {
+  margin-top: 0.5rem;
+  font-size: var(--text-lg);
+}
+.story__step p {
+  margin-top: 0.5rem;
+  color: hsl(var(--color-muted-foreground));
+}
+.flowline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+.flowline__chip {
+  padding: 0.15rem 0.55rem;
+  border: 1px solid hsl(var(--pa) / 0.45);
+  border-radius: 999px;
+  color: hsl(var(--pa-ink));
+  background: hsl(var(--pa) / 0.08);
+}
+.flowline__arrow {
+  color: hsl(var(--color-muted-foreground));
+}
+
+/* ── Quality (always-dark band): copy beside the release-checks console ── */
+.quality__list {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+.quality__list li {
+  display: flex;
+  gap: 0.75rem;
+  color: hsl(var(--color-foreground) / 0.88);
+}
+.quality__list svg {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+  color: hsl(var(--color-primary));
+}
+
+/* ── Proof: metrics strip + case studies ── */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding: 1.75rem 0;
+  border-block: 1px solid hsl(var(--color-border));
+}
+@media (min-width: 1024px) {
+  .metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.case__figures {
+  display: flex;
+  gap: 1.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed hsl(var(--color-border));
+}
+.case__fig strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.1;
+  color: hsl(var(--color-primary));
+}
+.case__fig span {
+  font-size: var(--text-xs);
+  color: hsl(var(--color-muted-foreground));
+}

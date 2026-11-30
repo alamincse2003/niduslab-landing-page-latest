@@ -1,0 +1,505 @@
+/* css/main-nav.css
+ *
+ * The main site's navbar (niduslab.com v2/css/nav.css, read 2026-11-30), kept as it is. Class names are prefixed
+ * mn- because .nav, .brand and .nav-* already mean other things in Bootstrap and css/style.css.
+ * Like on the main site, the bar sits at the top of the page and scrolls away with it.
+ */
+.mn-header {
+  --mn-brand: #5d2ede;
+  --mn-brand-soft: #efe7ff;
+  --mn-ink: #0b0b14;
+  --mn-ink-2: #1a1a26;
+  --mn-ink-3: #8a8fa8;
+  --mn-line: rgba(11, 11, 20, 0.07);
+  position: relative;
+  z-index: 1000;
+  font-family: "Inter Tight", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* the bar no longer floats over the page, so in-page links need only a little room above them */
+html {
+  scroll-padding-top: 16px;
+}
+
+.mn {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 24px 56px;
+}
+
+.mn-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.mn-logo {
+  display: block;
+  width: auto;
+  height: 44px;
+}
+
+.mn-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--mn-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 12px -6px rgba(11, 11, 20, 0.06);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.mn-menu > a,
+.mn-trigger {
+  padding: 9px 18px;
+  border-radius: 999px;
+  color: var(--mn-ink-2);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.mn-menu > a:hover,
+.mn-trigger:hover,
+.mn-dd.open .mn-trigger {
+  background: var(--mn-brand-soft);
+  color: var(--mn-brand);
+}
+
+.mn-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.mn-trigger:focus {
+  outline: none;
+}
+
+.mn-trigger:focus-visible,
+.mn-menu > a:focus-visible,
+.mn-acc-trigger:focus-visible {
+  outline: 2px solid rgba(93, 46, 222, 0.45);
+  outline-offset: 2px;
+}
+
+.mn-chev {
+  flex-shrink: 0;
+  transition: transform 220ms ease;
+}
+
+.mn-dd {
+  position: relative;
+}
+
+.mn-dd.open .mn-chev {
+  transform: rotate(180deg);
+}
+
+/* dropdown panels */
+.mn-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  z-index: 100;
+  padding: 20px;
+  border: 1px solid var(--mn-line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 20px 60px -10px rgba(11, 11, 20, 0.14), 0 4px 16px -4px rgba(11, 11, 20, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(6px);
+  transition: opacity 200ms ease, transform 200ms ease, visibility 200ms;
+}
+
+/* hover bridge so the panel does not close while the pointer travels down to it */
+.mn-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -14px;
+  height: 14px;
+}
+
+.mn-dd.open .mn-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.mn-panel--wide {
+  left: 0;
+  width: 780px;
+  transform: translateX(-30%) translateY(6px);
+}
+
+.mn-dd.open .mn-panel--wide {
+  transform: translateX(-30%) translateY(0);
+}
+
+.mn-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 20px;
+}
+
+.mn-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mn-col-title,
+.mn-acc-section {
+  color: var(--mn-ink-3);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mn-col-title {
+  margin: 0 0 8px 6px;
+}
+
+.mn-col a {
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--mn-ink-2);
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.mn-col a:hover,
+.mn-action:hover,
+.mn-acc-body a:hover,
+.mn-mlink:hover {
+  background: var(--mn-brand-soft);
+  color: var(--mn-brand);
+}
+
+.mn-panel--sm {
+  width: 265px;
+  padding: 16px;
+}
+
+.mn-tagline {
+  margin: 0 0 10px 4px;
+  color: var(--mn-ink-3);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.mn-action {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 10px;
+  color: var(--mn-ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+/* right side: Let's Talk + Login */
+.mn-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mn-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 22px;
+  border-radius: 999px;
+  background: var(--mn-ink);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+
+.mn-contact:hover,
+.mn-contact:focus,
+.mn-contact:visited {
+  color: #fff;
+}
+
+.mn-contact:hover {
+  background: #2a2a2a;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transform: translateY(-2px);
+}
+
+.mn-contact .ico {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--mn-brand);
+  transition: transform 200ms ease;
+}
+
+.mn-contact:hover .ico {
+  transform: translateX(2px);
+}
+
+.mn-login {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 24px;
+  border: 1.5px solid #090980;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--mn-ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+
+.mn-login:hover {
+  color: var(--mn-ink);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* hamburger */
+.mn-burger {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--mn-line);
+  border-radius: 10px;
+  background: none;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.mn-burger:hover {
+  background: var(--mn-brand-soft);
+}
+
+.mn-burger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--mn-ink);
+  transform-origin: center;
+  transition: transform 240ms cubic-bezier(0.4, 0, 0.2, 1), opacity 180ms ease, width 240ms ease;
+}
+
+.mn-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.mn-burger.open span:nth-child(2) { width: 0; opacity: 0; }
+.mn-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* mobile drawer */
+.mn-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 9999;
+  width: min(340px, 88vw);
+  height: 100dvh;
+  overflow-y: auto;
+  background: #fff;
+  box-shadow: -8px 0 40px -8px rgba(11, 11, 20, 0.18);
+  visibility: hidden;
+  transform: translateX(100%);
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1), visibility 300ms;
+}
+
+.mn-drawer.open {
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.mn-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(11, 11, 20, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.mn-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mn-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--mn-line);
+}
+
+.mn-drawer-head .mn-logo {
+  height: 36px;
+}
+
+.mn-drawer-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--mn-line);
+  border-radius: 8px;
+  background: none;
+  color: var(--mn-ink-2);
+  cursor: pointer;
+}
+
+.mn-drawer-close:hover {
+  background: var(--mn-brand-soft);
+  color: var(--mn-brand);
+}
+
+.mn-drawer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 24px 20px 40px;
+}
+
+.mn-mlink,
+.mn-acc-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--mn-ink-2);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.mn-acc-trigger:hover,
+.mn-acc.open .mn-acc-trigger {
+  background: var(--mn-brand-soft);
+  color: var(--mn-brand);
+}
+
+.mn-acc.open .mn-chev {
+  transform: rotate(180deg);
+}
+
+.mn-acc-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  padding-left: 14px;
+  transition: grid-template-rows 250ms ease;
+}
+
+.mn-acc.open .mn-acc-body {
+  grid-template-rows: 1fr;
+}
+
+.mn-acc-body > div {
+  min-height: 0;
+}
+
+.mn-acc-body a {
+  display: block;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--mn-ink-2);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.mn-acc-section {
+  margin: 10px 0 4px 10px;
+}
+
+.mn-mcta {
+  align-self: flex-start;
+  margin-top: 16px;
+}
+
+@media (max-width: 1024px) {
+  .mn {
+    padding: 16px 20px;
+  }
+
+  .mn-burger {
+    display: flex;
+  }
+
+  .mn-menu {
+    display: none !important;
+  }
+
+  .mn-actions .mn-contact {
+    display: none;
+  }
+
+  .mn-login {
+    padding: 8px 18px;
+  }
+
+  .mn-logo {
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-panel,
+  .mn-drawer,
+  .mn-backdrop,
+  .mn-acc-body {
+    transition: none;
+  }
+}
+
+/* Inside a panel or the drawer only colours and transforms animate. Without this, links could pick up the
+   panel's fade (visibility) and stay hidden after it opens (seen with the reduced-motion rule in style.css §17). */
+.mn-panel *,
+.mn-drawer * {
+  transition-property: background-color, color, transform, opacity, grid-template-rows;
+}

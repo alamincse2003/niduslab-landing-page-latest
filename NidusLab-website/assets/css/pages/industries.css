@@ -1,0 +1,49 @@
+/* assets/css/pages/industries.css
+ *
+ * ROLE: industries page only. The industry name is the headline (big, with its icon) so a visitor finds their own
+ * business at a glance; the old headline becomes a smaller tagline under it (owner, 2026-11-29).
+ */
+.industry__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.industry__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, hsl(var(--color-primary)), hsl(var(--color-primary) / 0.75));
+  color: hsl(var(--color-primary-foreground));
+  box-shadow: 0 14px 30px -14px hsl(var(--color-primary) / 0.7);
+}
+.industry__icon svg {
+  width: 30px;
+  height: 30px;
+}
+.industry .industry__name {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.industry__tagline {
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: hsl(var(--color-primary));
+}
+@media (max-width: 479px) {
+  .industry__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+  }
+  .industry__icon svg {
+    width: 24px;
+    height: 24px;
+  }
+}

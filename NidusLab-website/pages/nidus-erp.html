@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en" data-brand="erp">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NidusERP — Accounting, inventory and POS | NidusLab</title>
+  <meta name="description" content="NidusERP: double-entry accounting with VAT, VDS and WHT, FIFO or weighted-average inventory, purchases and point of sale on one ledger. Built to IAS/IFRS.">
+  <link rel="canonical" href="https://niduslab.com/pages/nidus-erp.html">
+  <meta name="theme-color" content="#187771">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NidusLab">
+  <meta property="og:title" content="NidusERP — Accounting, inventory and POS">
+  <meta property="og:description" content="Run the whole business on books that always balance.">
+  <meta property="og:url" content="https://niduslab.com/pages/nidus-erp.html">
+  <meta property="og:image" content="https://niduslab.com/assets/img/logos/niduserp.webp">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/webp" href="../assets/img/logos/niduslab-teal.webp" data-href-erp="../assets/img/logos/niduslab-teal.webp" data-href-lab="../assets/img/logos/niduslab.webp">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/map.css">
+  <link rel="stylesheet" href="../assets/css/motion.css">
+  <link rel="stylesheet" href="../assets/css/pages/inner.css">
+  <script src="../assets/js/theme-init.js"></script>
+  <!-- ANALYTICS: add the analytics snippet here at launch (none in this proposed build). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "SoftwareApplication", "name": "NidusERP", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "url": "https://niduserp.com/", "description": "Double-entry accounting, VAT/VDS/WHT, inventory, purchases and point of sale on one immutable, multi-currency ledger.", "publisher": { "@type": "Organization", "name": "NidusLab", "url": "https://niduslab.com/" } },
+      { "@type": "BreadcrumbList", "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://niduslab.com/" }, { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://niduslab.com/pages/ecosystem.html" }, { "@type": "ListItem", "position": 3, "name": "NidusERP", "item": "https://niduslab.com/pages/nidus-erp.html" } ] },
+      { "@type": "FAQPage", "mainEntity": [
+        { "@type": "Question", "name": "Which accounting standards does NidusERP follow?", "acceptedAnswer": { "@type": "Answer", "text": "Presentation, recognition and measurement follow IAS/IFRS, with Bangladesh VAT, VDS and WHT built in and configurable for other countries." } },
+        { "@type": "Question", "name": "How do I move my existing data in?", "acceptedAnswer": { "@type": "Answer", "text": "Import your chart of accounts and journals from Excel templates, or start from a ready IAS/IFRS chart of accounts." } }
+      ] }
+    ]
+  }
+  </script>
+</head>
+<body data-page="nidus-erp">
+<!-- SHARED:HEADER START -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-nav">
+  <div class="site-nav__bar">
+    <div class="site-nav__start">
+      <a class="brand" href="../index.html" aria-label="NidusLab home">
+        <img class="brand__mark only-erp" src="../assets/img/logos/niduslab-teal.webp" alt="" width="40" height="40"><img class="brand__mark only-lab" src="../assets/img/logos/niduslab.webp" alt="" width="40" height="40">
+        <span class="brand__word">Nidus<span>Lab</span></span>
+      </a>
+    </div>
+    <nav class="site-nav__links" aria-label="Main">
+      <button class="site-nav__link" type="button" data-disclosure data-nav="products" aria-expanded="false" aria-controls="mega-products" data-current="true">Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+      <a class="site-nav__link" href="custom-software.html" data-nav="custom-software">Custom software</a>
+      <a class="site-nav__link" href="industries.html" data-nav="industries">Industries</a>
+      <a class="site-nav__link" href="support.html" data-nav="support">Support</a>
+      <a class="site-nav__link" href="about.html" data-nav="about">About</a>
+      <a class="site-nav__link" href="careers.html" data-nav="careers">Careers</a>
+    </nav>
+    <div class="site-nav__end">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Colours: NidusERP. Switch to NidusLab colours">
+        <span class="theme-toggle__knob" aria-hidden="true"></span>
+        <span class="theme-toggle__opt theme-toggle__opt--erp" aria-hidden="true"><span class="theme-toggle__txt">ERP</span></span>
+        <span class="theme-toggle__opt theme-toggle__opt--lab" aria-hidden="true"><span class="theme-toggle__txt">Lab</span></span>
+      </button>
+      <div class="menu site-nav__desktop-only">
+        <button class="btn btn--ghost btn--sm" type="button" data-disclosure aria-expanded="false" aria-controls="menu-signin">Sign in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="menu__panel" id="menu-signin" hidden>
+          <a class="menu__item" href="https://nidusjob.com/signin" target="_blank" rel="noopener noreferrer">NidusJob <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a class="menu__item" href="https://nidustime.com" target="_blank" rel="noopener noreferrer">NidusTime <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a class="menu__item" href="https://niduserp.com/" target="_blank" rel="noopener noreferrer">NidusERP <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a class="menu__item" href="https://www.azkinc.com" target="_blank" rel="noopener noreferrer">AZKINC <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a class="menu__item" href="https://niduslab.com/login" target="_blank" rel="noopener noreferrer">Client portal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        </div>
+      </div>
+      <a class="btn btn--primary btn--sm site-nav__desktop-only" href="contact.html">Contact us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      <button class="site-nav__burger" type="button" data-disclosure aria-expanded="false" aria-controls="drawer" aria-label="Menu">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mega" id="mega-products" hidden>
+    <div class="mega__panel">
+      <div>
+        <p class="mega__label">Live products</p>
+        <div class="mega__list">
+          <a class="mega__item hue-job" href="nidusjob.html"><span class="mega__name">Nidus<span class="name-accent">Job</span></span><span class="mega__desc">Hiring and job search</span></a>
+          <a class="mega__item hue-time" href="nidustime.html"><span class="mega__name">Nidus<span class="name-accent">Time</span></span><span class="mega__desc">HR, attendance and payroll</span></a>
+          <a class="mega__item hue-erp" href="nidus-erp.html"><span class="mega__name">Nidus<span class="name-accent">ERP</span></span><span class="mega__desc">Accounting, inventory and POS</span></a>
+          <a class="mega__item hue-campus" href="niduscampus.html"><span class="mega__name">Nidus<span class="name-accent">Campus</span></span><span class="mega__desc">Learning for schools, colleges and universities</span></a>
+          <a class="mega__item hue-azk" href="azkinc.html"><span class="mega__name">AZ<span class="name-accent">KINC</span></span><span class="mega__desc">Coaching and consulting marketplace</span></a>
+          <a class="mega__item hue-agent" href="nidusagent.html"><span class="mega__name">Nidus<span class="name-accent">Agent</span></span><span class="mega__desc">Custom AI agents, by iALab</span></a>
+        </div>
+      </div>
+      <div>
+        <p class="mega__label">Also in the family</p>
+        <div class="mega__list">
+          <a class="mega__item hue-edu" href="ecosystem.html#career-college"><span class="mega__name">Career <span class="name-accent">College</span></span><span class="mega__desc">Career-focused learning · Live</span></a>
+          <a class="mega__item hue-cart" href="ecosystem.html#niduscart"><span class="mega__name">Nidus<span class="name-accent">Cart</span></span><span class="mega__desc">E-commerce · Coming soon</span></a>
+          <a class="mega__item hue-soon" href="ecosystem.html#nidushealth"><span class="mega__name">Nidus<span class="name-accent">Health</span></span><span class="mega__desc">Clinics and hospitals · Coming soon</span></a>
+          <a class="mega__item hue-soon" href="ecosystem.html#nidusrealty"><span class="mega__name">Nidus<span class="name-accent">Realty</span></span><span class="mega__desc">Property management · Coming soon</span></a>
+        </div>
+      </div>
+      <!-- Two equal ways on (owner, 2026-11-19): the ecosystem, with its logo, and custom software, with the map's "{ }" mark. -->
+      <div class="mega__foot">
+        <a class="mega__tile mega__tile--eco" href="ecosystem.html"><span class="mega__tile-badge"><img src="../assets/img/logos/nidus-ecosystem.webp" alt="" width="30" height="30"></span><span class="mega__tile-text"><span class="mega__tile-title">Explore the Nidus ecosystem <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="mega__tile-sub">Every NidusLab product, one team</span></span></a>
+        <a class="mega__tile mega__tile--custom" href="custom-software.html"><span class="mega__tile-badge" aria-hidden="true">{ }</span><span class="mega__tile-text"><span class="mega__tile-title">Need something else? Build it custom <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="mega__tile-sub">Your own system, joined to the products</span></span></a>
+      </div>
+    </div>
+  </div>
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__inner">
+      <nav class="drawer__body" aria-label="Mobile">
+        <p class="drawer__label">Products</p>
+        <a class="drawer__link" href="ecosystem.html" data-nav="ecosystem">The Nidus ecosystem: all products</a>
+        <a class="drawer__link" href="nidusjob.html" data-nav="nidusjob">NidusJob</a>
+        <a class="drawer__link" href="nidustime.html" data-nav="nidustime">NidusTime</a>
+        <a class="drawer__link" href="nidus-erp.html" data-nav="nidus-erp" aria-current="page">NidusERP</a>
+        <a class="drawer__link" href="niduscampus.html" data-nav="niduscampus">NidusCampus</a>
+        <a class="drawer__link" href="azkinc.html" data-nav="azkinc">AZKINC</a>
+        <a class="drawer__link" href="nidusagent.html" data-nav="nidusagent">NidusAgent</a>
+        <p class="drawer__label">Company</p>
+        <a class="drawer__link" href="custom-software.html" data-nav="custom-software">Custom software</a>
+        <a class="drawer__link" href="industries.html" data-nav="industries">Industries</a>
+        <a class="drawer__link" href="support.html" data-nav="support">Support</a>
+        <a class="drawer__link" href="about.html" data-nav="about">About</a>
+        <a class="drawer__link" href="careers.html" data-nav="careers">Careers</a>
+        <p class="drawer__label">Sign in</p>
+        <a class="drawer__link" href="https://nidusjob.com/signin" target="_blank" rel="noopener noreferrer">NidusJob</a>
+        <a class="drawer__link" href="https://nidustime.com" target="_blank" rel="noopener noreferrer">NidusTime</a>
+        <a class="drawer__link" href="https://niduserp.com/" target="_blank" rel="noopener noreferrer">NidusERP</a>
+        <a class="drawer__link" href="https://www.azkinc.com" target="_blank" rel="noopener noreferrer">AZKINC</a>
+        <a class="btn btn--primary btn--lg" href="contact.html">Contact us</a>
+      </nav>
+    </div>
+  </div>
+  <span class="site-nav__progress" aria-hidden="true"></span>
+</header>
+<!-- SHARED:HEADER END -->
+
+<main id="main" tabindex="-1">
+
+  <!-- component: ProductHero — value, status and the NidusERP ledger card (its own signature). -->
+  <section class="page-hero product-hero hue-erp" aria-labelledby="page-title">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="layer" aria-hidden="true" data-ambient>
+      <span class="glow float-a" style="right:-6rem;top:-6rem;width:26rem;height:26rem;background:hsl(var(--color-primary)/.1)"></span>
+      <span class="glow float-b" style="left:-8rem;top:3rem;width:20rem;height:20rem;background:hsl(var(--color-accent-warm)/.1)"></span>
+    </div>
+    <div class="container page-hero__inner">
+      <ol class="crumbs" aria-label="Breadcrumb"><li><a href="../index.html">Home</a></li><li><a href="ecosystem.html">Products</a></li><li aria-current="page">NidusERP</li></ol>
+      <div class="split">
+        <div>
+          <div class="product-hero__brand reveal">
+            <span class="logo-tile logo-tile--lg"><img src="../assets/img/logos/niduserp.webp" alt="NidusERP logo" width="64" height="64"></span>
+            <span><span class="product-hero__name">Nidus<span class="name-accent">ERP</span></span><br><span class="status status--live">Live</span></span>
+          </div>
+          <h1 class="page-hero__title reveal" id="page-title">Run the whole business on books that always balance</h1>
+          <p class="page-hero__lede lede reveal">Accounting, tax, inventory, purchases and point of sale post to one immutable, multi-currency ledger. Built to IAS/IFRS, with Bangladesh VAT, VDS and WHT included.</p>
+          <div class="actions reveal">
+            <a class="btn btn--primary btn--lg" href="https://niduserp.com/" target="_blank" rel="noopener noreferrer">Visit NidusERP <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a class="btn btn--outline btn--lg" href="contact.html?intent=demo&amp;product=nidus-erp">Book a demo</a>
+          </div>
+        </div>
+        <!-- Illustrative mockup of a real NidusERP journal (the landing page's ledger card). CONTENT-TODO: real screenshot. -->
+        <div class="tilt enter-up" data-tilt-x="4" data-tilt-y="6">
+          <div class="tilt__inner">
+            <figure class="mock mock--live" data-live="erp" aria-label="Interactive demo: a NidusERP journal entry that must balance before it posts">
+              <figcaption class="mock__bar"><span class="mock__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span class="mock__title" data-erp-no>JE-0042</span><span class="mock__sub">Sale of goods · 15% VAT</span><span class="mock__badge" data-erp-badge>✓ Balanced · Posted</span></figcaption>
+              <div class="mock__body">
+                <div class="mock__grid erp-cols">
+                  <div><p class="card__label">Debit</p><div class="mock__rows">
+                    <div class="mock__row erp-line" data-erp-line="dr" data-amount="115000"><span>Accounts Receivable</span><b>৳115,000</b></div>
+                  </div></div>
+                  <div><p class="card__label">Credit</p><div class="mock__rows">
+                    <div class="mock__row erp-line" data-erp-line="cr" data-amount="100000"><span>Sales Revenue</span><b>৳100,000</b></div>
+                    <div class="mock__row erp-line" data-erp-line="cr" data-amount="15000"><span>Output VAT (15%)</span><b>৳15,000</b></div>
+                  </div></div>
+                </div>
+                <div class="mock__foot"><div><span class="mock__foot-label">Debits</span><br><b class="tabular" data-erp-total="dr">৳115,000</b></div><span class="mock__eq" data-erp-eq aria-hidden="true">=</span><div style="text-align:right"><span class="mock__foot-label">Credits</span><br><b class="tabular" data-erp-total="cr">৳115,000</b></div></div>
+                <div class="lm-actions" data-live-only>
+                  <button type="button" class="lm-btn lm-btn--primary" data-erp-act>Post entry</button>
+                  <p class="lm-note" data-erp-note aria-live="polite">Debits must equal credits before an entry can post.</p>
+                </div>
+              </div>
+            </figure>
+            <span class="tilt__glare" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- component: ProblemsSolved -->
+  <section class="section band--muted" aria-labelledby="problems-title">
+    <div class="container">
+      <div class="section-head" data-stagger="80">
+        <p class="eyebrow reveal">What it solves</p>
+        <h2 class="section-head__title reveal" id="problems-title">No more reconciling at month-end</h2>
+        <span class="double-rule reveal-rule" aria-hidden="true"></span>
+      </div>
+      <div class="section__body grid grid--3" data-sweep="3">
+        <article class="card reveal reveal--blur"><span class="card__label">One ledger</span><h3 class="card__title">Every module posts to the same books</h3><p class="card__text">Sales, purchases, stock and POS trace back to their source line. Nothing is bolted on, so nothing falls out of sync.</p></article>
+        <article class="card reveal reveal--blur"><span class="card__label">Tax inline</span><h3 class="card__title">Tax lives in the ledger</h3><p class="card__text">VAT, VDS and WHT become their own posted lines, so the books balance including tax, every time.</p></article>
+        <article class="card reveal reveal--blur"><span class="card__label">Audit-grade</span><h3 class="card__title">Corrections leave a trail</h3><p class="card__text">Posted entries are frozen. A void writes a reversal, and lock dates protect closed periods.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- component: ModuleTabs -->
+  <section class="section" aria-labelledby="modules-title">
+    <div class="container">
+      <div class="section-head" data-stagger="80">
+        <p class="eyebrow reveal">Inside NidusERP</p>
+        <h2 class="section-head__title reveal" id="modules-title">Deep where finance teams need it</h2>
+        <span class="double-rule reveal-rule" aria-hidden="true"></span>
+        <p class="section-head__lede reveal">Seven areas of the business on one ledger: pick one to see what it covers and how its numbers fit together.</p>
+      </div>
+      <!-- NidusERP reports-explorer manner: a restrained pointer tilt + glare (wide card, small angles). -->
+      <div class="section__body tilt" data-tilt-x="2.5" data-tilt-y="3">
+        <div class="tilt__inner">
+          <div class="tabs tabs--vertical explorer reveal" data-tabs>
+            <div class="tabs__list" role="tablist" aria-label="NidusERP capabilities" aria-orientation="vertical">
+              <button class="tabs__tab" role="tab" id="m-t-acc" aria-controls="m-p-acc" aria-selected="true" type="button"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span><span class="tabs__label">Accounting</span><span class="tabs__count" aria-label="6 features">6</span></button>
+              <button class="tabs__tab" role="tab" id="m-t-tax" aria-controls="m-p-tax" aria-selected="false" type="button"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg></span><span class="tabs__label">Tax and VAT</span><span class="tabs__count" aria-label="4 features">4</span></button>
+              <button class="tabs__tab" role="tab" id="m-t-inv" aria-controls="m-p-inv" aria-selected="false" type="button"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></span><span class="tabs__label">Inventory</span><span class="tabs__count" aria-label="6 features">6</span></button>
+              <button class="tabs__tab" role="tab" id="m-t-pur" aria-controls="m-p-pur" aria-selected="false" type="button"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg></span><span class="tabs__label">Purchases</span><span class="tabs__count" aria-label="5 features">5</span></button>
+              <button class="tabs__tab" role="tab" id="m-t-pos" aria-controls="m-p-pos" aria-selected="false" type="button"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 7v10"/><path d="M12 7v10"/><path d="M17 7v10"/></svg></span><span class="tabs__label">Point of sale</span><span class="tabs__count" aria-label="4 features">4</span></button>
+              <button class="tabs__tab" role="tab" id="m-t-rep" aria-controls="m-p-rep" aria-selected="false" type="button"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span><span class="tabs__label">Reports</span><span class="tabs__count" aria-label="6 features">6</span></button>
+              <button class="tabs__tab" role="tab" id="m-t-sec" aria-controls="m-p-sec" aria-selected="false" type="button"><span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="tabs__label">Security and control</span><span class="tabs__count" aria-label="4 features">4</span></button>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="m-p-acc" aria-labelledby="m-t-acc">
+              <div class="explorer__head">
+                <p class="explorer__metric"><span class="explorer__big">Balanced</span><span class="explorer__cap">Assets = Liabilities + Equity</span></p>
+                <div class="explorer__bars" role="group" aria-label="Example figures: Assets = Liabilities + Equity">
+                  <div class="bar" style="--v:100%;--i:0"><span class="bar__label">Assets</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">100%</span></div>
+                  <div class="bar" style="--v:42%;--i:1"><span class="bar__label">Liabilities</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">42%</span></div>
+                  <div class="bar" style="--v:58%;--i:2"><span class="bar__label">Equity</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">58%</span></div>
+                </div>
+              </div>
+              <ul class="explorer__rows">
+                <li class="explorer__row"><span>Chart of accounts</span><span class="badge">IFRS</span></li>
+                <li class="explorer__row"><span>Manual journals</span><span class="badge">Numbered</span></li>
+                <li class="explorer__row"><span>Customers and vendors</span><span class="badge">Contacts</span></li>
+                <li class="explorer__row"><span>Salespersons and commission</span><span class="badge">Commission</span></li>
+                <li class="explorer__row"><span>Multi-company, multi-currency</span><span class="badge">IAS 21</span></li>
+                <li class="explorer__row"><span>Import accounts and journals</span><span class="badge">Excel</span></li>
+              </ul>
+              <p class="explorer__note">Every module posts through one ledger, so the books balance after every entry.</p>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="m-p-tax" aria-labelledby="m-t-tax" hidden>
+              <div class="explorer__head">
+                <p class="explorer__metric"><span class="explorer__big">Exact</span><span class="explorer__cap">To the paisa on every tax line</span></p>
+                <div class="explorer__bars" role="group" aria-label="Example figures: To the paisa on every tax line">
+                  <div class="bar" style="--v:100%;--i:0"><span class="bar__label">Collected</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">100%</span></div>
+                  <div class="bar" style="--v:62%;--i:1"><span class="bar__label">Recoverable</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">62%</span></div>
+                  <div class="bar" style="--v:38%;--i:2"><span class="bar__label">Payable</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">38%</span></div>
+                </div>
+              </div>
+              <ul class="explorer__rows">
+                <li class="explorer__row"><span>VAT, VDS and WHT profiles</span><span class="badge">Layered</span></li>
+                <li class="explorer__row"><span>One ledger line per tax layer</span><span class="badge">Posted</span></li>
+                <li class="explorer__row"><span>No rounding drift</span><span class="badge">Exact</span></li>
+                <li class="explorer__row"><span>Other countries&#x27; rules</span><span class="badge">Settings</span></li>
+              </ul>
+              <p class="explorer__note">VAT payable is what you collected minus what you can recover, worked out for you.</p>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="m-p-inv" aria-labelledby="m-t-inv" hidden>
+              <div class="explorer__head">
+                <p class="explorer__metric"><span class="explorer__big">100%</span><span class="explorer__cap">Stock agrees with the books</span></p>
+                <div class="explorer__bars" role="group" aria-label="Example figures: Stock agrees with the books">
+                  <div class="bar" style="--v:58%;--i:0"><span class="bar__label">Main store</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">58%</span></div>
+                  <div class="bar" style="--v:30%;--i:1"><span class="bar__label">Warehouse</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">30%</span></div>
+                  <div class="bar" style="--v:12%;--i:2"><span class="bar__label">In transit</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">12%</span></div>
+                </div>
+              </div>
+              <ul class="explorer__rows">
+                <li class="explorer__row"><span>Items and categories</span><span class="badge">Catalogue</span></li>
+                <li class="explorer__row"><span>Warehouses and transfers</span><span class="badge">Multi-site</span></li>
+                <li class="explorer__row"><span>Batches, first expiry first out</span><span class="badge">FEFO</span></li>
+                <li class="explorer__row"><span>FIFO or weighted average</span><span class="badge">IAS 2</span></li>
+                <li class="explorer__row"><span>Stock counts and adjustments</span><span class="badge">Counts</span></li>
+                <li class="explorer__row"><span>Opening-stock import</span><span class="badge">Excel</span></li>
+              </ul>
+              <p class="explorer__note">A control report checks that stock and the books agree, every day.</p>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="m-p-pur" aria-labelledby="m-t-pur" hidden>
+              <div class="explorer__head">
+                <p class="explorer__metric"><span class="explorer__big">3-way</span><span class="explorer__cap">Order, receipt and bill matched</span></p>
+                <div class="explorer__bars" role="group" aria-label="Example figures: Order, receipt and bill matched">
+                  <div class="bar" style="--v:100%;--i:0"><span class="bar__label">Ordered</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">100%</span></div>
+                  <div class="bar" style="--v:86%;--i:1"><span class="bar__label">Received</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">86%</span></div>
+                  <div class="bar" style="--v:86%;--i:2"><span class="bar__label">Billed</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">86%</span></div>
+                </div>
+              </div>
+              <ul class="explorer__rows">
+                <li class="explorer__row"><span>Purchase orders and receipts</span><span class="badge">GRN</span></li>
+                <li class="explorer__row"><span>Bills matched to receipts</span><span class="badge">Matched</span></li>
+                <li class="explorer__row"><span>Landed cost on imports</span><span class="badge">IAS 2</span></li>
+                <li class="explorer__row"><span>Vendor credits and debit notes</span><span class="badge">Credits</span></li>
+                <li class="explorer__row"><span>Bill payments with VDS and WHT</span><span class="badge">Split</span></li>
+              </ul>
+              <p class="explorer__note">You pay for what arrived: a bill can only match goods that were received.</p>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="m-p-pos" aria-labelledby="m-t-pos" hidden>
+              <div class="explorer__head">
+                <p class="explorer__metric"><span class="explorer__big">Live</span><span class="explorer__cap">Every sale posts as it happens</span></p>
+                <div class="explorer__bars" role="group" aria-label="Example figures: Every sale posts as it happens">
+                  <div class="bar" style="--v:46%;--i:0"><span class="bar__label">Cash</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">46%</span></div>
+                  <div class="bar" style="--v:32%;--i:1"><span class="bar__label">Card</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">32%</span></div>
+                  <div class="bar" style="--v:22%;--i:2"><span class="bar__label">Mobile</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">22%</span></div>
+                </div>
+              </div>
+              <ul class="explorer__rows">
+                <li class="explorer__row"><span>Counters and shops</span><span class="badge">POS</span></li>
+                <li class="explorer__row"><span>Every sale posts to the ledger</span><span class="badge">Ledger</span></li>
+                <li class="explorer__row"><span>Stock updates with each sale</span><span class="badge">Stock</span></li>
+                <li class="explorer__row"><span>VAT included at the till</span><span class="badge">VAT</span></li>
+              </ul>
+              <p class="explorer__note">Sales, stock and VAT update together, so the day closes without re-typing.</p>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="m-p-rep" aria-labelledby="m-t-rep" hidden>
+              <div class="explorer__head">
+                <p class="explorer__metric"><span class="explorer__big">+23%</span><span class="explorer__cap">Revenue against last year</span></p>
+                <div class="explorer__bars" role="group" aria-label="Example figures: Revenue against last year">
+                  <div class="bar" style="--v:100%;--i:0"><span class="bar__label">FY 2026</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">100%</span></div>
+                  <div class="bar" style="--v:81%;--i:1"><span class="bar__label">FY 2025</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">81%</span></div>
+                  <div class="bar" style="--v:64%;--i:2"><span class="bar__label">FY 2024</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">64%</span></div>
+                </div>
+              </div>
+              <ul class="explorer__rows">
+                <li class="explorer__row"><span>Trial balance, balance sheet, P&amp;L</span><span class="badge">IAS 1</span></li>
+                <li class="explorer__row"><span>Cash flow, indirect method</span><span class="badge">IAS 7</span></li>
+                <li class="explorer__row"><span>General ledger and transactions</span><span class="badge">Ledger</span></li>
+                <li class="explorer__row"><span>Comparison columns</span><span class="badge">Periods</span></li>
+                <li class="explorer__row"><span>Stock and purchase reports</span><span class="badge">12 reports</span></li>
+                <li class="explorer__row"><span>Excel, CSV and PDF</span><span class="badge">Export</span></li>
+              </ul>
+              <p class="explorer__note">Drill into the entry behind any figure, and export it when you need to share.</p>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="m-p-sec" aria-labelledby="m-t-sec" hidden>
+              <div class="explorer__head">
+                <p class="explorer__metric"><span class="explorer__big">6 roles</span><span class="explorer__cap">Write access by role</span></p>
+                <div class="explorer__bars" role="group" aria-label="Example figures: Write access by role">
+                  <div class="bar" style="--v:100%;--i:0"><span class="bar__label">Owner</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">100%</span></div>
+                  <div class="bar" style="--v:80%;--i:1"><span class="bar__label">Accountant</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">80%</span></div>
+                  <div class="bar bar--zero" style="--v:0%;--i:2"><span class="bar__label">Auditor</span><span class="bar__track" aria-hidden="true"><span class="bar__fill"></span></span><span class="bar__pct">0%</span></div>
+                </div>
+              </div>
+              <ul class="explorer__rows">
+                <li class="explorer__row"><span>Roles from owner to auditor</span><span class="badge">Roles</span></li>
+                <li class="explorer__row"><span>Each company&#x27;s data kept apart</span><span class="badge">Isolated</span></li>
+                <li class="explorer__row"><span>Lock dates for closed periods</span><span class="badge">Locked</span></li>
+                <li class="explorer__row"><span>Recoverable deletes with OTP</span><span class="badge">OTP</span></li>
+              </ul>
+              <p class="explorer__note">Auditors read everything and change nothing; closed periods stay closed.</p>
+            </div>
+          </div>
+          <span class="tilt__glare" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- component: NidusOneModules — the module suite inside NidusERP, with honest status. -->
+  <section class="section band--muted" aria-labelledby="one-title">
+    <div class="container">
+      <div class="section-head" data-stagger="80">
+        <p class="eyebrow reveal">Nidus One</p>
+        <h2 class="section-head__title reveal" id="one-title">Modules under one login</h2>
+        <span class="double-rule reveal-rule" aria-hidden="true"></span>
+        <p class="section-head__lede reveal">Nidus One is what a NidusERP company gets: modules that post to one ledger. Three are live; the rest arrive around them.</p>
+      </div>
+      <div class="section__body grid grid--4" data-sweep="4">
+        <article class="card card--featured reveal reveal--blur"><span class="beam" aria-hidden="true"></span><span class="status status--live">Live</span><h3 class="card__title">Nidus<span class="accent">Books</span></h3><p class="card__text">Double-entry accounting on one immutable ledger.</p></article>
+        <article class="card card--featured reveal reveal--blur"><span class="status status--live">Live</span><h3 class="card__title">Nidus<span class="accent">Inventory</span></h3><p class="card__text">Warehouses, batches and counts, valued FIFO or weighted average.</p></article>
+        <article class="card card--featured reveal reveal--blur"><span class="status status--live">Live</span><h3 class="card__title">Nidus<span class="accent">POS</span></h3><p class="card__text">Point of sale that posts every till into the books.</p></article>
+        <article class="card reveal reveal--blur"><span class="status status--soon">Coming soon</span><h3 class="card__title">Nidus<span class="accent">CRM</span></h3><p class="card__text">Pipeline and customer view, sharing the customers you invoice.</p></article>
+        <article class="card reveal reveal--blur"><span class="status status--soon">Coming soon</span><h3 class="card__title">Nidus<span class="accent">Marketing</span></h3><p class="card__text">Campaigns for the same customer base, with no exports.</p></article>
+        <article class="card reveal reveal--blur"><span class="status status--soon">Coming soon</span><h3 class="card__title">Nidus<span class="accent">HR</span></h3><p class="card__text">People and payroll inside NidusERP.</p></article>
+        <article class="card reveal reveal--blur"><span class="status status--soon">Coming soon</span><h3 class="card__title">Nidus<span class="accent">Calendar</span></h3><p class="card__text">Events and bookings, with bills due already on it.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- component: ProductConnections -->
+  <section class="section" id="connect" aria-labelledby="connect-title">
+    <div class="container">
+      <div class="split split--aside">
+        <div class="section-head section-head--left" data-stagger="80">
+          <p class="eyebrow eyebrow--eco reveal"><img src="../assets/img/logos/nidus-ecosystem.webp" alt="" width="20" height="20">Part of the Nidus ecosystem</p>
+          <h2 class="section-head__title reveal" id="connect-title">The books for the whole family</h2>
+          <span class="double-rule reveal-rule" aria-hidden="true"></span>
+          <p class="section-head__lede reveal">Payroll and expenses arrive from NidusTime. Tuition fees arrive from NidusCampus. NidusAgent answers questions from your books.</p>
+          <p class="reveal" style="margin-top:1.5rem"><a class="arrow-link" href="ecosystem.html">Explore the whole ecosystem <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+        </div>
+        <div class="map" data-map="focus" data-focus="nidus-erp" aria-label="NidusERP on the family map"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- component: Customization -->
+  <section class="section band--muted" aria-labelledby="custom-title">
+    <div class="container">
+      <div class="section-head" data-stagger="80">
+        <p class="eyebrow reveal">Built for you</p>
+        <h2 class="section-head__title reveal" id="custom-title">Your country, your currency, your chart</h2>
+        <span class="double-rule reveal-rule" aria-hidden="true"></span>
+      </div>
+      <div class="section__body grid grid--2" data-sweep="2">
+        <article class="card reveal reveal--blur"><span class="card__label">You configure</span><h3 class="card__title">Per company, no code</h3><ul class="checklist" style="margin-top:1rem"><li>Base currency and fiscal year</li><li>Chart of accounts: ready-made or your own</li><li>Tax profiles and rates</li><li>Document numbering and roles</li></ul></article>
+        <article class="card reveal reveal--blur"><span class="card__label">We extend</span><h3 class="card__title">Built on your request</h3><ul class="checklist" style="margin-top:1rem"><li>Custom reports and dashboards</li><li>Links to your bank or older systems</li><li>Industry modules on the same ledger</li><li>NidusAgent agents over your accounts</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- component: ProductSupport -->
+  <section class="section" aria-labelledby="support-title">
+    <div class="container">
+      <div class="split split--aside">
+        <div class="section-head section-head--left" data-stagger="80">
+          <p class="eyebrow reveal">Get started</p>
+          <h2 class="section-head__title reveal" id="support-title">From sign-up to first statement</h2>
+          <span class="double-rule reveal-rule" aria-hidden="true"></span>
+          <p class="section-head__lede reveal">No long implementation. Most teams post their first entries the same day, with our team beside them.</p>
+        </div>
+        <ol class="grid" data-stagger="80">
+          <li class="card reveal"><span class="step__num">01</span><h3 class="card__title">Create your company</h3><p class="card__text">Set base currency, fiscal year and tax IDs.</p></li>
+          <li class="card reveal"><span class="step__num">02</span><h3 class="card__title">Bring your chart of accounts</h3><p class="card__text">Start from a ready IAS/IFRS chart, or import your own from Excel.</p></li>
+          <li class="card reveal"><span class="step__num">03</span><h3 class="card__title">Import opening balances</h3><p class="card__text">Numbering, tax and balancing are handled for you.</p></li>
+          <li class="card reveal"><span class="step__num">04</span><h3 class="card__title">Close with confidence</h3><p class="card__text">Run statements, reconcile and export, all from one ledger.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- component: FaqSection — from the NidusERP landing page's FAQ. -->
+  <section class="section band--muted" aria-labelledby="faq-title">
+    <div class="container container--narrow">
+      <div class="section-head" data-stagger="80">
+        <p class="eyebrow reveal">Questions, answered</p>
+        <h2 class="section-head__title reveal" id="faq-title">What finance teams ask first</h2>
+        <span class="double-rule reveal-rule" aria-hidden="true"></span>
+      </div>
+      <div class="section__body faq reveal" data-accordion>
+        <div class="faq__item"><h3><button class="faq__btn" type="button" aria-expanded="true" aria-controls="faq-1" id="faq-b1">Which accounting standards does NidusERP follow?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3><div class="faq__panel is-open" id="faq-1" role="region" aria-labelledby="faq-b1"><div><p>Presentation, recognition and measurement follow IAS/IFRS: IAS 1 statements, IAS 7 cash flow, IAS 2 inventory and IAS 21 foreign currency, with Bangladesh VAT, VDS and WHT built in.</p></div></div></div>
+        <div class="faq__item"><h3><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-b2">Can I run several companies and currencies?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3><div class="faq__panel" id="faq-2" role="region" aria-labelledby="faq-b2"><div><p>Yes. Each company has its own base currency, fiscal calendar and chart of accounts. Post in any currency; reports read in your base currency.</p></div></div></div>
+        <div class="faq__item"><h3><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-b3">How do I move my existing data in?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3><div class="faq__panel" id="faq-3" role="region" aria-labelledby="faq-b3"><div><p>Import your chart of accounts and journals from Excel templates, or start from a ready IAS/IFRS chart and go.</p></div></div></div>
+        <div class="faq__item"><h3><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-b4">Is my financial data safe?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3><div class="faq__panel" id="faq-4" role="region" aria-labelledby="faq-b4"><div><p>Posted entries cannot be edited, corrections reverse automatically, access is set by role for each company, and closed periods lock. You can export everything at any time.</p></div></div></div>
+        <div class="faq__item"><h3><button class="faq__btn" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-b5">Can I export my reports?<span class="faq__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span></button></h3><div class="faq__panel" id="faq-5" role="region" aria-labelledby="faq-b5"><div><p>Every statement exports to Excel, CSV and PDF, ready to share.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- component: CtaBand -->
+  <section class="section" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-band reveal" data-ambient>
+        <div class="grid-bg grid-bg--inverse" aria-hidden="true"></div>
+        <span class="cta-band__orb float-a" aria-hidden="true" style="right:-2.5rem;top:-6rem;width:18rem;height:18rem"></span>
+        <span class="cta-band__orb float-b" aria-hidden="true" style="left:-4rem;bottom:-30%;width:16rem;height:16rem"></span>
+        <span class="cta-band__glyph float-b" aria-hidden="true" style="right:10%;top:30%">৳</span>
+        <span class="cta-band__rule float-a" aria-hidden="true" style="left:10%;bottom:18%"></span>
+        <h2 class="cta-band__title" id="cta-title">Close your books with confidence</h2>
+        <p class="cta-band__text">See NidusERP with your own chart of accounts in a short walkthrough with our team.</p>
+        <div class="actions">
+          <span class="btn-wrap"><span class="ping is-looping" aria-hidden="true"></span><a class="btn btn--inverse btn--lg" href="contact.html?intent=demo&amp;product=nidus-erp">Book a demo</a></span>
+          <a class="btn btn--inverse-outline btn--lg" href="https://niduserp.com/" target="_blank" rel="noopener noreferrer">Visit NidusERP</a>
+        </div>
+        <p class="cta-band__fine">Your currency, your fiscal year, your chart of accounts</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- SHARED:FOOTER START -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="brand" href="../index.html" aria-label="NidusLab home">
+          <img class="brand__mark only-erp" src="../assets/img/logos/niduslab-teal.webp" alt="" width="40" height="40" loading="lazy"><img class="brand__mark only-lab" src="../assets/img/logos/niduslab.webp" alt="" width="40" height="40" loading="lazy">
+          <span class="brand__word">Nidus<span>Lab</span></span>
+        </a>
+        <p class="site-footer__about">One ecosystem of connected business software, plus custom builds, supported after launch. A BASIS member company.</p>
+        <div class="site-footer__offices">
+          <p><strong>Dhaka</strong>Ga 27/4, Shahjadpur, 4th Floor (West), Gulshan, Dhaka 1212</p>
+          <p><strong>New York</strong>42-50 24th St, Long Island City, NY 11101</p>
+        </div>
+        <div class="socials">
+          <a href="https://www.facebook.com/niduslab/" target="_blank" rel="noopener noreferrer" aria-label="NidusLab on Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/niduslab-usa" target="_blank" rel="noopener noreferrer" aria-label="NidusLab on LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://x.com/niduslab" target="_blank" rel="noopener noreferrer" aria-label="NidusLab on X"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4l11.7 16H20L8.3 4z"/><path d="M4 20l6.8-6.8"/><path d="M13.2 10.8 20 4"/></svg></a>
+        </div>
+      </div>
+      <nav aria-label="Products">
+        <h2 class="site-footer__heading">Products</h2>
+        <a class="site-footer__link" href="nidusjob.html">NidusJob</a>
+        <a class="site-footer__link" href="nidustime.html">NidusTime</a>
+        <a class="site-footer__link" href="nidus-erp.html">NidusERP</a>
+        <a class="site-footer__link" href="niduscampus.html">NidusCampus</a>
+        <a class="site-footer__link" href="azkinc.html">AZKINC</a>
+        <a class="site-footer__link" href="nidusagent.html">NidusAgent</a>
+        <a class="site-footer__link" href="ecosystem.html">All products</a>
+      </nav>
+      <nav aria-label="Custom software">
+        <h2 class="site-footer__heading">Custom software</h2>
+        <a class="site-footer__link" href="custom-software.html#web">Web apps and websites</a>
+        <a class="site-footer__link" href="custom-software.html#mobile">Mobile apps</a>
+        <a class="site-footer__link" href="custom-software.html#business-systems">Business systems</a>
+        <a class="site-footer__link" href="custom-software.html#ai">AI and automation</a>
+        <a class="site-footer__link" href="custom-software.html#data">Data and integrations</a>
+        <a class="site-footer__link" href="custom-software.html#design-care">Design, hosting and care</a>
+      </nav>
+      <nav aria-label="Company">
+        <h2 class="site-footer__heading">Company</h2>
+        <a class="site-footer__link" href="about.html">About</a>
+        <a class="site-footer__link" href="careers.html">Careers</a>
+        <a class="site-footer__link" href="industries.html">Industries</a>
+        <a class="site-footer__link" href="support.html">Support</a>
+        <a class="site-footer__link" href="contact.html">Contact</a>
+      </nav>
+      <nav aria-label="Contact and legal">
+        <h2 class="site-footer__heading">Contact</h2>
+        <a class="site-footer__link" href="mailto:info@niduslab.com">info@niduslab.com</a>
+        <a class="site-footer__link" href="tel:+8801744350322">+880 1744 350322</a>
+        <a class="site-footer__link" href="tel:+13474000135">+1 347 400 0135</a>
+        <a class="site-footer__link" href="privacy.html">Privacy policy</a>
+        <a class="site-footer__link" href="terms.html">Terms and conditions</a>
+      </nav>
+    </div>
+    <div class="site-footer__base">
+      <span>© 2026 NidusLab. Dream. Design. Develop.</span>
+      <span class="site-footer__clock" data-clock aria-label="Local time in our offices">Dhaka · New York</span>
+    </div>
+  </div>
+</footer>
+<!-- SHARED:FOOTER END -->
+
+<script src="../assets/vendor/lenis/lenis.min.js" defer></script>
+<script src="../assets/js/site-data.js" defer></script>
+<script src="../assets/js/render.js" defer></script>
+<script src="../assets/js/theme.js" defer></script>
+<script src="../assets/js/nav.js" defer></script>
+<script src="../assets/js/smooth.js" defer></script>
+<script src="../assets/js/reveal.js" defer></script>
+<script src="../assets/js/ambient.js" defer></script>
+<script src="../assets/js/widgets.js" defer></script>
+<script src="../assets/js/ecosystem.js" defer></script>
+<script src="../assets/js/forms.js" defer></script>
+<script src="../assets/js/live-mocks.js" defer></script>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>
