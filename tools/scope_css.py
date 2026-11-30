@@ -1844,11 +1844,12 @@ EXTRA = '''
 .nl .jcard__mods li.is-live::before {
   content: '';
   display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 0.35rem;
-  border-radius: 50%;
-  background: hsl(var(--color-success));
+  width: 4px;
+  height: 8px;
+  margin: 0 0.45rem 0 0.1rem;
+  border: solid hsl(var(--color-success));
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
   vertical-align: middle;
 }
 .nl .jcard__link {
