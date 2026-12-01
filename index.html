@@ -69,7 +69,7 @@
     />
     <link rel="stylesheet" href="css/style.css?v=20261201f" />
     <!-- NidusLab-website sections: its stylesheets, scoped to .nl (generated) -->
-    <link rel="stylesheet" href="css/nidus.css?v=20261201n" />
+    <link rel="stylesheet" href="css/nidus.css?v=20261201q" />
     <script>
       document.documentElement.classList.add("js");
     </script>
@@ -82,7 +82,7 @@
        NAVBAR
        ========================================================= -->
   <!-- Header: the NidusLab-website navbar (CEO's choice, 2026-12-01) — Products, Custom software, Industries,
-       Case Studies, Support, About, Careers, Tech Summit; Sign in and Let's Talk. Styles: css/nidus.css (.nl-site-nav);
+       Case Studies, Support, About, Careers, Tech Summit; Let's Talk and Login (as on niduslab.com). Styles: css/nidus.css (.nl-site-nav);
        behaviour: js/main-nav.js. The wrapper only carries the .nl design tokens (display: contents), so the bar
        stays sticky for the whole page. -->
   <div class="nl nl-header">
@@ -105,17 +105,8 @@
         <a class="site-nav__link" href="https://alamincse2003.github.io/nidus-tech-submit/" target="_blank" rel="noopener">Tech Summit</a>
       </nav>
       <div class="site-nav__end">
-        <div class="menu site-nav__desktop-only">
-          <button class="nl-btn btn--ghost btn--sm" type="button" data-disclosure aria-expanded="false" aria-controls="menu-signin">Sign in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
-          <div class="menu__panel" id="menu-signin" hidden>
-            <a class="menu__item" href="https://niduserp.com/" target="_blank" rel="noopener">NidusERP <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-            <a class="menu__item" href="https://nidustime.com" target="_blank" rel="noopener">NidusTime <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-            <a class="menu__item" href="https://nidusjob.com/signin" target="_blank" rel="noopener">NidusJob <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-            <a class="menu__item" href="https://www.azkinc.com" target="_blank" rel="noopener">AZKINC <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-            <a class="menu__item" href="https://niduslab.com/login" target="_blank" rel="noopener">Client portal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-          </div>
-        </div>
-        <a class="nl-btn btn--primary btn--sm site-nav__desktop-only" href="NidusLab-website/pages/contact.html">Let's Talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="nbtn-talk site-nav__desktop-only" href="NidusLab-website/pages/contact.html">Let's Talk<span class="nbtn-talk__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+        <a class="nbtn-login site-nav__desktop-only" href="https://niduslab.com/login">Login</a>
         <button class="site-nav__burger" type="button" data-disclosure aria-expanded="false" aria-controls="drawer" aria-label="Menu">
           <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
           <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -157,13 +148,8 @@
           <a class="drawer__link" href="https://niduslab.com/company/timeline">About</a>
           <a class="drawer__link" href="https://niduslab.com/career/employment-opportunities">Careers</a>
           <a class="drawer__link" href="https://alamincse2003.github.io/nidus-tech-submit/" target="_blank" rel="noopener">Tech Summit</a>
-          <p class="drawer__label">Sign in</p>
-          <a class="drawer__link" href="https://niduserp.com/" target="_blank" rel="noopener">NidusERP</a>
-          <a class="drawer__link" href="https://nidustime.com" target="_blank" rel="noopener">NidusTime</a>
-          <a class="drawer__link" href="https://nidusjob.com/signin" target="_blank" rel="noopener">NidusJob</a>
-          <a class="drawer__link" href="https://www.azkinc.com" target="_blank" rel="noopener">AZKINC</a>
-          <a class="drawer__link" href="https://niduslab.com/login" target="_blank" rel="noopener">Client portal</a>
-          <a class="nl-btn btn--primary btn--lg" href="NidusLab-website/pages/contact.html">Let's Talk</a>
+          <a class="drawer__link" href="https://niduslab.com/login">Login</a>
+          <a class="nbtn-talk nbtn-talk--block" href="NidusLab-website/pages/contact.html">Let's Talk<span class="nbtn-talk__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
         </nav>
       </div>
     </div>
@@ -2916,7 +2902,7 @@
     <script src="NidusLab-website/assets/js/ecosystem.js" defer></script>
     <script src="NidusLab-website/assets/js/main.js" defer></script>
     <script src="js/main-nav.js?v=4" defer></script>
-    <script src="js/main.js?v=20261201d" defer></script>
+    <script src="js/main.js?v=20261201f" defer></script>
     <script src="js/animations.js" defer></script>
   </body>
 </html>

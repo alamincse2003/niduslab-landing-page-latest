@@ -511,6 +511,18 @@
         footer the rail fades out and no link stays highlighted.
      ------------------------------------------------------------------------ */
   const rail = document.querySelector('.rail');
+
+  // Back in the hero: no rail section is in view, so none stays highlighted. (The rail script only watches its
+  // own sections, so scrolling up from "Two paths" used to leave it marked.) Same band: the middle of the screen.
+  const hero = document.getElementById('top');
+  if (rail && hero) {
+    const clearInHero = () => {
+      if (hero.getBoundingClientRect().bottom > window.innerHeight * 0.5) {
+        rail.querySelectorAll('.rail__link[aria-current]').forEach((a) => a.removeAttribute('aria-current'));
+      }
+    };
+    window.addEventListener('scroll', clearInHero, { passive: true }); // one rect read per scroll event: cheap
+  }
   const endStart = document.getElementById('demo') || document.querySelector('.site-footer');
   if (endStart) {
     const check = () => {
