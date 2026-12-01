@@ -35,270 +35,104 @@
 
   <!-- Bootstrap: grid, navbar collapse and accordion behaviour only -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/main-nav.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=20261201f">
   <!-- NidusLab-website sections: its stylesheets, scoped to .nl (generated) -->
-  <link rel="stylesheet" href="css/nidus.css?v=20261130n">
+  <link rel="stylesheet" href="css/nidus.css?v=20261201n">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Header: the main site's navbar (niduslab.com), kept as it is — same menus, links, Let's Talk and Login.
-       Styles: css/main-nav.css (classes prefixed mn-). Behaviour: js/main-nav.js. -->
-  <header class="mn-header" id="siteHeader">
-<nav class="mn" aria-label="Primary">
-
-    <!-- Brand -->
-    <a class="mn-brand" href="index.html" aria-label="NidusLab home">
-        <img src="assets/images/brand/logo-niduslab.webp" alt="NidusLab" class="mn-logo" width="162" height="48">
-    </a>
-
-    <!-- Desktop menu -->
-    <div class="mn-menu">
-
-        <!-- Features dropdown -->
-        <div class="mn-dd">
-            <button class="mn-trigger" aria-expanded="false" aria-haspopup="true">
-                Features
-                <svg class="mn-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 4l4 4 4-4"></path>
-                </svg>
-            </button>
-            <div class="mn-panel mn-panel--wide">
-                <div class="mn-grid">
-                    <div class="mn-col">
-                        <p class="mn-col-title">Services</p>
-                        <a href="https://niduslab.com/service/web_development">Web Development</a>
-                        <a href="https://niduslab.com/service/software_development">Software Development</a>
-                        <a href="https://niduslab.com/service/mobile_app_developemnt">Mobile App Development</a>
-                        <a href="https://niduslab.com/service/data_engineering">Data Engineering</a>
-                        <a href="https://niduslab.com/services/content-lab">ContentLab</a>
-                        <a href="https://niduslab.com/services/design-lab">DesignLab</a>
-                        <a href="https://niduslab.com/services/it-consulting-training">IT Consulting &amp; Training</a>
-                        
-                    </div>
-                    <div class="mn-col">
-                        <p class="mn-col-title">Solutions</p>
-                        <a href="https://niduslab.com/services/web-hosting-maintenance">Web Hosting &amp; Maintenance</a>
-                        <a href="https://niduslab.com/service/educationservice">Education System Solution</a>
-                        <a href="https://niduslab.com/service/ecomerce_service">E-Commerce Solutions</a>
-                        <a href="https://niduslab.com/service/health_service">Healthcare Management</a>
-                        <a href="https://niduslab.com/service/real_state_service">Real Estate Solutions</a>
-                        <a href="https://niduslab.com/services/tech-stuff-services">Tech Staffing Services</a>
-                        <a href="https://niduslab.com/services/nidus-chatbot">ChatBot</a>
-                    </div>
-                    <div class="mn-col">
-                        <p class="mn-col-title">Products</p>
-                        <a href="https://niduslab.com/products/nidus-edu">NidusEdu</a>
-                        <a href="https://niduslab.com/products/nidus-cart">NidusCart</a>
-                        <a href="https://niduslab.com/products/nidus-time">NidusTime</a>
-                        <a href="https://niduslab.com/products/nidus-health">NidusHealth</a>
-                        <a href="https://niduslab.com/products/nidus-realty">NidusRealty</a>
-                        <a href="https://niduslab.com/products/nidus-job">NidusJob</a>
-                        <a href="https://niduslab.com/products/nidus-erp">NidusERP</a>
-                        <a href="https://niduslab.com/products/ialab">iALab</a>
-                    </div>
-                    <div class="mn-col">
-                        <p class="mn-col-title">Culture</p>
-                        <a href="https://niduslab.com/company/timeline">Story</a>
-                        <a href="https://niduslab.com/blog">Blogs</a>
-                        <a href="https://niduslab.com/events">Events</a>
-                        <a href="https://niduslab.com/company/process">Process</a>
-                        <a href="https://niduslab.com/company/technology">Technology</a>
-                        <a href="https://niduslab.com/our_team">Team</a>
-                        <p class="mn-col-title" style="margin-top:14px;">Contact Us</p>
-                        <a href="https://niduslab.com/contact-us">Contact Us</a>
-                        <a href="https://niduslab.com/faq">FAQ</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Get a Quote dropdown -->
-        <div class="mn-dd">
-            <button class="mn-trigger" aria-expanded="false" aria-haspopup="true">
-                Get a Quote
-                <svg class="mn-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 4l4 4 4-4"></path>
-                </svg>
-            </button>
-            <div class="mn-panel mn-panel--sm">
-                <p class="mn-tagline">Automate your business with NidusLab</p>
-                <a href="https://niduslab.com/request-proposal-application" class="mn-action">Get a Quote</a>
-                <a href="https://niduslab.com/track-your-code" class="mn-action">Track Your Quote</a>
-            </div>
-        </div>
-
-        <!-- Career dropdown -->
-        <div class="mn-dd">
-            <button class="mn-trigger" aria-expanded="false" aria-haspopup="true">
-                Career
-                <svg class="mn-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 4l4 4 4-4"></path>
-                </svg>
-            </button>
-            <div class="mn-panel mn-panel--sm">
-                <p class="mn-tagline">Start your career with NidusLab</p>
-                <a href="https://niduslab.com/professional-climate" class="mn-action">Professional Climate</a>
-                <a href="https://niduslab.com/career/employment-opportunities" class="mn-action">Employment Opportunities</a>
-                <a href="https://niduslab.com/contractor-application" class="mn-action">Contractor Opportunities</a>
-                <a href="https://niduslab.com/career/internship-opportunities" class="mn-action">Internship / Student Programs</a>
-            </div>
-        </div>
-        
-        
-        <a href="index.html#work">Case Studies</a>
-        <a href="https://niduslab.com/blog">Blogs</a>
-        <a href="https://alamincse2003.github.io/nidus-tech-submit/" target="_blank" rel="noopener">Tech Summit</a>
-        
-            </div>
-
-    <!-- Right side actions -->
-    <div class="mn-actions">
-
-        <a class="mn-contact" href="https://niduslab.com/request-proposal-application">
-            Let's Talk
-            <span class="ico">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 7h8M7 3l4 4-4 4"></path>
-                </svg>
-            </span>
+  <!-- Header: the NidusLab-website navbar (CEO's choice, 2026-12-01) — Products, Custom software, Industries,
+       Case Studies, Support, About, Careers, Tech Summit; Sign in and Let's Talk. Styles: css/nidus.css (.nl-site-nav);
+       behaviour: js/main-nav.js. The wrapper only carries the .nl design tokens (display: contents), so the bar
+       stays sticky for the whole page. -->
+  <div class="nl nl-header">
+  <header class="nl-site-nav" id="siteHeader">
+    <div class="site-nav__bar">
+      <div class="site-nav__start">
+        <a class="nl-brand" href="index.html" aria-label="NidusLab home">
+          <img class="brand__mark" src="NidusLab-website/assets/img/logos/niduslab.webp" alt="" width="40" height="40">
+          <span class="brand__word">Nidus<span>Lab</span></span>
         </a>
-        <a class="mn-login" href="https://niduslab.com/login">
-            Login
-        </a>
-        <!-- Hamburger (mobile / tablet) -->
-        <button class="mn-burger" aria-controls="mnDrawer" aria-label="Open menu" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
+      </div>
+      <nav class="site-nav__links" aria-label="Main">
+        <button class="site-nav__link" type="button" data-disclosure aria-expanded="false" aria-controls="mega-products">Products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+        <a class="site-nav__link" href="NidusLab-website/pages/custom-software.html">Custom software</a>
+        <a class="site-nav__link" href="industries.html" aria-current="page">Industries</a>
+        <a class="site-nav__link" href="index.html#work">Case Studies</a>
+        <a class="site-nav__link" href="NidusLab-website/pages/support.html">Support</a>
+        <a class="site-nav__link" href="https://niduslab.com/company/timeline">About</a>
+        <a class="site-nav__link" href="https://niduslab.com/career/employment-opportunities">Careers</a>
+        <a class="site-nav__link" href="https://alamincse2003.github.io/nidus-tech-submit/" target="_blank" rel="noopener">Tech Summit</a>
+      </nav>
+      <div class="site-nav__end">
+        <div class="menu site-nav__desktop-only">
+          <button class="nl-btn btn--ghost btn--sm" type="button" data-disclosure aria-expanded="false" aria-controls="menu-signin">Sign in <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="menu__panel" id="menu-signin" hidden>
+            <a class="menu__item" href="https://niduserp.com/" target="_blank" rel="noopener">NidusERP <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a class="menu__item" href="https://nidustime.com" target="_blank" rel="noopener">NidusTime <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a class="menu__item" href="https://nidusjob.com/signin" target="_blank" rel="noopener">NidusJob <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a class="menu__item" href="https://www.azkinc.com" target="_blank" rel="noopener">AZKINC <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            <a class="menu__item" href="https://niduslab.com/login" target="_blank" rel="noopener">Client portal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          </div>
+        </div>
+        <a class="nl-btn btn--primary btn--sm site-nav__desktop-only" href="NidusLab-website/pages/contact.html">Let's Talk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <button class="site-nav__burger" type="button" data-disclosure aria-expanded="false" aria-controls="drawer" aria-label="Menu">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
+      </div>
     </div>
-
-</nav>
-
-<!-- Mobile drawer — outside <nav> to avoid flex/stacking-context conflicts -->
-<div class="mn-drawer" id="mnDrawer" aria-hidden="true" aria-label="Menu">
-    <div class="mn-drawer-head">
-        <a class="mn-brand" href="index.html" aria-label="NidusLab home">
-            <img src="assets/images/brand/logo-niduslab.webp" alt="NidusLab" class="mn-logo" width="162" height="48">
-        </a>
-        <button class="mn-drawer-close" aria-label="Close menu">
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <path d="M2 2l14 14M16 2L2 16"></path>
-            </svg>
-        </button>
+    <div class="mega" id="mega-products" hidden>
+      <div class="mega__panel">
+        <div>
+          <p class="mega__label">Live products</p>
+          <div class="mega__list"><a class="mega__item hue-ialab" href="https://ialab2026.netlify.app/" target="_blank" rel="noopener"><span class="mega__name">iA<span class="name-accent">Lab</span></span><span class="mega__desc">AI agents and automation</span></a><a class="mega__item hue-time" href="https://nidustime.com" target="_blank" rel="noopener"><span class="mega__name">Nidus<span class="name-accent">Time</span></span><span class="mega__desc">HR, attendance and payroll</span></a><a class="mega__item hue-job" href="https://nidusjob.com" target="_blank" rel="noopener"><span class="mega__name">Nidus<span class="name-accent">Job</span></span><span class="mega__desc">Hiring and job search</span></a><a class="mega__item hue-edu" href="https://niduscareer.com/" target="_blank" rel="noopener"><span class="mega__name">Nidus<span class="name-accent">Career</span></span><span class="mega__desc">Career-focused learning</span></a><a class="mega__item hue-erp" href="https://niduserp.com/" target="_blank" rel="noopener"><span class="mega__name">Nidus<span class="name-accent">ERP</span></span><span class="mega__desc">Accounting, inventory and POS</span></a><a class="mega__item hue-azk" href="https://www.azkinc.com" target="_blank" rel="noopener"><span class="mega__name">AZ<span class="name-accent">KINC</span></span><span class="mega__desc">Coaching and consulting marketplace</span></a></div>
+        </div>
+        <div>
+          <p class="mega__label">Also in the family</p>
+          <div class="mega__list"><a class="mega__item hue-cart" href="index.html#top"><span class="mega__name">Nidus<span class="name-accent">Cart</span></span><span class="mega__desc">E-commerce · Coming soon</span></a><a class="mega__item hue-soon" href="index.html#top"><span class="mega__name">Nidus<span class="name-accent">Health</span></span><span class="mega__desc">Clinics and hospitals · Coming soon</span></a><a class="mega__item hue-soon" href="index.html#top"><span class="mega__name">Nidus<span class="name-accent">Realty</span></span><span class="mega__desc">Property management · Coming soon</span></a></div>
+        </div>
+        <div class="mega__foot">
+          <a class="mega__tile mega__tile--eco" href="index.html#tour"><span class="mega__tile-badge"><img src="NidusLab-website/assets/img/logos/nidus-ecosystem.webp" alt="" width="30" height="30"></span><span class="mega__tile-text"><span class="mega__tile-title">Explore the Nidus ecosystem <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="mega__tile-sub">Every NidusLab product, one team</span></span></a>
+          <a class="mega__tile mega__tile--custom" href="NidusLab-website/pages/custom-software.html"><span class="mega__tile-badge" aria-hidden="true">{ }</span><span class="mega__tile-text"><span class="mega__tile-title">Need something else? Build it custom <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span class="mega__tile-sub">Your own system, joined to the products</span></span></a>
+        </div>
+      </div>
     </div>
-
-    <div class="mn-drawer-inner">
-
-        <!-- Features accordion -->
-        <div class="mn-acc">
-            <button class="mn-acc-trigger" aria-expanded="false">
-                Features
-                <svg class="mn-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 4l4 4 4-4"></path>
-                </svg>
-            </button>
-            <div class="mn-acc-body">
-                <div>
-                    <p class="mn-acc-section">Services</p>
-                    <a href="https://niduslab.com/service/web_development">Web Development</a>
-                    <a href="https://niduslab.com/service/software_development">Software Development</a>
-                    <a href="https://niduslab.com/service/mobile_app_developemnt">Mobile App Development</a>
-                    <a href="https://niduslab.com/service/data_engineering">Data Engineering</a>
-                    <a href="https://niduslab.com/services/content-lab">ContentLab</a>
-                    <a href="https://niduslab.com/services/design-lab">DesignLab</a>
-                    <a href="https://niduslab.com/services/it-consulting-training">IT Consulting &amp; Training</a>
-                    
-                    <p class="mn-acc-section">Solutions</p>
-                    <a href="https://niduslab.com/services/web-hosting-maintenance">Web Hosting &amp; Maintenance</a>
-                    <a href="https://niduslab.com/service/educationservice">Education System Solution</a>
-                    <a href="https://niduslab.com/service/ecomerce_service">E-Commerce Solutions</a>
-                    <a href="https://niduslab.com/service/health_service">Healthcare Management</a>
-                    <a href="https://niduslab.com/service/real_state_service">Real Estate Solutions</a>
-                    <a href="https://niduslab.com/services/tech-stuff-services">Tech Staffing Services</a>
-                    <a href="https://niduslab.com/services/nidus-chatbot">ChatBot</a>
-                    <p class="mn-acc-section">Products</p>
-                    <a href="https://niduslab.com/products/nidus-edu">NidusEdu</a>
-                    <a href="https://niduslab.com/products/nidus-cart">NidusCart</a>
-                    <a href="https://niduslab.com/products/nidus-time">NidusTime</a>
-                    <a href="https://niduslab.com/products/nidus-health">NidusHealth</a>
-                    <a href="https://niduslab.com/products/nidus-realty">NidusRealty</a>
-                    <a href="https://niduslab.com/products/nidus-job">NidusJob</a>
-                    <a href="https://niduslab.com/products/nidus-erp">NidusERP</a>
-                    <a href="https://niduslab.com/products/ialab">iALab</a>
-                    <p class="mn-acc-section">Culture</p>
-                    <a href="https://niduslab.com/company/timeline">Story</a>
-                    <a href="https://niduslab.com/blog">Blogs</a>
-                    <a href="https://niduslab.com/events">Events</a>
-                    <a href="https://niduslab.com/company/process">Process</a>
-                    <a href="https://niduslab.com/company/technology">Technology</a>
-                    <a href="https://niduslab.com/our_team">Team</a>
-                    <a href="https://niduslab.com/contact-us">Contact Us</a>
-                    <a href="https://niduslab.com/faq">FAQ</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Get a Quote accordion -->
-        <div class="mn-acc">
-            <button class="mn-acc-trigger" aria-expanded="false">
-                Get a Quote
-                <svg class="mn-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 4l4 4 4-4"></path>
-                </svg>
-            </button>
-            <div class="mn-acc-body">
-                <div>
-                    <a href="https://niduslab.com/request-proposal-application">Get a Quote</a>
-                    <a href="https://niduslab.com/track-your-code">Track Your Quote</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Career accordion -->
-        <div class="mn-acc">
-            <button class="mn-acc-trigger" aria-expanded="false">
-                Career
-                <svg class="mn-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 4l4 4 4-4"></path>
-                </svg>
-            </button>
-            <div class="mn-acc-body">
-                <div>
-                    <a href="https://niduslab.com/professional-climate">Professional Climate</a>
-                    <a href="https://niduslab.com/career/employment-opportunities">Employment Opportunities</a>
-                    <a href="https://niduslab.com/contractor-application">Contractor Opportunities</a>
-                    <a href="https://niduslab.com/career/internship-opportunities">Internship / Student Programs</a>
-                </div>
-            </div>
-        </div>
-        
-        
-        <a class="mn-mlink" href="index.html#work">Case Studies</a>
-        <a class="mn-mlink" href="https://niduslab.com/blog">Blog</a>
-        <a class="mn-mlink" href="https://alamincse2003.github.io/nidus-tech-submit/" target="_blank" rel="noopener">Tech Summit</a>
-        
-                <a class="mn-mlink mn-mlogin" href="https://niduslab.com/login">Login</a>
-
-        <a class="mn-contact mn-mcta" href="https://niduslab.com/request-proposal-application">
-            Let's Talk
-            <span class="ico">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 7h8M7 3l4 4-4 4"></path>
-                </svg>
-            </span>
-        </a>
-
+    <div class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer__inner">
+        <nav class="drawer__body" aria-label="Mobile">
+          <p class="drawer__label">Products</p>
+          <a class="drawer__link" href="index.html#tour">The Nidus ecosystem: all products</a>
+          <a class="drawer__link" href="https://ialab2026.netlify.app/" target="_blank" rel="noopener">iALab</a>
+          <a class="drawer__link" href="https://nidustime.com" target="_blank" rel="noopener">NidusTime</a>
+          <a class="drawer__link" href="https://nidusjob.com" target="_blank" rel="noopener">NidusJob</a>
+          <a class="drawer__link" href="https://niduscareer.com/" target="_blank" rel="noopener">NidusCareer</a>
+          <a class="drawer__link" href="https://niduserp.com/" target="_blank" rel="noopener">NidusERP</a>
+          <a class="drawer__link" href="https://www.azkinc.com" target="_blank" rel="noopener">AZKINC</a>
+          <p class="drawer__label">Company</p>
+          <a class="drawer__link" href="NidusLab-website/pages/custom-software.html">Custom software</a>
+          <a class="drawer__link" href="industries.html" aria-current="page">Industries</a>
+          <a class="drawer__link" href="index.html#work">Case Studies</a>
+          <a class="drawer__link" href="NidusLab-website/pages/support.html">Support</a>
+          <a class="drawer__link" href="https://niduslab.com/company/timeline">About</a>
+          <a class="drawer__link" href="https://niduslab.com/career/employment-opportunities">Careers</a>
+          <a class="drawer__link" href="https://alamincse2003.github.io/nidus-tech-submit/" target="_blank" rel="noopener">Tech Summit</a>
+          <p class="drawer__label">Sign in</p>
+          <a class="drawer__link" href="https://niduserp.com/" target="_blank" rel="noopener">NidusERP</a>
+          <a class="drawer__link" href="https://nidustime.com" target="_blank" rel="noopener">NidusTime</a>
+          <a class="drawer__link" href="https://nidusjob.com/signin" target="_blank" rel="noopener">NidusJob</a>
+          <a class="drawer__link" href="https://www.azkinc.com" target="_blank" rel="noopener">AZKINC</a>
+          <a class="drawer__link" href="https://niduslab.com/login" target="_blank" rel="noopener">Client portal</a>
+          <a class="nl-btn btn--primary btn--lg" href="NidusLab-website/pages/contact.html">Let's Talk</a>
+        </nav>
+      </div>
     </div>
-</div>
-
-<!-- Backdrop -->
-<div class="mn-backdrop" aria-hidden="true"></div>
+    <span class="site-nav__progress" aria-hidden="true"></span>
   </header>
+  </div>
 
   <main id="main">
   <!-- Industries content: NidusLab-website design (css/nidus.css, scoped to .nl).
@@ -389,16 +223,14 @@
           <p class="footer-desc">A digital studio building products, brands, and AI systems for ambitious teams worldwide.</p>
           <ul class="footer-contact">
             <li><span class="footer-contact-label">Email</span><a href="mailto:info@niduslab.com">info@niduslab.com</a></li>
-            <li><span class="footer-contact-label">Phone</span><a href="tel:+8801744350322">+880 1744 350322</a> · <a href="tel:+13474000135">+1 347 400 0135</a></li>
-            <li><span class="footer-contact-label">Dhaka</span>Ga 27/4, Shahjadpur, 4th Floor (West), Gulshan, Dhaka 1212, Bangladesh</li>
-            <li><span class="footer-contact-label">New York</span>42-50 24th St, Long Island City, NY 11101, USA</li>
+            <li><span class="footer-contact-label">Phone</span><a href="tel:+8801744350322">+880 1744 350322</a><br /><a href="tel:+13474000135">+1 347 400 0135</a></li>
           </ul>
           <p class="footer-badge"><span aria-hidden="true">✓</span> BASIS Member</p>
         </div>
         <div class="footer-cols">
-          <div class="footer-col--wide">
+          <div>
             <h3 class="footer-heading">Services</h3>
-            <ul class="footer-links footer-links--2">
+            <ul class="footer-links">
               <li><a href="https://niduslab.com/service/web_development" target="_blank" rel="noopener">Web Development</a></li>
               <li><a href="https://niduslab.com/service/software_development" target="_blank" rel="noopener">Software Development</a></li>
               <li><a href="https://niduslab.com/service/mobile_app_developemnt" target="_blank" rel="noopener">Mobile App Development</a></li>
@@ -465,6 +297,9 @@
         </div>
       </div>
 
+      <!-- Offices (NidusLab-website): one line under the link columns -->
+      <p class="footer-offices"><span><span class="footer-contact-label">Dhaka</span>Ga 27/4, Shahjadpur, 4th Floor (West), Gulshan, Dhaka 1212, Bangladesh</span><span><span class="footer-contact-label">New York</span>42-50 24th St, Long Island City, NY 11101, USA</span></p>
+
       <!-- Accepted payment methods (image from niduslab.com) -->
       <div class="footer-pay">
         <img src="assets/images/brand/payment-methods.webp" alt="Accepted payment methods: Visa, Mastercard, American Express, local bank cards and mobile wallets, verified by SSLCOMMERZ" width="2647" height="427" loading="lazy" decoding="async">
@@ -503,8 +338,8 @@
   <script src="NidusLab-website/assets/js/widgets.js" defer></script>
   <script src="NidusLab-website/assets/js/ecosystem.js" defer></script>
   <script src="NidusLab-website/assets/js/main.js" defer></script>
-  <script src="js/main-nav.js?v=1" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/main-nav.js?v=4" defer></script>
+  <script src="js/main.js?v=20261201d" defer></script>
   <script src="js/animations.js" defer></script>
 </body>
 </html>

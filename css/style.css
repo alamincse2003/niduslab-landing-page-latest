@@ -64,10 +64,11 @@
   --gradient-soft: linear-gradient(180deg, #faf7ff 0%, #f3edff 100%);
 
   /* Type scale (one scale for the whole page) */
-  --font-sans: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Fonts, sizes and side space follow NidusLab-website (owner, 2026-12-01): Geist text at 14px, Space Grotesk headings. */
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
-  --fs-body: 1rem;
+  --fs-body: 0.875rem;
   --fs-lead: clamp(1rem, 1.2vw, 1.125rem);
   --fs-h3: 1.2rem;
   --fs-h2: clamp(1.9rem, 3.2vw, 2.75rem);
@@ -85,8 +86,9 @@
   --section-y: clamp(4.5rem, 8vw, 7rem);
 
   /* Layout */
-  --gutter: clamp(1rem, 4vw, 1.5rem);
-  --container-max: 1200px;
+  /* Same container as NidusLab-website: 72rem wide including its side padding (1.25rem, 2rem from 640px). */
+  --gutter: 1.25rem;
+  --container-max: 68rem;
   --nav-h: 88px;
 
   /* Radius */
@@ -130,7 +132,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: var(--nav-h);
+  scroll-padding-top: 5rem; /* the sticky navbar (4rem) and a little room */
   -webkit-text-size-adjust: 100%;
   overflow-x: hidden;
   overflow-x: clip;
@@ -1474,47 +1476,54 @@ button {
    14. FOOTER + BACK TO TOP
    ========================================================================== */
 .site-footer {
-  padding-top: clamp(3.5rem, 7vw, 5rem);
+  padding-top: 3.5rem;
   border-top: 1px solid var(--color-border);
   background: var(--color-surface);
 }
 
-/* Footer layout: brand and contact on the left, the main site's link columns on the right (white footer). */
+/* Footer layout (owner, 2026-12-01): brand on the left, then Services, Products, Culture + Contact Us and
+   Career + Request Proposal, one column each and wide enough that no link wraps. */
 .footer-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 4.1fr);
   gap: var(--space-7);
 }
 
 .footer-cols {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-6);
-}
-
-/* Services: 14 links in two columns, so the footer stays short */
-.footer-col--wide {
-  grid-column: span 2;
-}
-
-.footer-links--2 {
-  grid-template-columns: 1fr 1fr;
-  column-gap: var(--space-5);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-5);
 }
 
 .footer-cols .footer-links {
-  gap: 0.55rem;
-  font-size: 0.93rem;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
 }
 
 .footer-heading--next {
   margin-top: var(--space-5);
 }
 
+/* Offices on one line under the link columns */
+.footer-offices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  margin: 2.25rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.footer-offices .footer-contact-label {
+  display: inline;
+  margin-right: 0.5rem;
+}
+
 /* Payment banner, full width (as on nidustime.com) */
 .footer-pay {
-  margin-top: 3.5rem;
-  padding-top: 2rem;
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
   border-top: 1px solid var(--color-border);
 }
 
@@ -1555,6 +1564,10 @@ button {
 @media (max-width: 767.98px) {
   .footer-cols {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-offices {
+    flex-direction: column;
   }
 }
 
@@ -1612,7 +1625,7 @@ button {
 }
 
 .footer-heading {
-  margin-bottom: 1.1rem;
+  margin-bottom: 0.9rem;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -1663,7 +1676,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  margin-top: var(--space-7);
+  margin-top: var(--space-6);
   padding: var(--space-5) 0;
   border-top: 1px solid var(--color-border);
   color: var(--color-text-muted);
@@ -1691,8 +1704,8 @@ button {
    it melts into the copyright line. --wm (0…1, set on scroll by main.js)
    lifts and fades it in; default 1 = fully shown without JS / with reduced
    motion. */
-/* Watermark as on nidustime.com, sized by the container: the word is 4.10 × its font size wide, so
-   24.2% of the container's width makes it span the footer's content width exactly (cqi = container width).
+/* Watermark as on nidustime.com, sized by the container: the word is 4.36 × its font size wide in Geist, so
+   22.8% of the container's width (Geist) makes it span the footer's content width exactly (cqi = container width).
    Browsers without container units fall back to the viewport size. */
 .site-footer > .container {
   container-type: inline-size;
@@ -1701,10 +1714,10 @@ button {
 .footer-wordmark {
   --wm: 1;
   margin: 0;
-  padding-top: 2.5rem;
+  padding-top: 2rem;
   overflow: hidden;
   font-size: clamp(4rem, 17vw, 16rem);
-  font-size: 24.2cqi;
+  font-size: 22.8cqi;
   font-weight: 700;
   line-height: 0.78;
   letter-spacing: -0.03em;
@@ -2077,4 +2090,76 @@ button {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+}
+
+/* Testimonials and FAQ: NidusLab-website type (owner, 2026-12-01) — same fonts and sizes as the rest of the page
+   (css/nidus.css tokens: Space Grotesk headings, Geist text, Geist Mono labels); layout unchanged. */
+#testimonials,
+#faq {
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+#testimonials .eyebrow,
+#faq .eyebrow {
+  font-family: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+#testimonials .section-title,
+#faq .section-title {
+  font-family: 'Space Grotesk', 'Geist', 'Segoe UI', system-ui, sans-serif;
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+#testimonials .section-lead,
+#faq .section-lead {
+  font-size: 1rem;
+  line-height: 1.625;
+}
+#testimonials .t-quote p {
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+#testimonials .t-author strong {
+  font-weight: 600;
+}
+#faq .accordion-button {
+  font-family: 'Space Grotesk', 'Geist', 'Segoe UI', system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+#faq .accordion-body {
+  font-size: 0.875rem;
+  line-height: 1.625;
+}
+@media (min-width: 640px) {
+  #testimonials .section-title,
+  #faq .section-title {
+    font-size: 2.25rem;
+  }
+  #testimonials .section-lead,
+  #faq .section-lead,
+  #faq .accordion-button {
+    font-size: 1.125rem;
+  }
+  #faq .accordion-body {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 640px) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+
+/* Navbar wrapper: carries the NidusLab-website tokens (.nl) without a box of its own, so the sticky bar
+   (css/nidus.css .nl-site-nav) sticks for the whole page. */
+.nl.nl-header {
+  display: contents;
 }

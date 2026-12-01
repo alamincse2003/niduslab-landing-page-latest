@@ -1,82 +1,97 @@
 /* js/main-nav.js
  *
- * Behaviour of the main site's navbar (markup and styles: css/main-nav.css):
- *   - desktop menus open on click (and on hover with a mouse); a click outside or Esc closes them;
- *   - the hamburger opens the side drawer; the close button, the backdrop or Esc close it;
- *   - drawer sections (Features, Get a Quote, Career) open as an accordion.
+ * Behaviour of the navbar (NidusLab-website design; markup in index.html / industries.html, styles in
+ * css/nidus.css .nl-site-nav), after NidusLab-website/assets/js/nav.js:
+ *   - Products (mega menu), Sign in (menu) and the mobile drawer open and close on click;
+ *     a click outside or Esc closes them (Esc returns focus to the button), and following a link closes them;
+ *   - the reading-progress line under the bar follows the scroll;
+ *   - leaving the drawer's breakpoint closes it.
+ * The bar's scrolled look (.is-scrolled) is set by js/main.js §2.
  */
 (() => {
   'use strict';
 
-  const dropdowns = [...document.querySelectorAll('.mn-dd')];
-  const hover = window.matchMedia('(hover: hover) and (min-width: 1025px)');
+  const nav = document.querySelector('.nl-site-nav');
+  if (!nav) return;
 
-  function setOpen(dd, on) {
-    dd.classList.toggle('open', on);
-    dd.querySelector('.mn-trigger')?.setAttribute('aria-expanded', String(on));
+  const triggers = [...nav.querySelectorAll('[data-disclosure]')];
+  const panelOf = (t) => document.getElementById(t.getAttribute('aria-controls'));
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CLOSE_MS = 180; // matches the fade-out in css/nidus.css (nl-menu-out)
+
+  function setOpen(trigger, panel, open) {
+    trigger.setAttribute('aria-expanded', String(open));
+    if (panel.classList.contains('drawer')) {
+      panel.classList.toggle('is-open', open);
+      panel.setAttribute('aria-hidden', String(!open));
+      panel.inert = !open;
+      return;
+    }
+    clearTimeout(panel.closeTimer);
+    panel.classList.remove('is-closing');
+    if (open) {
+      panel.hidden = false;
+    } else if (!panel.hidden && !reduce) {
+      // Fade out, then hide.
+      panel.classList.add('is-closing');
+      panel.closeTimer = setTimeout(() => {
+        panel.hidden = true;
+        panel.classList.remove('is-closing');
+      }, CLOSE_MS);
+    } else {
+      panel.hidden = true;
+    }
   }
-  const closeAll = (except) => dropdowns.forEach((dd) => dd !== except && setOpen(dd, false));
 
-  dropdowns.forEach((dd) => {
-    const trigger = dd.querySelector('.mn-trigger');
-    let timer;
-    trigger?.addEventListener('click', (e) => {
+  function closeAll(keep) {
+    triggers.forEach((t) => {
+      const p = panelOf(t);
+      if (t !== keep && p && t.getAttribute('aria-expanded') === 'true') setOpen(t, p, false);
+    });
+  }
+
+  triggers.forEach((t) => {
+    const panel = panelOf(t);
+    if (!panel) return;
+    setOpen(t, panel, false);
+    t.addEventListener('click', (e) => {
       e.stopPropagation();
-      const on = !dd.classList.contains('open');
-      closeAll(dd);
-      setOpen(dd, on);
-    });
-    dd.addEventListener('mouseenter', () => {
-      if (!hover.matches) return;
-      clearTimeout(timer);
-      closeAll(dd);
-      setOpen(dd, true);
-    });
-    dd.addEventListener('mouseleave', () => {
-      if (!hover.matches) return;
-      timer = setTimeout(() => setOpen(dd, false), 150);
+      const open = t.getAttribute('aria-expanded') !== 'true';
+      closeAll(t);
+      setOpen(t, panel, open);
     });
   });
 
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.mn-dd')) closeAll();
+    // Only the white panels count as inside: the .mega strip around its panel is empty space.
+    if (!e.target.closest('.mega__panel, .menu__panel, .drawer, [data-disclosure]')) closeAll(null);
   });
-
-  // Drawer (tablets and phones)
-  const burger = document.querySelector('.mn-burger');
-  const drawer = document.querySelector('.mn-drawer');
-  const backdrop = document.querySelector('.mn-backdrop');
-  const closeBtn = document.querySelector('.mn-drawer-close');
-
-  function setDrawer(on) {
-    if (!drawer) return;
-    drawer.classList.toggle('open', on);
-    backdrop?.classList.toggle('open', on);
-    burger?.classList.toggle('open', on);
-    drawer.setAttribute('aria-hidden', String(!on));
-    burger?.setAttribute('aria-expanded', String(on));
-    document.documentElement.style.overflow = on ? 'hidden' : '';
-    if (on) closeBtn?.focus();
-    else burger?.focus();
-  }
-
-  burger?.addEventListener('click', () => setDrawer(!drawer.classList.contains('open')));
-  closeBtn?.addEventListener('click', () => setDrawer(false));
-  backdrop?.addEventListener('click', () => setDrawer(false));
-  drawer?.querySelectorAll('a[href^="#"], a[href*="index.html#"]').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
-
-  document.querySelectorAll('.mn-acc').forEach((acc) => {
-    const t = acc.querySelector('.mn-acc-trigger');
-    t?.addEventListener('click', () => {
-      const on = !acc.classList.contains('open');
-      acc.classList.toggle('open', on);
-      t.setAttribute('aria-expanded', String(on));
-    });
-  });
-
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (drawer?.classList.contains('open')) setDrawer(false);
-    closeAll();
+    const open = triggers.find((t) => t.getAttribute('aria-expanded') === 'true');
+    if (open) {
+      closeAll(null);
+      open.focus();
+    }
   });
+  nav.querySelectorAll('.drawer a, .mega a, .menu__panel a').forEach((a) => a.addEventListener('click', () => closeAll(null)));
+  window.matchMedia('(min-width: 1180px)').addEventListener('change', () => closeAll(null));
+
+  // Reading progress: one rAF per frame at most, transform only.
+  const bar = nav.querySelector('.site-nav__progress');
+  if (bar && !reduce) {
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+    };
+    window.addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    }, { passive: true });
+    update();
+  }
 })();
