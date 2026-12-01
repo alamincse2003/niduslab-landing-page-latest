@@ -23,7 +23,7 @@
   };
 
   /* Order matters a little: data-driven renderers first, then behaviours that attach to their output. */
-  var ORDER = ['render', 'theme', 'nav', 'smooth', 'reveal', 'ambient', 'tabs', 'accordion', 'ecosystem', 'forms', 'clock', 'rail'];
+  var ORDER = ['render', 'theme', 'nav', 'smooth', 'reveal', 'ambient', 'tabs', 'accordion', 'ecosystem', 'forms', 'select', 'clock', 'rail'];
 
   function boot() {
     ORDER.forEach(function (name) {

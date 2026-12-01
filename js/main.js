@@ -391,7 +391,14 @@
       const t = [];
       const items = [];
       let answer;
-      t.push([200, () => { reset(c); input.classList.add('is-typing'); field.textContent = ''; }]);
+      // The previous request may still be faded out: swap the content first, then show it again.
+      t.push([200, () => {
+        reset(c);
+        log.classList.remove('is-leaving');
+        trace.classList.remove('is-leaving');
+        input.classList.add('is-typing');
+        field.textContent = '';
+      }]);
       for (let n = 1; n <= c.q.length; n++) t.push([24, () => { field.textContent = c.q.slice(0, n); }]);
       t.push([350, () => {
         input.classList.remove('is-typing');
@@ -420,7 +427,7 @@
         t.resolve = (ok) => closeApproval(ok, c, items[items.length - 1]);
       }
       t.push([4200, () => { log.classList.add('is-leaving'); trace.classList.add('is-leaving'); }]);
-      t.push([350, () => { log.classList.remove('is-leaving'); trace.classList.remove('is-leaving'); }]);
+      t.push([350, () => {}]); // let the fade finish; the next request swaps the content while it is hidden
       return t;
     }
 
@@ -447,6 +454,9 @@
       current = i;
       steps = timeline(TABS[i][p]);
       at = 0;
+      // Hide the previous request at once, so the new tab never shows the old content (the first step swaps it).
+      log.classList.add('is-leaving');
+      trace.classList.add('is-leaving');
       setTab(i);
       setChips(i, p, (ti, pi) => { onScreen = true; engaged = true; play(ti, pi); });
       tick();

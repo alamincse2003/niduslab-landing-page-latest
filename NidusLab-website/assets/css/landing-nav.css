@@ -1,0 +1,125 @@
+/* assets/css/landing-nav.css
+ *
+ * The landing page's navbar on the reference pages (owner, 2026-12-01): the same rules as the landing page
+ * (tools/scope_css.py, scoped there to .nl), here without the scope. Loaded after the page's own stylesheets.
+ */
+/* The Products strip is as wide as the page; only its panel takes clicks, so the page beside it stays usable
+   and a click there closes the menu. */
+.mega {
+  pointer-events: none;
+}
+.mega__panel {
+  pointer-events: auto;
+}
+/* Navbar buttons as on niduslab.com: black "Let's Talk" pill with a purple arrow circle, outlined "Login" pill
+   (a link to the main site's login page). Sized to the 4rem bar. */
+.nbtn-talk {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  height: 40px;
+  padding: 4px 4px 4px 18px;
+  border-radius: 999px;
+  background: #0b0b14;
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast), box-shadow var(--dur-hover), transform var(--dur-hover);
+}
+.nbtn-talk:hover {
+  background: #2a2a2a;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
+}
+.nbtn-talk__ico {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: hsl(var(--color-primary));
+  transition: transform var(--dur-hover);
+}
+.nbtn-talk:hover .nbtn-talk__ico {
+  transform: translateX(2px);
+}
+.nbtn-talk__ico svg {
+  width: 16px;
+  height: 16px;
+}
+.nbtn-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 40px;
+  padding: 0 22px;
+  border: 1.5px solid #090980;
+  border-radius: 999px;
+  background: #fff;
+  color: #0b0b14;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: box-shadow var(--dur-hover), transform var(--dur-hover);
+}
+.nbtn-login:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  transform: translateY(-1px);
+}
+.nbtn-talk:focus-visible,
+.nbtn-login:focus-visible {
+  outline: 2px solid hsl(var(--color-primary));
+  outline-offset: 2px;
+}
+.site-nav__end {
+  gap: 0.6rem;
+}
+/* In the phone menu: full width at the end */
+.nbtn-talk--block {
+  justify-content: space-between;
+  width: 100%;
+  height: 48px;
+  margin-top: 0.75rem;
+  padding-left: 20px;
+  font-size: var(--text-base);
+}
+/* Navbar menus fade in, and fade out before they hide (js/main-nav.js adds .is-closing). */
+.mega__panel,
+.menu__panel {
+  animation: nl-menu-in 0.22s var(--ease-out) both;
+}
+.mega.is-closing .mega__panel,
+.menu__panel.is-closing {
+  animation: nl-menu-out 0.18s ease-in both;
+  pointer-events: none;
+}
+@keyframes nl-menu-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@keyframes nl-menu-out {
+  to { opacity: 0; transform: translateY(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mega__panel,
+  .menu__panel,
+  .mega.is-closing .mega__panel,
+  .menu__panel.is-closing {
+    animation: none;
+  }
+}
+/* Navbar: seven links (Tech Summit added), so on narrow desktops the logo keeps its width
+   and the links sit a little closer. */
+@media (min-width: 1180px) and (max-width: 1319px) {
+  .site-nav__start {
+    flex: 0 0 auto;
+  }
+  .site-nav__links {
+    gap: 1rem;
+  }
+}
+/* iALab's colour in the Products menu (on the landing page: .nl .hue-ialab in tools/scope_css.py) */
+.hue-ialab {
+  --pa: var(--color-primary);
+  --pa-ink: var(--color-primary);
+}

@@ -1,0 +1,113 @@
+/* assets/css/landing-faq.css
+ *
+ * FAQ sections on the reference pages in the landing page's pattern (owner, 2026-12-01: "faq design another pages
+ * keep same pattern"): heading on the left (FAQ, title, rule, "Can't find what you need? Talk to us"), questions on
+ * the right as separate cards; the open card gets a violet border and title, and its icon a filled circle with a
+ * minus. The accordion script (data-accordion) is unchanged.
+ */
+.faq-split {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 1024px) {
+  .faq-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 3rem;
+    align-items: start;
+  }
+}
+.faq-split__head {
+  align-items: flex-start;
+  max-width: none;
+  margin-inline: 0;
+  text-align: left;
+}
+.faq-split__head .section-head__lede {
+  font-size: 1rem;
+}
+.faq-split__head .section-head__lede a {
+  color: hsl(var(--color-primary));
+  font-weight: 600;
+}
+.faq-split__head .section-head__lede a:hover {
+  text-decoration: underline;
+}
+
+.faq-split .faq {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0;
+  border-block: 0;
+}
+.faq-split .faq__item,
+.faq-split .faq__item + .faq__item {
+  overflow: hidden;
+  border: 1px solid hsl(var(--color-border));
+  border-radius: 14px;
+  background: hsl(var(--color-card));
+  transition: border-color 0.4s, box-shadow 0.4s;
+}
+.faq-split .faq__item:has(.faq__btn[aria-expanded='true']) {
+  border-color: hsl(var(--color-primary) / 0.35);
+  box-shadow: 0 1px 2px rgba(11, 11, 20, 0.04), 0 12px 32px -18px rgba(60, 30, 140, 0.22);
+}
+.faq-split .faq__item h3 {
+  margin: 0;
+}
+.faq-split .faq__btn {
+  padding: 1.2rem 1.4rem;
+  color: hsl(var(--color-foreground));
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  transition: color 0.2s;
+}
+.faq-split .faq__btn[aria-expanded='true'] {
+  color: hsl(var(--color-primary));
+}
+.faq-split .faq__btn:focus-visible {
+  outline: 2px solid hsl(var(--color-primary));
+  outline-offset: -2px;
+  border-radius: 14px;
+}
+/* Plus in a lavender circle; open: minus in a violet circle */
+.faq-split .faq__icon,
+.faq-split .faq__btn[aria-expanded='true'] .faq__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: hsl(var(--color-primary) / 0.12);
+  color: hsl(var(--color-primary));
+  transform: none;
+  transition: background-color 0.3s, color 0.3s;
+}
+.faq-split .faq__btn[aria-expanded='true'] .faq__icon {
+  background: hsl(var(--color-primary));
+  color: #fff;
+}
+.faq-split .faq__icon svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.6; /* as bold as the landing page's 2px bars */
+}
+.faq-split .faq__icon path:last-child {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-split .faq__btn[aria-expanded='true'] .faq__icon path:last-child {
+  transform: scaleY(0);
+}
+.faq-split .faq__panel p {
+  max-width: none;
+  padding: 0 1.4rem 1.3rem;
+  line-height: 1.7;
+}
+@media (max-width: 767.98px) {
+  .faq-split .faq__btn {
+    padding-inline: 1.1rem;
+  }
+  .faq-split .faq__panel p {
+    padding-inline: 1.1rem;
+  }
+}

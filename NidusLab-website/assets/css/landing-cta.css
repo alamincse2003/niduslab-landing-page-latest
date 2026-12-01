@@ -1,0 +1,150 @@
+/* assets/css/landing-cta.css
+ *
+ * The landing page's closing call to action (.cta2) on the reference pages (owner, 2026-12-01). Same rules as
+ * tools/scope_css.py, there scoped to .nl, here without the scope.
+ */
+/* Closing CTA (#demo): big headline, both paths, trust row. */
+.cta2 {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(3rem, 7vw, 5.5rem) clamp(1.25rem, 5vw, 4rem) clamp(2rem, 4vw, 3rem);
+  border-radius: 2rem;
+  background: linear-gradient(135deg, hsl(256 70% 42%) 0%, hsl(256 73% 53%) 50%, hsl(262 84% 64%) 100%);
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 40px 80px -40px hsl(256 73% 40% / 0.7);
+}
+.cta2__glow {
+  position: absolute;
+  left: 50%;
+  bottom: -40%;
+  width: 70%;
+  height: 80%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, hsl(270 90% 80% / 0.45), transparent);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.cta2__inner {
+  position: relative;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+.cta2__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.95rem;
+  border: 1px solid hsl(0 0% 100% / 0.3);
+  border-radius: 999px;
+  background: hsl(0 0% 100% / 0.1);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+.cta2__pill svg {
+  width: 14px;
+  height: 14px;
+}
+.cta2__title {
+  margin-top: 1.5rem;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+.cta2__title-em {
+  display: block;
+  font-style: italic;
+  font-weight: 500;
+  color: hsl(260 100% 92%);
+}
+.cta2__text {
+  max-width: 36rem;
+  margin: 1.5rem auto 0;
+  font-size: var(--text-lg);
+  color: hsl(0 0% 100% / 0.88);
+}
+.cta2__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+.cta2__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 56px;
+  padding: 0.4rem 0.45rem 0.4rem 1.6rem;
+  border-radius: 999px;
+  font-size: var(--text-base);
+  font-weight: 600;
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.cta2__btn:hover {
+  transform: translateY(-2px);
+}
+.cta2__btn-arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+}
+.cta2__btn-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+.cta2__btn--solid {
+  background: #fff;
+  color: hsl(var(--color-foreground));
+  box-shadow: 0 12px 30px -12px hsl(0 0% 0% / 0.4);
+}
+.cta2__btn--solid .cta2__btn-arrow {
+  background: hsl(var(--color-primary));
+  color: #fff;
+}
+.cta2__btn--ghost {
+  border: 1px solid hsl(0 0% 100% / 0.45);
+  color: #fff;
+}
+.cta2__btn--ghost:hover {
+  background: hsl(0 0% 100% / 0.1);
+}
+.cta2__btn--ghost .cta2__btn-arrow {
+  background: hsl(0 0% 100% / 0.18);
+}
+.cta2__mail {
+  margin-top: 1.1rem;
+  font-size: var(--text-sm);
+  color: hsl(0 0% 100% / 0.8);
+}
+.cta2__mail a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cta2__facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.75rem;
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid hsl(0 0% 100% / 0.2);
+  font-size: var(--text-sm);
+  color: hsl(0 0% 100% / 0.85);
+}
+.cta2__star {
+  margin-right: 0.4rem;
+  color: hsl(260 100% 88%);
+}
+@media (max-width: 479px) {
+  .cta2__btn {
+    justify-content: space-between;
+    width: 100%;
+  }
+}

@@ -1,0 +1,314 @@
+/* assets/css/landing-footer.css
+ *
+ * The landing page's footer on the reference pages (owner, 2026-12-01). Same rules as css/style.css (§14 FOOTER),
+ * with the classes prefixed lf- and the landing page's tokens copied here as --lf-*: the reference stylesheets use
+ * the same names (.site-footer, .footer-*, .brand, .social, --color-primary as HSL numbers) for other things.
+ */
+.lf-footer {
+  --lf-color-primary: #5d2ede;
+  --lf-color-primary-2: #8b5bfa;
+  --lf-color-surface: #ffffff;
+  --lf-color-border: rgba(11, 11, 20, 0.08);
+  --lf-color-border-strong: rgba(11, 11, 20, 0.14);
+  --lf-color-text: #0b0b14;
+  --lf-color-text-muted: #5b5f6b;
+  --lf-color-success: #15803d;
+  --lf-gradient-brand: linear-gradient(135deg, #5d2ede 0%, #8b5bfa 100%);
+  --lf-font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --lf-fs-xs: 0.75rem;
+  --lf-fs-sm: 0.875rem;
+  --lf-space-3: 0.75rem;
+  --lf-space-4: 1rem;
+  --lf-space-5: 1.5rem;
+  --lf-space-6: 2rem;
+  --lf-space-7: 3rem;
+  --lf-radius-pill: 999px;
+  --lf-dur-fast: 0.2s;
+  color: var(--lf-color-text);
+  font-family: var(--lf-font-sans);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+/* The landing page's base rules, inside the footer only */
+.lf-footer :where(a) {
+  color: inherit;
+  text-decoration: none;
+}
+.lf-footer :where(h3) {
+  margin: 0;
+  font-family: var(--lf-font-sans);
+  line-height: 1.15;
+}
+.lf-footer :where(p) {
+  margin: 0 0 var(--lf-space-4);
+}
+.lf-footer :where(img) {
+  max-width: 100%;
+}
+.lf-logo-link {
+  display: inline-flex;
+}
+.lf-logo {
+  display: block;
+  width: auto;
+  height: 36px;
+}
+
+.lf-footer {
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--lf-color-border);
+  background: var(--lf-color-surface);
+}
+
+/* Footer layout (owner, 2026-12-01): brand on the left, then Services, Products, Culture + Contact Us and
+   Culture + Career, Contact Us + Request Proposal: one column each, wide enough that no link wraps. */
+.lf-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 4.1fr);
+  gap: var(--lf-space-7);
+}
+
+.lf-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--lf-space-5);
+}
+
+.lf-cols .lf-links {
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.lf-heading--next {
+  margin-top: var(--lf-space-5);
+}
+
+/* Offices on one line under the link columns */
+.lf-offices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  margin: 2.25rem 0 0;
+  color: var(--lf-color-text-muted);
+  font-size: 0.875rem;
+}
+
+.lf-offices .lf-contact-label {
+  display: inline;
+  margin-right: 0.5rem;
+}
+
+/* Payment banner, full width (as on nidustime.com) */
+.lf-pay {
+  margin-top: 1.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--lf-color-border);
+}
+
+.lf-pay img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Bottom row: copyright */
+.lf-brandname {
+  color: var(--lf-color-primary);
+  font-weight: 600;
+}
+
+/* Social icons under BASIS Member; email and phone under Contact Us (owner, 2026-12-01) */
+.lf-social {
+  margin-top: var(--lf-space-4);
+}
+
+.lf-cols .lf-contact--col {
+  gap: var(--lf-space-3);
+  margin-top: var(--lf-space-5);
+}
+
+.lf-cols .lf-contact--col li {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 1199.98px) {
+  .lf-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .lf-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lf-offices {
+    flex-direction: column;
+  }
+}
+
+.lf-desc {
+  max-width: 340px;
+  margin: 1.1rem 0;
+  color: var(--lf-color-text-muted);
+  line-height: 1.7;
+}
+
+.lf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--lf-color-border-strong);
+  border-radius: var(--lf-radius-pill);
+  font-size: var(--lf-fs-sm);
+  font-weight: 600;
+}
+
+.lf-badge span {
+  color: var(--lf-color-success);
+}
+
+.lf-social {
+  display: flex;
+  gap: var(--lf-space-3);
+  margin: var(--lf-space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lf-social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--lf-color-border-strong);
+  border-radius: 12px;
+  transition: background var(--lf-dur-fast), border-color var(--lf-dur-fast), color var(--lf-dur-fast);
+}
+
+.lf-social svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.lf-social a:hover {
+  border-color: transparent;
+  background: var(--lf-gradient-brand);
+  color: #fff;
+}
+
+.lf-heading {
+  margin-bottom: 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lf-links,
+.lf-contact {
+  display: grid;
+  gap: var(--lf-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lf-links a {
+  color: var(--lf-color-text-muted);
+  transition: color var(--lf-dur-fast);
+}
+
+.lf-links a:hover {
+  color: var(--lf-color-primary);
+}
+
+.lf-contact li {
+  color: var(--lf-color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.lf-contact-label {
+  display: block;
+  color: var(--lf-color-text);
+  font-size: var(--lf-fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lf-contact a {
+  color: var(--lf-color-primary);
+  font-weight: 600;
+}
+
+.lf-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--lf-space-4);
+  margin-top: var(--lf-space-6);
+  padding: var(--lf-space-5) 0;
+  border-top: 1px solid var(--lf-color-border);
+  color: var(--lf-color-text-muted);
+  font-size: var(--lf-fs-sm);
+}
+
+.lf-bottom p {
+  margin: 0;
+}
+
+/* ---------- Brand wordmark (nidustime.com style) ----------
+   Soft violet, solid at the top and fading to transparent at the bottom so
+   it melts into the copyright line. --wm (0…1, set on scroll by main.js)
+   lifts and fades it in; default 1 = fully shown without JS / with reduced
+   motion. */
+/* Watermark as on nidustime.com, sized by the container: the word is 4.36 × its font size wide in Geist, so
+   22.8% of the container's width (Geist) makes it span the footer's content width exactly (cqi = container width).
+   Browsers without container units fall back to the viewport size. */
+.lf-footer > .container {
+  container-type: inline-size;
+}
+
+.lf-wordmark {
+  --wm: 1;
+  margin: 0;
+  padding-top: 2rem;
+  overflow: hidden;
+  font-size: clamp(4rem, 17vw, 16rem);
+  font-size: 22.8cqi;
+  font-weight: 700;
+  line-height: 0.78;
+  letter-spacing: -0.03em;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
+.lf-wm-text {
+  display: block;
+  color: rgba(150, 126, 248, 0.85);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 34%, transparent 88%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 34%, transparent 88%);
+  opacity: calc(0.2 + var(--wm) * 0.8);
+  transform: translateY(calc((1 - var(--wm)) * 0.22em));
+}
+
+.lf-wordmark + .lf-bottom {
+  margin-top: 0;
+}
+
+@media (max-width: 767.98px) {
+  .lf-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -3631,6 +3631,23 @@
 .nl .mega__panel {
   pointer-events: auto;
 }
+/* Ecosystem section: the Nidus Ecosystem logo above the heading, in a round badge like the hero map's hub. */
+.nl .eco-badge {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 1.1rem;
+  border: 1px solid hsl(var(--color-product-eco) / 0.35);
+  border-radius: 50%;
+  background: hsl(var(--color-card));
+  box-shadow: var(--shadow-lg), 0 0 0 6px hsl(var(--color-product-eco) / 0.08);
+}
+.nl .eco-badge img {
+  width: 40px;
+  height: 40px;
+  filter: drop-shadow(0 6px 10px hsl(var(--color-eco-navy) / 0.16));
+}
 /* Navbar buttons as on niduslab.com: black "Let's Talk" pill with a purple arrow circle, outlined "Login" pill
    (a link to the main site's login page). Sized to the 4rem bar. */
 .nl .nbtn-talk {
@@ -3728,7 +3745,7 @@
     animation: none;
   }
 }
-/* Navbar: eight links (Case Studies and Tech Summit added), so on narrow desktops the logo keeps its width
+/* Navbar: seven links (Tech Summit added), so on narrow desktops the logo keeps its width
    and the links sit a little closer. */
 @media (min-width: 1180px) and (max-width: 1319px) {
   .nl .site-nav__start {
@@ -4946,18 +4963,26 @@
 .nl .industry__actions {
   margin-top: 1.5rem;
 }
-/* iALab, compact: meta line, engine chips, and the workstation demo (dark band). */
+/* iALab, compact: the engines label and the figures on one row, engine chips on two rows, and the workstation
+   demo (dark band). */
+.nl .ailab-engines__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  margin-top: 1.75rem;
+}
 .nl .ailab-meta {
-  margin-top: 1.25rem;
+  font-size: var(--text-sm);
   color: hsl(var(--color-muted-foreground));
 }
 .nl .ailab-meta strong {
   color: hsl(var(--color-foreground));
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
 }
 .nl .ailab-engines__label {
-  margin-top: 1.75rem;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   letter-spacing: var(--tracking-label);
@@ -4967,23 +4992,23 @@
 .nl .ailab-engines {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.75rem;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
 }
 .nl .ailab-engines li {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.8rem;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
   border: 1px solid hsl(var(--color-border));
   border-radius: 999px;
   background: hsl(var(--color-card));
-  font-size: var(--text-sm);
+  font-size: 0.8125rem;
   font-weight: 500;
 }
 .nl .ailab-engines svg {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   color: hsl(var(--color-primary));
 }
 .nl .ws {

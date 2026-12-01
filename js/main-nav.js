@@ -1,17 +1,18 @@
 /* js/main-nav.js
  *
- * Behaviour of the navbar (NidusLab-website design; markup in index.html / industries.html, styles in
- * css/nidus.css .nl-site-nav), after NidusLab-website/assets/js/nav.js:
- *   - Products (mega menu), Sign in (menu) and the mobile drawer open and close on click;
+ * Behaviour of the navbar (NidusLab-website design), on the landing pages (index.html, industries.html:
+ * .nl-site-nav, styles in css/nidus.css) and on the reference pages (NidusLab-website/pages: .site-nav, styles in
+ * their own CSS plus assets/css/landing-nav.css), after NidusLab-website/assets/js/nav.js:
+ *   - the Products menu and the mobile drawer open and close on click;
  *     a click outside or Esc closes them (Esc returns focus to the button), and following a link closes them;
- *   - the reading-progress line under the bar follows the scroll;
+ *   - menus fade out before they hide;
+ *   - the bar gets its scrolled look (.is-scrolled) after 24px, and the reading-progress line follows the scroll;
  *   - leaving the drawer's breakpoint closes it.
- * The bar's scrolled look (.is-scrolled) is set by js/main.js §2.
  */
 (() => {
   'use strict';
 
-  const nav = document.querySelector('.nl-site-nav');
+  const nav = document.querySelector('.nl-site-nav, .site-nav');
   if (!nav) return;
 
   const triggers = [...nav.querySelectorAll('[data-disclosure]')];
@@ -78,20 +79,21 @@
   nav.querySelectorAll('.drawer a, .mega a, .menu__panel a').forEach((a) => a.addEventListener('click', () => closeAll(null)));
   window.matchMedia('(min-width: 1180px)').addEventListener('change', () => closeAll(null));
 
-  // Reading progress: one rAF per frame at most, transform only.
+  // Scrolled look and reading progress: one rAF per frame at most; the progress line moves by transform only.
   const bar = nav.querySelector('.site-nav__progress');
-  if (bar && !reduce) {
-    let queued = false;
-    const update = () => {
-      queued = false;
+  let queued = false;
+  const update = () => {
+    queued = false;
+    nav.classList.toggle('is-scrolled', window.scrollY > 24);
+    if (bar && !reduce) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
-    };
-    window.addEventListener('scroll', () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(update);
-    }, { passive: true });
-    update();
-  }
+    }
+  };
+  window.addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  }, { passive: true });
+  update();
 })();

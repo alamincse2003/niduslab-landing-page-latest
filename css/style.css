@@ -1482,7 +1482,7 @@ button {
 }
 
 /* Footer layout (owner, 2026-12-01): brand on the left, then Services, Products, Culture + Contact Us and
-   Career + Request Proposal, one column each and wide enough that no link wraps. */
+   Culture + Career, Contact Us + Request Proposal: one column each, wide enough that no link wraps. */
 .footer-top {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 4.1fr);
@@ -1491,7 +1491,7 @@ button {
 
 .footer-cols {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(0, 1.1fr) minmax(0, 1fr);
   gap: var(--space-5);
 }
 
@@ -1533,26 +1533,25 @@ button {
   height: auto;
 }
 
-/* Bottom row: copyright left, "Follow us" + socials right */
+/* Bottom row: copyright */
 .footer-brandname {
   color: var(--color-primary);
   font-weight: 600;
 }
 
-.footer-follow {
-  display: flex;
-  align-items: center;
+/* Social icons under BASIS Member; email and phone under Contact Us (owner, 2026-12-01) */
+.footer-social {
+  margin-top: var(--space-4);
+}
+
+.footer-cols .footer-contact--col {
   gap: var(--space-3);
-  color: var(--color-text-muted);
-  font-size: var(--fs-sm);
+  margin-top: var(--space-5);
 }
 
-.footer-follow .social {
-  margin: 0;
-}
-
-.footer-brand .footer-contact {
-  margin-bottom: var(--space-5);
+.footer-cols .footer-contact--col li {
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 @media (max-width: 1199.98px) {

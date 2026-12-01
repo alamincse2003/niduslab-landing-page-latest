@@ -43,7 +43,11 @@
   [saved, fromUrl, fromName].forEach(function (c) {
     if (c && (!choice || c.ts > choice.ts)) choice = c;
   });
-  var brand = choice ? choice.brand : 'erp'; // NidusERP colours first (owner, gate Q9)
+  /* Landing page integration (owner, 2026-12-01): the ERP/Lab switch is gone from the navbar, so every page uses
+     the NidusLab (violet) colours of the landing page; saving this choice also replaces an older stored "erp". */
+  var now = Date.now();
+  choice = { brand: 'lab', ts: now, raw: 'lab.' + now.toString(36) };
+  var brand = 'lab';
   root.setAttribute('data-brand', brand);
   if (choice && choice !== saved) {
     try {

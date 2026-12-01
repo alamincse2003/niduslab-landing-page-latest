@@ -27,6 +27,16 @@
     var title = form.querySelector('[data-submit-label]');
     var labels = { demo: 'Book my demo', quote: 'Request my free quote', support: 'Send to support', partnership: 'Send partnership request', careers: 'Send my message' };
     if (title) title.textContent = labels[intent] || 'Send';
+    /* The message box suggests what to write for this request (owner, 2026-12-01: placeholders). */
+    var hints = {
+      demo: 'For example: which product you want to see, how many people will use it, and what matters most to you.',
+      quote: 'For example: what the software should do, who will use it, and any deadline or budget you have in mind.',
+      support: 'For example: which product, what happened, and what you expected to happen.',
+      partnership: 'For example: who you are, what you offer, and how you would like to work together.',
+      careers: 'For example: the role you are interested in, and a link to your CV or portfolio.'
+    };
+    var msg = form.elements.requirements;
+    if (msg && hints[intent]) msg.placeholder = hints[intent];
     return intent;
   }
 
@@ -147,6 +157,20 @@
             if (status) status.textContent = '';
           });
         });
+
+        /* A live count under the message box ("120 / 1,000"), when the page has one. */
+        var counter = form.querySelector('[data-count-for]');
+        var counted = counter && form.elements[counter.getAttribute('data-count-for')];
+        if (counted) {
+          var max = Number(counted.getAttribute('maxlength')) || 1000;
+          var showCount = function () {
+            var n = counted.value.length;
+            counter.textContent = n.toLocaleString('en-US') + ' / ' + max.toLocaleString('en-US');
+            counter.classList.toggle('is-near', n > max * 0.9);
+          };
+          counted.addEventListener('input', showCount);
+          showCount();
+        }
 
         /* Clear a field's error as soon as it is corrected. */
         form.addEventListener('input', function (e) {

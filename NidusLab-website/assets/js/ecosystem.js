@@ -225,9 +225,16 @@
     legend.appendChild(l3);
     this.root.appendChild(legend);
 
-    /* The same information as a table, for screen readers (and visible in full mode). */
+    /* Full mode (ecosystem page): the connections as cards for everyone (owner, 2026-12-01: the plain table was
+       "very simple"). Other modes keep the table below, for screen readers only. */
+    if (this.mode === 'full') {
+      this.root.appendChild(this.buildFlows());
+      return;
+    }
+
+    /* The same information as a table, for screen readers. */
     /* Wrapped: a <table> ignores the 1px sr-only width and would widen the page on phones. */
-    var tableWrap = el('div', this.mode === 'full' ? 'table-scroll' : 'sr-only');
+    var tableWrap = el('div', 'sr-only');
     var table = el('table', 'map__table');
     tableWrap.appendChild(table);
     table.appendChild(el('caption', null, 'How the products in the Nidus ecosystem connect'));
@@ -251,6 +258,104 @@
     });
     table.appendChild(tb);
     this.root.appendChild(tableWrap);
+  };
+
+  /* The connections as cards: from-logo, a line carrying what moves, to-logo; the sentence; the status.
+     Working links first, then planned ones, then "Your software" as a wide card. Chips filter by status.
+     A card is a list item with real text ("From NidusJob to NidusTime"), so no separate table is needed. */
+  MapView.prototype.buildFlows = function () {
+    var D = window.NIDUS_DATA;
+    var arrow = 'M5 12h14 M13 6l6 6-6 6';
+    var wrap = el('div', 'flows');
+
+    var head = el('div', 'flows__head');
+    var titles = el('div');
+    titles.appendChild(el('p', 'flows__eyebrow', 'Connections'));
+    titles.appendChild(el('h3', 'flows__title', 'How the products connect'));
+    titles.appendChild(el('p', 'flows__lede', 'What moves from one product to the next, so nobody types it twice.'));
+    head.appendChild(titles);
+
+    var conns = D.connections.slice().sort(function (a, b) {
+      var rank = function (c) {
+        return c.to === 'hub' ? 2 : c.status === 'live' ? 0 : 1;
+      };
+      return rank(a) - rank(b);
+    });
+    var count = function (s) {
+      return conns.filter(function (c) {
+        return !s || c.status === s;
+      }).length;
+    };
+    var filter = el('div', 'flows__filter');
+    filter.setAttribute('role', 'group');
+    filter.setAttribute('aria-label', 'Show connections');
+    [
+      ['', 'All'],
+      ['live', 'Works today'],
+      ['planned', 'Planned']
+    ].forEach(function (f, i) {
+      var b = el('button', 'flows__chip' + (f[0] ? ' flows__chip--' + f[0] : ''));
+      b.type = 'button';
+      b.setAttribute('data-filter', f[0]);
+      b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+      b.appendChild(document.createTextNode(f[1] + ' '));
+      b.appendChild(el('span', 'flows__count', String(count(f[0]))));
+      filter.appendChild(b);
+    });
+    head.appendChild(filter);
+    wrap.appendChild(head);
+
+    var list = el('ul', 'flows__grid');
+    conns.forEach(function (c) {
+      var from = nodeData(c.from);
+      var to = c.to === 'hub' ? D.hub : nodeData(c.to);
+      var toName = c.to === 'hub' ? 'Nidus ecosystem' : to.name;
+      var live = c.status === 'live';
+      var li = el('li', 'flow-card hue-' + (from.hue || 'lab') + (live ? ' is-live' : ' is-planned') + (c.to === 'hub' ? ' flow-card--wide' : ''));
+      li.setAttribute('data-status', c.status);
+
+      var route = el('div', 'flow-card__route');
+      route.setAttribute('aria-hidden', 'true');
+      route.appendChild(logoTile(from, 'sm'));
+      var line = el('span', 'flow-card__line');
+      line.appendChild(el('span', 'flow-card__pulse'));
+      line.appendChild(el('span', 'flow-card__what', c.flow));
+      var tip = svg('svg', { class: 'flow-card__head', viewBox: '0 0 24 24', focusable: 'false' });
+      tip.appendChild(svg('path', { d: arrow }));
+      line.appendChild(tip);
+      route.appendChild(line);
+      var toTile = logoTile(to, 'sm');
+      toTile.classList.add('hue-' + (to.hue || 'lab'));
+      route.appendChild(toTile);
+      li.appendChild(route);
+
+      var names = el('p', 'flow-card__names');
+      names.appendChild(el('span', 'sr-only', 'From '));
+      names.appendChild(el('span', null, from.name));
+      var sep = el('span', 'flow-card__sep', '→');
+      sep.setAttribute('aria-hidden', 'true');
+      names.appendChild(sep);
+      names.appendChild(el('span', 'sr-only', ' to '));
+      names.appendChild(el('span', null, toName));
+      li.appendChild(names);
+      li.appendChild(el('p', 'flow-card__text', c.label));
+      li.appendChild(el('span', 'flow-card__status', live ? 'Works today' : 'Planned'));
+      list.appendChild(li);
+    });
+    wrap.appendChild(list);
+
+    filter.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-filter]');
+      if (!b) return;
+      var f = b.getAttribute('data-filter');
+      N.$$('button', filter).forEach(function (x) {
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      N.$$('.flow-card', list).forEach(function (card) {
+        card.hidden = !!f && card.getAttribute('data-status') !== f;
+      });
+    });
+    return wrap;
   };
 
   /* Interaction: hover/tap/focus selects; arrow keys rove; Esc returns to the hub. */
